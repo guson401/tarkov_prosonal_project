@@ -1,7 +1,7 @@
 {
   "source": "The Official Escape from Tarkov Wiki (English, Fandom)",
   "sourceUrl": "https://escapefromtarkov.fandom.com/wiki/Category:Quests",
-  "fetchedAt": "2026-11-26T14:10:23.190Z",
+  "fetchedAt": "2026-11-27T04:14:59.008Z",
   "quests": [
     {
       "id": 46528,
@@ -99,7 +99,7 @@
       "wikiTitle": "Abandoned Cargo",
       "url": "https://escapefromtarkov.fandom.com/wiki/Abandoned_Cargo",
       "trader": "Therapist",
-      "prerequisites": "First in LineorOperation AquariusorSupply Plans",
+      "prerequisites": "First in Line or Operation Aquarius or Supply Plans",
       "requirements": ""
     },
     {
@@ -180,7 +180,7 @@
       "wikiTitle": "Against the Conscience - Part 1",
       "url": "https://escapefromtarkov.fandom.com/wiki/Against_the_Conscience_-_Part_1",
       "trader": "Fence",
-      "prerequisites": "Hold the LeadCreate a Distraction - Part 1",
+      "prerequisites": "Hold the Lead or Create a Distraction - Part 1",
       "requirements": ""
     },
     {
@@ -270,7 +270,7 @@
       "wikiTitle": "All for the Show - Supremacy",
       "url": "https://escapefromtarkov.fandom.com/wiki/All_for_the_Show_-_Supremacy",
       "trader": "Ref",
-      "prerequisites": "I Am Speed - Part 3No Limit to Perfection - Part 9",
+      "prerequisites": "I Am Speed - Part 3 or No Limit to Perfection - Part 9",
       "requirements": ""
     },
     {
@@ -306,7 +306,7 @@
       "wikiTitle": "Another Shipping Delay",
       "url": "https://escapefromtarkov.fandom.com/wiki/Another_Shipping_Delay",
       "trader": "Ragman",
-      "prerequisites": "Fail Hot WheelsNatural Exchange",
+      "prerequisites": "Fail Hot Wheels or Natural Exchange",
       "requirements": ""
     },
     {
@@ -423,7 +423,7 @@
       "wikiTitle": "Battery Change",
       "url": "https://escapefromtarkov.fandom.com/wiki/Battery_Change",
       "trader": "BTR Driver",
-      "prerequisites": "Stick in the WheelorStabilize Business",
+      "prerequisites": "Stick in the Wheel or Stabilize Business",
       "requirements": ""
     },
     {
@@ -513,7 +513,7 @@
       "wikiTitle": "Blood in the Water",
       "url": "https://escapefromtarkov.fandom.com/wiki/Blood_in_the_Water",
       "trader": "Therapist",
-      "prerequisites": "First in LineorOperation AquariusorSupply Plans",
+      "prerequisites": "First in Line or Operation Aquarius or Supply Plans",
       "requirements": ""
     },
     {
@@ -594,7 +594,7 @@
       "wikiTitle": "Building Foundations",
       "url": "https://escapefromtarkov.fandom.com/wiki/Building_Foundations",
       "trader": "BTR Driver",
-      "prerequisites": "Swift RetributionorInevitable Response",
+      "prerequisites": "Swift Retribution or Inevitable Response",
       "requirements": ""
     },
     {
@@ -702,7 +702,7 @@
       "wikiTitle": "Chemical - Part 1",
       "url": "https://escapefromtarkov.fandom.com/wiki/Chemical_-_Part_1",
       "trader": "Skier",
-      "prerequisites": "Burning RubberorSupplier",
+      "prerequisites": "Burning Rubber or Supplier",
       "requirements": ""
     },
     {
@@ -756,7 +756,7 @@
       "wikiTitle": "Choose Your Friends Wisely",
       "url": "https://escapefromtarkov.fandom.com/wiki/Choose_Your_Friends_Wisely",
       "trader": "Skier",
-      "prerequisites": "DiscombobulateKiller Argument",
+      "prerequisites": "Discombobulate or Killer Argument",
       "requirements": ""
     },
     {
@@ -900,7 +900,7 @@
       "wikiTitle": "Consolation Prize",
       "url": "https://escapefromtarkov.fandom.com/wiki/Consolation_Prize",
       "trader": "Skier",
-      "prerequisites": "Profit RetentionorGet a Foothold",
+      "prerequisites": "Profit Retention or Get a Foothold",
       "requirements": ""
     },
     {
@@ -1053,7 +1053,7 @@
       "wikiTitle": "Desperate Assault",
       "url": "https://escapefromtarkov.fandom.com/wiki/Desperate_Assault",
       "trader": "Mechanic",
-      "prerequisites": "Final StretchorConsequences of Our Decisions",
+      "prerequisites": "Final Stretch or Consequences of Our Decisions",
       "requirements": "Must be playing in the Seasonal mode."
     },
     {
@@ -1269,7 +1269,7 @@
       "wikiTitle": "Fall Ailment",
       "url": "https://escapefromtarkov.fandom.com/wiki/Fall_Ailment",
       "trader": "Therapist",
-      "prerequisites": "First in LineorOperation AquariusorSupply Plans",
+      "prerequisites": "First in Line or Operation Aquarius or Supply Plans",
       "requirements": ""
     },
     {
@@ -1377,7 +1377,7 @@
       "wikiTitle": "Forge a Friendship",
       "url": "https://escapefromtarkov.fandom.com/wiki/Forge_a_Friendship",
       "trader": "Prapor",
-      "prerequisites": "Swift RetributionNatural Exchange",
+      "prerequisites": "Swift Retribution or Natural Exchange",
       "requirements": ""
     },
     {
@@ -1629,7 +1629,7 @@
       "wikiTitle": "Golden Swag",
       "url": "https://escapefromtarkov.fandom.com/wiki/Golden_Swag",
       "trader": "Skier",
-      "prerequisites": "Burning RubberorSupplier",
+      "prerequisites": "Burning Rubber or Supplier",
       "requirements": ""
     },
     {
@@ -2233,7 +2233,7 @@
       "wikiTitle": "Informed Means Armed",
       "url": "https://escapefromtarkov.fandom.com/wiki/Informed_Means_Armed",
       "trader": "Skier",
-      "prerequisites": "Burning RubberorSupplier",
+      "prerequisites": "Burning Rubber or Supplier",
       "requirements": ""
     },
     {
@@ -2350,7 +2350,7 @@
       "wikiTitle": "Keeper's Word",
       "url": "https://escapefromtarkov.fandom.com/wiki/Keeper's_Word",
       "trader": "Lightkeeper",
-      "prerequisites": "Sensory Analysis - Part 2Hypotheses TestingVacate the PremisesConfidential InfoIndisputable AuthorityThis Tape Sucks",
+      "prerequisites": "Sensory Analysis - Part 2 or Hypotheses Testing or Vacate the Premises or Confidential Info or Indisputable Authority or This Tape Sucks",
       "requirements": ""
     },
     {
@@ -2467,7 +2467,7 @@
       "wikiTitle": "Make Amends",
       "url": "https://escapefromtarkov.fandom.com/wiki/Make_Amends",
       "trader": "Mechanic",
-      "prerequisites": "Make Amends - EquipmentorMake Amends - Sweep UporMake Amends - Quarantine",
+      "prerequisites": "Make Amends - Equipment or Make Amends - Sweep Up or Make Amends - Quarantine",
       "requirements": ""
     },
     {
@@ -2791,7 +2791,7 @@
       "wikiTitle": "No Swiping",
       "url": "https://escapefromtarkov.fandom.com/wiki/No_Swiping",
       "trader": "Skier",
-      "prerequisites": "Burning RubberorSupplier",
+      "prerequisites": "Burning Rubber or Supplier",
       "requirements": ""
     },
     {
@@ -2998,7 +2998,7 @@
       "wikiTitle": "Pharmacist",
       "url": "https://escapefromtarkov.fandom.com/wiki/Pharmacist",
       "trader": "Therapist",
-      "prerequisites": "First in LineorOperation AquariusorSupply Plans",
+      "prerequisites": "First in Line or Operation Aquarius or Supply Plans",
       "requirements": ""
     },
     {
@@ -3016,7 +3016,7 @@
       "wikiTitle": "Polikhim Hobo",
       "url": "https://escapefromtarkov.fandom.com/wiki/Polikhim_Hobo",
       "trader": "Skier",
-      "prerequisites": "Burning RubberorSupplier",
+      "prerequisites": "Burning Rubber or Supplier",
       "requirements": ""
     },
     {
@@ -3097,7 +3097,7 @@
       "wikiTitle": "Private Club",
       "url": "https://escapefromtarkov.fandom.com/wiki/Private_Club",
       "trader": "Skier",
-      "prerequisites": "Burning RubberorSupplier",
+      "prerequisites": "Burning Rubber or Supplier",
       "requirements": ""
     },
     {
@@ -3628,7 +3628,7 @@
       "wikiTitle": "Shipment Tracking",
       "url": "https://escapefromtarkov.fandom.com/wiki/Shipment_Tracking",
       "trader": "Therapist",
-      "prerequisites": "First in LineorOperation AquariusorSupply Plans",
+      "prerequisites": "First in Line or Operation Aquarius or Supply Plans",
       "requirements": ""
     },
     {
@@ -3682,7 +3682,7 @@
       "wikiTitle": "Shortage",
       "url": "https://escapefromtarkov.fandom.com/wiki/Shortage",
       "trader": "Therapist",
-      "prerequisites": "First in LineorOperation AquariusorSupply Plans",
+      "prerequisites": "First in Line or Operation Aquarius or Supply Plans",
       "requirements": ""
     },
     {
@@ -4096,7 +4096,7 @@
       "wikiTitle": "The Extortionist",
       "url": "https://escapefromtarkov.fandom.com/wiki/The_Extortionist",
       "trader": "Skier",
-      "prerequisites": "Burning RubberorSupplier",
+      "prerequisites": "Burning Rubber or Supplier",
       "requirements": ""
     },
     {
@@ -4141,7 +4141,7 @@
       "wikiTitle": "The Higher They Fly",
       "url": "https://escapefromtarkov.fandom.com/wiki/The_Higher_They_Fly",
       "trader": "Skier",
-      "prerequisites": "Swift RetributionorInevitable Response",
+      "prerequisites": "Swift Retribution or Inevitable Response",
       "requirements": ""
     },
     {
@@ -4232,7 +4232,7 @@
       "url": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Justice",
       "trader": "Jaeger",
       "prerequisites": "",
-      "requirements": ""
+      "requirements": "This quest is only obtainable by BEAR PMCs."
     },
     {
       "id": 14948,
@@ -4295,7 +4295,7 @@
       "url": "https://escapefromtarkov.fandom.com/wiki/The_Huntsman_Path_-_Trophy",
       "trader": "Jaeger",
       "prerequisites": "",
-      "requirements": ""
+      "requirements": "This quest is only obtainable by USEC PMCs."
     },
     {
       "id": 14944,
@@ -4987,7 +4987,7 @@
       "wikiTitle": "What’s on the Flash Drive?",
       "url": "https://escapefromtarkov.fandom.com/wiki/What%E2%80%99s_on_the_Flash_Drive%3F",
       "trader": "Skier",
-      "prerequisites": "Burning RubberorSupplier",
+      "prerequisites": "Burning Rubber or Supplier",
       "requirements": ""
     },
     {

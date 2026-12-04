@@ -1,0 +1,19 @@
+{
+  "season": "KORD BREACH",
+  "seasonNumber": 1,
+  "endDate": "2026-12-07",
+  "totalDocuments": 501,
+  "rewardCount": 53,
+  "pageCount": 12,
+  "source": "https://tarkov-market.com/season-1/battle-pass",
+  "documents": [
+    { "id": "financial-documents", "name": "금융 문서", "nameEn": "Financial documents", "spawnHint": "C, T, I", "required": 98 },
+    { "id": "pmc-personnel-files", "name": "PMC 인사 파일", "nameEn": "PMC personnel files", "spawnHint": "R, L", "required": 47 },
+    { "id": "project-documentation", "name": "프로젝트 문서", "nameEn": "Project documentation", "spawnHint": "F, R, C", "required": 49 },
+    { "id": "blueprints-technical-documentation", "name": "설계도·기술 문서", "nameEn": "Blueprints and technical documentation", "spawnHint": "I, F", "required": 54 },
+    { "id": "test-documentation", "name": "시험 문서", "nameEn": "Test documentation", "spawnHint": "S, W", "required": 78 },
+    { "id": "user-documentation", "name": "사용자 문서", "nameEn": "User documentation", "spawnHint": "G, T, Lap", "required": 59 },
+    { "id": "medical-documents", "name": "의료 문서", "nameEn": "Medical documents", "spawnHint": "Lap, G", "required": 60 },
+    { "id": "technical-documentation", "name": "기술 문서", "nameEn": "Technical documentation", "spawnHint": "S, W, L", "required": 56 }
+  ]
+}

@@ -1,0 +1,66 @@
+.cultist-page { display: flex; flex-direction: column; gap: 20px; }
+.cultist-page .page-heading { display: flex; align-items: center; justify-content: space-between; }
+.cultist-page .page-heading > a, .cultist-panel-heading > a { color: #d5b46b; text-decoration: none; font-size: 13px; }
+.cultist-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, .8fr); gap: 16px; align-items: start; }
+.cultist-page .panel { background: var(--panel, #17191c); border: 1px solid var(--border, #303338); border-radius: 12px; padding: 20px; }
+.cultist-panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.cultist-panel-heading h2, .cultist-result h2, .cultist-unique h2 { margin: 4px 0 0; }
+.cultist-panel-heading > span { color: #a4a6aa; font-size: 13px; }
+.cultist-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.cultist-slot { min-height: 70px; border: 1px dashed #45484d; border-radius: 9px; display: flex; align-items: center; padding: 8px; gap: 10px; }
+.cultist-slot.filled { border-style: solid; border-color: #41454b; background: #1d2024; }
+.cultist-slot > img { width: 48px; height: 48px; object-fit: contain; }
+.cultist-slot-name { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.cultist-slot-name b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.cultist-slot-name small { color: #d5b46b; }
+.cultist-slot > button:not(.cultist-add), .cultist-picker label > button { border: 0; color: #a9aaad; background: transparent; cursor: pointer; }
+.cultist-add { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 8px; color: #aeb0b4; background: transparent; border: 0; cursor: pointer; }
+.cultist-add span { font-size: 22px; color: #d5b46b; }
+.cultist-picker { margin-top: 12px; border: 1px solid #393c42; border-radius: 9px; overflow: hidden; }
+.cultist-picker label { height: 42px; padding: 0 12px; display: flex; align-items: center; gap: 9px; color: #aaa; border-bottom: 1px solid #34373c; }
+.cultist-picker input { flex: 1; min-width: 0; color: inherit; background: transparent; border: 0; outline: 0; }
+.cultist-picker-results { max-height: 280px; overflow: auto; }
+.cultist-picker-results button { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 5px 10px; color: #ddd; background: transparent; border: 0; text-align: left; cursor: pointer; }
+.cultist-picker-results button:hover { background: #292c31; }
+.cultist-picker-results img { width: 36px; height: 36px; object-fit: contain; }
+.cultist-picker-results span { flex: 1; }
+.cultist-picker-results b { color: #d5b46b; font-size: 12px; }
+.cultist-amulet { margin-top: 14px; padding: 12px; display: flex; align-items: center; gap: 10px; border-radius: 9px; background: #222428; cursor: pointer; }
+.cultist-amulet input { accent-color: #d5b46b; }
+.cultist-amulet span { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.cultist-amulet small { color: #999da4; font-size: 11px; }
+.cultist-amulet strong { color: #d5b46b; }
+.cultist-result { position: relative; }
+.cultist-result h2 { margin: 10px 0 22px; color: #e8c87e; font-size: 32px; }
+.cultist-reward-open { position: absolute; top: 18px; right: 18px; padding: 7px 10px; color: #e8c87e; background: #29261e; border: 1px solid #655638; border-radius: 6px; font-size: 11px; cursor: pointer; }
+.cultist-modal-backdrop { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 20px; background: rgb(0 0 0 / 72%); }
+.cultist-reward-modal { width: min(780px, 100%); max-height: min(86vh, 760px); overflow: auto; padding: 22px; color: #e4e4e4; background: #191b1e; border: 1px solid #45484d; border-radius: 12px; box-shadow: 0 18px 70px rgb(0 0 0 / 55%); }
+.cultist-reward-modal > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+.cultist-reward-modal h2 { margin: 5px 0 0; font-size: 21px; }
+.cultist-modal-close { display: grid; place-items: center; width: 34px; height: 34px; color: #ccc; background: #25272b; border: 1px solid #41444a; border-radius: 6px; cursor: pointer; }
+.cultist-reward-table-wrap { overflow-x: auto; }
+.cultist-reward-table-wrap table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.cultist-reward-table-wrap th,.cultist-reward-table-wrap td { padding: 11px 10px; border-bottom: 1px solid #34373c; text-align: left; vertical-align: top; }
+.cultist-reward-table-wrap th { color: #d5b46b; background: #222428; font-weight: 600; }
+.cultist-reward-table-wrap td:first-child,.cultist-reward-table-wrap td:nth-child(2) { white-space: nowrap; }
+.cultist-reward-modal > p { margin: 15px 0 8px; color: #a6a8ad; font-size: 11px; line-height: 1.6; }
+.cultist-reward-modal > a { color: #d5b46b; font-size: 12px; text-decoration: none; }
+.cultist-value { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #33363a; color: #aaa; font-size: 13px; }
+.cultist-value b { color: #eee; }
+.cultist-tier { margin-top: 14px; padding: 13px; display: flex; flex-direction: column; gap: 6px; border-left: 3px solid #d5b46b; background: #222428; }
+.cultist-tier span { color: #d5b46b; font-size: 11px; }
+.cultist-tier b { font-size: 13px; line-height: 1.5; }
+.cultist-result > p, .cultist-empty { color: #999da4; font-size: 11px; line-height: 1.6; }
+.cultist-unique-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.cultist-unique-list .cultist-recipe-row { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 74px; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #34373c; border-radius: 8px; }
+.cultist-recipe-group { min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.cultist-recipe-item { min-width: 0; display: inline-flex; align-items: center; gap: 6px; color: #ddd; font-size: 11px; }
+.cultist-recipe-item img,.cultist-recipe-no-icon { width: 42px; height: 42px; flex: 0 0 42px; object-fit: contain; }
+.cultist-recipe-no-icon { display: grid; place-items: center; color: #777; background: #202226; border-radius: 5px; }
+.cultist-recipe-item b { max-width: 180px; overflow-wrap: anywhere; font-weight: 500; }
+.cultist-recipe-arrow { color: #d5b46b; text-align: center; font-size: 21px; }
+.cultist-recipe-duration { color: #d5b46b; text-align: right; font-size: 11px; white-space: nowrap; }
+.cultist-empty a { color: #d5b46b; }
+@media (max-width: 950px) { .cultist-layout { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .cultist-recipe-row { grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 62px !important; gap: 6px !important; padding: 8px !important; }.cultist-recipe-item img,.cultist-recipe-no-icon { width: 34px; height: 34px; flex-basis: 34px; }.cultist-recipe-item b { max-width: 110px; } }
+@media (max-width: 560px) { .cultist-slots { grid-template-columns: 1fr; }.cultist-recipe-row { grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) !important; }.cultist-recipe-duration { grid-column: 1 / -1; text-align: right; } }

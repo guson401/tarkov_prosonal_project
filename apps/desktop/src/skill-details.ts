@@ -21,6 +21,33 @@ const details: Record<string, SkillDetail> = {
   weapon_maintenance: { effect: "무기 내구도 관리와 무기 수리 효율이 향상됩니다.", elite: "무기 수리 관련 보너스가 강화됩니다.", train: "레이드에서 무기를 사용하고 은신처 또는 상인에서 무기를 수리합니다." },
 };
 
+const eliteEffects: Record<string, string> = {
+  aim_drills: "조준 후 첫 2초 동안 스태미나와 관계없이 손 떨림이 없습니다. 떨림 또는 골절 상태에서도 조준 후 첫 2초 동안 손 떨림이 감소합니다.",
+  assault_rifles: "스태미나 상태와 관계없이 첫 3초간 안정적으로 조준합니다. 무기 숙련도 획득량이 2배가 됩니다.",
+  bolt_action_rifles: "스태미나 상태와 관계없이 첫 3초간 안정적으로 조준합니다. 무기 숙련도 획득량이 2배가 됩니다.",
+  dmrs: "스태미나 상태와 관계없이 첫 3초간 안정적으로 조준합니다. 무기 숙련도 획득량이 2배가 됩니다.",
+  heavy_machine_guns: "스태미나 상태와 관계없이 첫 3초간 안정적으로 조준합니다. 무기 숙련도 획득량이 2배가 됩니다.",
+  light_machine_guns: "스태미나 상태와 관계없이 첫 3초간 안정적으로 조준합니다. 무기 숙련도 획득량이 2배가 됩니다.",
+  melee: "스태미나 상태와 관계없이 첫 3초간 안정적으로 조준합니다. 무기 숙련도 획득량이 2배가 됩니다. (위키에 기재된 효과는 현재 사용되지 않는 자리표시자입니다.)",
+  pistols: "스태미나 상태와 관계없이 첫 3초간 안정적으로 조준합니다. 무기 숙련도 획득량이 2배가 됩니다.",
+  revolvers: "스태미나 상태와 관계없이 첫 3초간 안정적으로 조준합니다. 무기 숙련도 획득량이 2배가 됩니다.",
+  grenade_launchers: "스태미나 상태와 관계없이 첫 3초간 안정적으로 조준합니다. 무기 숙련도 획득량이 2배가 됩니다.",
+  shotguns: "스태미나 상태와 관계없이 첫 3초간 안정적으로 조준합니다. 무기 숙련도 획득량이 2배가 됩니다.",
+  submachine_guns: "스태미나 상태와 관계없이 첫 3초간 안정적으로 조준합니다. 무기 숙련도 획득량이 2배가 됩니다.",
+  throwables: "투척 무기에 에너지를 소모하지 않으며, 피로 상태가 투척 정확도에 영향을 주지 않습니다.",
+  troubleshooting: "무기 검사 없이 고장 유형을 식별합니다. 고장을 해결하면 같은 원인으로 인한 탄창·무기 내구도·탄약 관련 고장 확률이 각각 50% 감소합니다.",
+  underbarrel_launchers: "스태미나 상태와 관계없이 첫 3초간 안정적으로 조준합니다. 무기 숙련도 획득량이 2배가 됩니다. (위키에는 현재 제대로 구현되지 않은 스킬로 표시되어 있습니다.)",
+  covert_movement: "은신 이동 시 모든 지면에서 발소리 감소가 동일하게 적용됩니다. 전체 발소리 감소량은 60%입니다.",
+  crafting: "은신처 제작 구역마다 서로 다른 아이템 2종을 동시에 제작할 수 있습니다. 스캐브 케이스도 포함됩니다.",
+  heavy_vests: "중량 방어구가 탄을 도탄시킬 확률이 생깁니다. 수리 키트 사용 시 방어구 마모가 발생하지 않을 확률이 50%입니다.",
+  hideout_management: "연료통·물 필터·공기 필터 슬롯이 각각 2개 늘고, 비트코인 농장의 코인 저장 한도가 2 증가합니다.",
+  light_vests: "경량 방어구가 덮는 신체 부위는 출혈에 면역이 됩니다. 수리 키트 사용 시 방어구 마모가 발생하지 않을 확률이 50%입니다.",
+  mag_drills: "탄창을 인벤토리로 옮기면 즉시 확인됩니다. 탄창에 탄을 장전할 때 장전하는 탄 수에 따라 속도가 더 빨라집니다.",
+  search: "컨테이너 2개를 동시에 탐색할 수 있습니다.",
+  surgery: "수술 속도 보너스가 총 40%가 되고, 수술 후 체력 페널티가 100% 제거되어 손상된 부위가 최대 체력으로 회복됩니다.",
+  weapon_maintenance: "수리 키트로 무기를 수리할 때 무기 마모가 발생할 확률이 50% 감소합니다.",
+};
+
 const categoryDetails: Record<string, SkillDetail> = {
   Physical: { effect: "해당 신체 스킬의 능력치가 레벨에 따라 향상됩니다.", elite: "레벨 51에서 이 스킬 고유의 마스터 보너스가 적용됩니다.", train: "레이드에서 해당 스킬과 연결된 신체 행동을 수행합니다." },
   Combat: { effect: "해당 무기 유형의 조작·반동·숙련 효율이 레벨에 따라 향상됩니다.", elite: "레벨 51에서 해당 전투 스킬의 고유 마스터 보너스가 적용됩니다.", train: "레이드에서 해당 스킬에 해당하는 무기를 사용해 적을 공격합니다." },
@@ -34,7 +61,8 @@ export function skillIconPath(skill: SkillLike) {
 }
 
 export function getSkillDetails(skill: SkillLike) {
-  return details[skill.id] ?? categoryDetails[skill.category] ?? categoryDetails.Other;
+  const detail = details[skill.id] ?? categoryDetails[skill.category] ?? categoryDetails.Other;
+  return eliteEffects[skill.id] ? { ...detail, elite: eliteEffects[skill.id] } : detail;
 }
 
 export function skillWikiUrl(skill: SkillLike) {

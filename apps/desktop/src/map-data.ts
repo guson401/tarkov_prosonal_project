@@ -16,6 +16,7 @@ export type MarkerCategoryId =
   | "transits"
   | "stationaryWeapons"
   | "btrStops"
+  | "userQuest"
   | `lootContainer:${string}`;
 
 export type MapMarker = {
@@ -24,6 +25,7 @@ export type MapMarker = {
   category: MarkerCategoryId;
   label: string;
   position: MapPosition;
+  searchText?: string;
 };
 
 type PositionedMarker = {
@@ -50,6 +52,9 @@ export type TarkovMap = {
   spawns?: PositionedMarker[];
   bosses?: {
     mob?: string;
+    spawnChance?: number;
+    escorts?: { mob?: string; amount?: unknown }[];
+    supports?: { mob?: string; amount?: unknown }[];
     spawnLocations?: { name?: string; positions?: MapPosition[] }[];
   }[];
   lootContainers?: PositionedMarker[];
@@ -65,19 +70,33 @@ export type MapCatalogEntry = {
   normalizedName: string;
   maps?: {
     projection?: string;
+    author?: string;
+    authorLink?: string;
     svgPath?: string;
+    tilePath?: string;
+    tileSize?: number;
+    minZoom?: number;
+    maxZoom?: number;
+    transform?: [number, number, number, number];
     bounds?: [[number, number], [number, number]];
     coordinateRotation?: number;
     viewBox?: [number, number];
+    svgLayer?: string;
+    _heightRange?: [number, number];
+    heightRange?: [number, number];
+    layers?: { name: string; svgLayer?: string; tilePath?: string; show?: boolean; extents?: { height?: [number, number]; bounds?: unknown }[] }[];
   }[];
 };
 
 export type MapOption = TarkovMap & {
   displayName: string;
   imagePath: string;
+  imageAuthor?: string;
   bounds: [[number, number], [number, number]];
   coordinateRotation: number;
   aspectRatio: number;
+  floorLayers: { id: string; name: string; imagePath: string; tilePath?: string; minHeight: number; maxHeight: number; bounds?: [[number, number], [number, number]] }[];
+  tileMap?: { tilePath: string; tileSize: number; zoom: number; minZoom: number; transform: [number, number, number, number] };
 };
 
 export const markerCategories: {
@@ -102,6 +121,7 @@ export const markerCategories: {
   { id: "transits", label: "전환 지점", symbol: "T" },
   { id: "stationaryWeapons", label: "고정 무기", symbol: "W" },
   { id: "btrStops", label: "BTR 정차 지점", symbol: "BTR" },
+  { id: "userQuest", label: "사용자 퀘스트 마커", symbol: "Q" },
 ];
 
 const lootContainerNames: Record<string, string> = {
@@ -171,7 +191,7 @@ function lootContainerLabel(id: string, name?: string, normalizedName?: string) 
 
 export function getMapMarkerCategories(markers: MapMarker[]) {
   const present = new Set(markers.map((marker) => marker.category));
-  const categories = markerCategories.filter((category) => present.has(category.id));
+  const categories = markerCategories.filter((category) => category.id === "userQuest" || present.has(category.id));
   for (const id of present) {
     if (!id.startsWith("lootContainer:")) continue;
     const containerId = id.slice("lootContainer:".length);
@@ -222,6 +242,8 @@ const koreanBossNames: Record<string, string> = {
   bossSanitar: "세니타르",
   bossTagilla: "타길라",
   bossKnight: "나이트",
+  bossBirdEye: "버드아이",
+  bossBigPipe: "빅파이프",
   bossZryachiy: "즈랴치",
   bossPartisan: "파르티잔",
   bossKolontay: "콜론타이",
@@ -496,6 +518,19 @@ function humanize(value?: string) {
   return "기타 지점";
 }
 
+export function getBossDisplayName(mob?: string) {
+  return koreanMobNames[mob ?? ""] ?? translateMarkerName(mob, "보스");
+}
+
+export function getMapDisplayName(map: TarkovMap) {
+  const name = map.name && !map.name.endsWith(" Name") ? map.name : "";
+  return koreanMapNameOverrides[map.normalizedName] ?? koreanMapNames[map.normalizedName] ?? (name || map.normalizedName);
+}
+
+export function getMapLocationDisplayName(name?: string) {
+  return humanize(name);
+}
+
 const koreanExtractNames: Record<string, string> = {
   "ex_customs_scav_gasstation": "구 주유소", "ex_customs_pmc_rail_milbase": "리저브행 철도",
   "ex_customs_pmc_crossroads": "교차로", "ex_customs_scav_admin": "관계자용 출입구",
@@ -581,32 +616,79 @@ function stationaryWeaponLabel(id: string | undefined, index: number) {
   return `고정 무기 ${index + 1}`;
 }
 
+function transformedMapBounds(bounds: MapOption["bounds"], rotation: number, transform: [number, number, number, number]) {
+  const [[ax, az], [bx, bz]] = bounds;
+  const radians = (rotation * Math.PI) / 180;
+  const cos = Math.cos(radians);
+  const sin = Math.sin(radians);
+  const [scaleX, offsetX, scaleY, offsetY] = transform;
+  const points = [[ax, az], [ax, bz], [bx, az], [bx, bz]].map(([x, z]) => {
+    const rx = x * cos - z * sin;
+    const rz = x * sin + z * cos;
+    return [rx * scaleX + offsetX, rz * scaleY + offsetY];
+  });
+  const xs = points.map(([x]) => x);
+  const ys = points.map(([, y]) => y);
+  const minX = Math.min(...xs); const maxX = Math.max(...xs);
+  const minY = Math.min(...ys); const maxY = Math.max(...ys);
+  return { minX, maxX, minY, maxY, width: maxX - minX, height: maxY - minY };
+}
+
+export function getMapTileLayout(map: MapOption, floor: MapOption["floorLayers"][number]) {
+  const tileMap = map.tileMap;
+  const tilePath = floor.tilePath ?? tileMap?.tilePath;
+  if (!tileMap || !tilePath) return null;
+  const factor = 2 ** tileMap.zoom;
+  const transform = tileMap.transform.map((value) => value * factor) as [number, number, number, number];
+  const extent = transformedMapBounds(floor.bounds ?? map.bounds, map.coordinateRotation, transform);
+  const tileSize = tileMap.tileSize;
+  const minX = Math.floor(extent.minX / tileSize);
+  const maxX = Math.floor((extent.maxX - 0.000001) / tileSize);
+  const minY = Math.floor(extent.minY / tileSize);
+  const maxY = Math.floor((extent.maxY - 0.000001) / tileSize);
+  const tiles = [];
+  for (let x = minX; x <= maxX; x++) for (let y = minY; y <= maxY; y++) {
+    tiles.push({ key: `${x}:${y}`, src: tilePath.replace("{z}", String(tileMap.zoom)).replace("{x}", String(x)).replace("{y}", String(y)), left: ((x * tileSize - extent.minX) / extent.width) * 100, top: ((y * tileSize - extent.minY) / extent.height) * 100, width: (tileSize / extent.width) * 100, height: (tileSize / extent.height) * 100 });
+  }
+  return { tiles, aspectRatio: extent.width / extent.height };
+}
+
 export function toMapOptions(maps: TarkovMap[], catalog: MapCatalogEntry[]): MapOption[] {
   return catalog.flatMap((entry) => {
-    const image = entry.maps?.find((map) => map.projection === "interactive" && map.svgPath && map.bounds);
+    const image = entry.maps?.find((candidate) => candidate.projection === "interactive" && (candidate.svgPath || candidate.tilePath) && candidate.bounds);
     const map = maps.find((candidate) => candidate.normalizedName === entry.normalizedName);
-    if (!image?.svgPath || !image.bounds || !map) return [];
+    if (!image || !image.bounds || !map) return [];
 
-    const fileName = image.svgPath.split("/").pop();
-    if (!fileName) return [];
+    const fileName = image.svgPath?.split("/").pop();
+    if (image.svgPath && !fileName) return [];
     const name = map.name && !map.name.endsWith(" Name") ? map.name : "";
     const [viewWidth, viewHeight] = image.viewBox ?? [16, 9];
-    return [{
-      ...map,
-      displayName: koreanMapNameOverrides[map.normalizedName] ?? koreanMapNames[map.normalizedName] ?? (name || map.normalizedName),
-      imagePath: `/maps/svg/${fileName}`,
-      bounds: image.bounds,
-      coordinateRotation: image.coordinateRotation ?? 0,
-      aspectRatio: viewWidth / viewHeight,
-    }];
+    const layerBounds = (bounds: unknown): [[number, number], [number, number]] | undefined => {
+      if (!Array.isArray(bounds)) return undefined;
+      const area = bounds.length === 1 && Array.isArray(bounds[0]) ? bounds[0] : bounds;
+      if (area.length < 2 || !Array.isArray(area[0]) || !Array.isArray(area[1])) return undefined;
+      const a = area[0]; const b = area[1];
+      return typeof a[0] === "number" && typeof a[1] === "number" && typeof b[0] === "number" && typeof b[1] === "number" ? [[a[0], a[1]], [b[0], b[1]]] : undefined;
+    };
+    const floorLayers: MapOption["floorLayers"] = image.svgPath ? [
+      { id: image.svgLayer ?? "main", name: "1층 · 지상", imagePath: `/maps/svg/${fileName!.replace(/\.svg$/i, `-${image.svgLayer ?? "main"}.svg`)}`, minHeight: image._heightRange?.[0] ?? image.heightRange?.[0] ?? Number.NEGATIVE_INFINITY, maxHeight: image._heightRange?.[1] ?? image.heightRange?.[1] ?? Number.POSITIVE_INFINITY },
+      ...(image.layers ?? []).filter((layer) => layer.svgLayer).map((layer) => ({ id: layer.svgLayer!, name: layer.name.replace(/^2nd Floor$/i, "2층").replace(/^3rd Floor$/i, "3층"), imagePath: `/maps/svg/${fileName!.replace(/\.svg$/i, `-${layer.svgLayer}.svg`)}`, minHeight: layer.extents?.find((extent) => extent.height)?.height?.[0] ?? Number.NEGATIVE_INFINITY, maxHeight: layer.extents?.find((extent) => extent.height)?.height?.[1] ?? Number.POSITIVE_INFINITY, bounds: layerBounds(layer.extents?.find((extent) => extent.bounds)?.bounds) })),
+    ] : [
+      { id: image.layers?.find((layer) => layer.tilePath === image.tilePath) ? "tile-layer-0" : "main", name: image.layers?.find((layer) => layer.tilePath === image.tilePath)?.name ?? "1층 · 지상", imagePath: "", tilePath: image.tilePath, minHeight: image.heightRange?.[0] ?? Number.NEGATIVE_INFINITY, maxHeight: image.heightRange?.[1] ?? Number.POSITIVE_INFINITY },
+      ...(image.layers ?? []).filter((layer) => layer.tilePath && layer.tilePath !== image.tilePath).map((layer, index) => ({ id: `tile-layer-${index + 1}`, name: layer.name, imagePath: "", tilePath: layer.tilePath, minHeight: layer.extents?.find((extent) => extent.height)?.height?.[0] ?? Number.NEGATIVE_INFINITY, maxHeight: layer.extents?.find((extent) => extent.height)?.height?.[1] ?? Number.POSITIVE_INFINITY, bounds: layerBounds(layer.extents?.find((extent) => extent.bounds)?.bounds) })),
+    ];
+    const coordinateRotation = image.coordinateRotation ?? 0;
+    const tileMap = !image.svgPath && image.tilePath && image.transform ? { tilePath: image.tilePath, tileSize: image.tileSize ?? 256, zoom: Math.min(image.maxZoom ?? image.minZoom ?? 1, (image.minZoom ?? 1) + 1), minZoom: image.minZoom ?? 1, transform: image.transform } : undefined;
+    const tileLayout = tileMap ? getMapTileLayout({ ...map, displayName: "", imagePath: "", bounds: image.bounds, coordinateRotation, aspectRatio: 1, floorLayers, tileMap }, floorLayers[0]) : null;
+    return [{ ...map, displayName: koreanMapNameOverrides[map.normalizedName] ?? koreanMapNames[map.normalizedName] ?? (name || map.normalizedName), imagePath: fileName ? `/maps/svg/${fileName}` : "", imageAuthor: image.author, bounds: image.bounds, coordinateRotation, aspectRatio: tileLayout?.aspectRatio ?? viewWidth / viewHeight, floorLayers, ...(tileMap ? { tileMap } : {}) }];
   });
 }
 
 export function getMapMarkers(map: TarkovMap): MapMarker[] {
   const markers: MapMarker[] = [];
-  const add = (category: MarkerCategoryId, id: string, label: string, position?: MapPosition, groupId?: string) => {
+  const add = (category: MarkerCategoryId, id: string, label: string, position?: MapPosition, groupId?: string, searchText?: string) => {
     if (position && Number.isFinite(position.x) && Number.isFinite(position.z)) {
-      markers.push({ id, groupId, category, label, position });
+      markers.push({ id, groupId, category, label, position, searchText });
     }
   };
 
@@ -622,12 +704,12 @@ export function getMapMarkers(map: TarkovMap): MapMarker[] {
     if (/coop|cooperation/i.test(point.name ?? "") || isWoodsFactoryGate || isLighthouseSideTunnel) {
       add("coopExtracts", markerId, label, position);
     } else if (point.faction === "pmc") {
-      add("pmcExtracts", markerId, label, position);
+      add("pmcExtracts", markerId, label, position, undefined, point.name);
     } else if (point.faction === "scav") {
-      add("scavExtracts", markerId, label, position);
+      add("scavExtracts", markerId, label, position, undefined, point.name);
     } else {
-      add("pmcExtracts", `${markerId}:pmc`, label, position, markerId);
-      add("scavExtracts", `${markerId}:scav`, label, position, markerId);
+      add("pmcExtracts", `${markerId}:pmc`, label, position, markerId, point.name);
+      add("scavExtracts", `${markerId}:scav`, label, position, markerId, point.name);
     }
   });
   map.spawns?.forEach((point, index) => {
@@ -637,15 +719,15 @@ export function getMapMarkers(map: TarkovMap): MapMarker[] {
     }
     const sides = new Set(point.sides ?? []);
     const sideLabel = point.zoneName ? humanize(point.zoneName) : `스폰 ${index + 1}`;
-    if (sides.has("pmc") || sides.has("all")) add("pmcSpawns", `spawn:pmc:${index}`, `PMC · ${sideLabel}`, point.position);
-    if (sides.has("scav") || sides.has("all")) add("scavSpawns", `spawn:scav:${index}`, `SCAV · ${sideLabel}`, point.position);
+    if (sides.has("pmc") || sides.has("all")) add("pmcSpawns", `spawn:pmc:${index}`, `PMC · ${sideLabel}`, point.position, undefined, point.zoneName);
+    if (sides.has("scav") || sides.has("all")) add("scavSpawns", `spawn:scav:${index}`, `SCAV · ${sideLabel}`, point.position, undefined, point.zoneName);
     return;
   });
   map.bosses?.forEach((boss, bossIndex) => {
     const bossName = koreanMobNames[boss.mob ?? ""] ?? translateMarkerName(boss.mob, "보스");
     boss.spawnLocations?.forEach((location, locationIndex) => {
       location.positions?.forEach((position, positionIndex) => {
-        add("bosses", `boss:${bossIndex}:${locationIndex}:${positionIndex}`, `${bossName} · ${humanize(location.name)}`, position);
+        add("bosses", `boss:${bossIndex}:${locationIndex}:${positionIndex}`, `${bossName} · ${humanize(location.name)}`, position, undefined, `${boss.mob ?? ""} ${location.name ?? ""}`);
       });
     });
   });
@@ -653,11 +735,11 @@ export function getMapMarkers(map: TarkovMap): MapMarker[] {
     const rawContainer = point.lootContainer;
     const containerId = typeof rawContainer === "string" ? rawContainer : rawContainer?.id ?? "unknown";
     const containerName = lootContainerLabel(containerId, typeof rawContainer === "object" ? rawContainer?.name : undefined, typeof rawContainer === "object" ? rawContainer?.normalizedName : undefined);
-    add(`lootContainer:${containerId}`, `container:${containerId}:${index}`, `${containerName} · ${index + 1}`, point.position);
+    add(`lootContainer:${containerId}`, `container:${containerId}:${index}`, `${containerName} · ${index + 1}`, point.position, undefined, `${containerId} ${typeof rawContainer === "object" ? rawContainer.name ?? "" : ""} ${typeof rawContainer === "object" ? rawContainer.normalizedName ?? "" : ""}`);
   });
   map.lootLoose?.forEach((point, index) => add("lootLoose", `loot:${index}`, `바닥 아이템 ${index + 1}`, point.position));
-  map.hazards?.forEach((point, index) => add("hazards", `hazard:${point.id ?? index}`, translateMarkerName(point.name ?? point.hazardType, `위험 지역 ${index + 1}`), point.position));
-  map.switches?.forEach((point, index) => add("switches", `switch:${point.id ?? index}`, humanize(point.name), point.position));
+  map.hazards?.forEach((point, index) => add("hazards", `hazard:${point.id ?? index}`, translateMarkerName(point.name ?? point.hazardType, `위험 지역 ${index + 1}`), point.position, undefined, `${point.id ?? ""} ${point.name ?? ""} ${point.hazardType ?? ""}`));
+  map.switches?.forEach((point, index) => add("switches", `switch:${point.id ?? index}`, humanize(point.name), point.position, undefined, `${point.id ?? ""} ${point.name ?? ""}`));
   map.transits?.forEach((point, index) => add("transits", `transit:${point.id ?? index}`, translateTransitName(point.description ?? point.id, koreanMapNameOverrides[map.normalizedName] ?? "지도", index), point.position));
   map.stationaryWeapons?.forEach((point, index) => add("stationaryWeapons", "weapon:" + (point.stationaryWeapon ?? index), stationaryWeaponLabel(point.stationaryWeapon, index), point.position));
   map.btrStops?.forEach((point, index) => add("btrStops", `btr:${point.id ?? index}`, humanize(point.name), point));
@@ -669,6 +751,7 @@ export function projectMapMarker(
   position: MapPosition,
   bounds: MapOption["bounds"],
   coordinateRotation = 0,
+  transform?: [number, number, number, number],
 ) {
   const [[cornerAX, cornerAZ], [cornerBX, cornerBZ]] = bounds;
   const radians = (coordinateRotation * Math.PI) / 180;
@@ -685,6 +768,16 @@ export function projectMapMarker(
     rotate([cornerBX, cornerBZ]),
   ];
   const [rotatedX, rotatedZ] = rotate([position.x, position.z]);
+  if (transform) {
+    const [scaleX, offsetX, scaleY, offsetY] = transform;
+    const extent = transformedMapBounds(bounds, coordinateRotation, transform);
+    const mapX = rotatedX * scaleX + offsetX;
+    const mapY = rotatedZ * scaleY + offsetY;
+    const left = ((mapX - extent.minX) / extent.width) * 100;
+    const top = ((mapY - extent.minY) / extent.height) * 100;
+    if (left < -2 || left > 102 || top < -2 || top > 102) return null;
+    return { left: Math.max(0, Math.min(100, left)), top: Math.max(0, Math.min(100, top)) };
+  }
   const xs = corners.map(([x]) => x);
   const zs = corners.map(([, z]) => z);
   const minX = Math.min(...xs);
@@ -695,4 +788,40 @@ export function projectMapMarker(
   const top = ((maxZ - rotatedZ) / (maxZ - minZ)) * 100;
   if (left < -2 || left > 102 || top < -2 || top > 102) return null;
   return { left: Math.max(0, Math.min(100, left)), top: Math.max(0, Math.min(100, top)) };
+}
+
+export function unprojectMapPosition(
+  percentX: number,
+  percentY: number,
+  bounds: MapOption["bounds"],
+  coordinateRotation = 0,
+  transform?: [number, number, number, number],
+): MapPosition {
+  const [[cornerAX, cornerAZ], [cornerBX, cornerBZ]] = bounds;
+  const radians = (coordinateRotation * Math.PI) / 180;
+  const cos = Math.cos(radians);
+  const sin = Math.sin(radians);
+  if (transform) {
+    const [scaleX, offsetX, scaleY, offsetY] = transform;
+    const extent = transformedMapBounds(bounds, coordinateRotation, transform);
+    const mapX = extent.minX + (percentX / 100) * extent.width;
+    const mapY = extent.minY + (percentY / 100) * extent.height;
+    const rotatedX = (mapX - offsetX) / scaleX;
+    const rotatedZ = (mapY - offsetY) / scaleY;
+    return { x: rotatedX * cos + rotatedZ * sin, z: -rotatedX * sin + rotatedZ * cos };
+  }
+  const rotatedCorners = [
+    [cornerAX, cornerAZ],
+    [cornerAX, cornerBZ],
+    [cornerBX, cornerAZ],
+    [cornerBX, cornerBZ],
+  ].map(([x, z]) => [x * cos - z * sin, x * sin + z * cos]);
+  const xs = rotatedCorners.map(([x]) => x);
+  const zs = rotatedCorners.map(([, z]) => z);
+  const rotatedX = Math.min(...xs) + (percentX / 100) * (Math.max(...xs) - Math.min(...xs));
+  const rotatedZ = Math.max(...zs) - (percentY / 100) * (Math.max(...zs) - Math.min(...zs));
+  return {
+    x: rotatedX * cos + rotatedZ * sin,
+    z: -rotatedX * sin + rotatedZ * cos,
+  };
 }

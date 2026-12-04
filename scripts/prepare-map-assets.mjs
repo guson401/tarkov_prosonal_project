@@ -20,6 +20,9 @@ const [mapPayload, catalog] = await Promise.all([
   readFile(path.join(source, "regular.json"), "utf8").then(JSON.parse),
   readFile(path.join(source, "catalog.json"), "utf8").then(JSON.parse),
 ]);
+const crafts = await readFile(path.join(root, "resources/crafts.json"), "utf8").then(JSON.parse).catch(() => []);
+const craftRows = crafts.data?.crafts ?? crafts.data ?? crafts;
+const craftableItemIds = new Set((Array.isArray(craftRows) ? craftRows : Object.values(craftRows ?? {})).map((craft) => craft.productItem?.item).filter(Boolean));
 const maps = mapPayload.data?.maps ?? mapPayload;
 const compactMaps = Object.fromEntries(
   Object.entries(maps).map(([id, map]) => [id, {
@@ -30,9 +33,12 @@ const compactMaps = Object.fromEntries(
     players: map.players,
     extracts: (map.extracts ?? []).map(({ id: pointId, name, faction, position }) => ({ id: pointId, name, faction, position })),
     spawns: (map.spawns ?? []).map(({ sides, categories, zoneName, position }) => ({ sides, categories, zoneName, position })),
-    bosses: (map.bosses ?? []).map(({ mob, spawnLocations }) => ({
+    bosses: (map.bosses ?? []).map(({ mob, spawnChance, spawnLocations, escorts, supports }) => ({
       mob,
+      spawnChance,
       spawnLocations: (spawnLocations ?? []).map(({ name, positions }) => ({ name, positions })),
+      escorts: (escorts ?? []).map(({ mob, amount }) => ({ mob, amount })),
+      supports: (supports ?? []).map(({ mob, amount }) => ({ mob, amount })),
     })),
     lootContainers: (map.lootContainers ?? []).map(({ id: pointId, lootContainer, position }) => ({ id: pointId, lootContainer, position })),
     lootLoose: (map.lootLoose ?? []).map(({ position }) => ({ position })),
@@ -56,6 +62,20 @@ const catalogWithViewBoxes = await Promise.all(catalog.map(async (entry) => ({
   })),
 })));
 
+const floorMapAssets = [];
+for (const entry of catalogWithViewBoxes) for (const map of entry.maps ?? []) {
+  if (!map.svgPath || !map.svgLayer) continue;
+  const fileName = path.basename(new URL(map.svgPath).pathname);
+  const layers = [...new Set([map.svgLayer, ...(map.layers ?? []).map((layer) => layer.svgLayer)])];
+  const svg = await readFile(path.join(source, "svg", fileName), "utf8");
+  const openingTag = svg.match(/<svg\b[^>]*>/)?.[0];
+  if (!openingTag) continue;
+  for (const selectedLayer of layers) {
+    const visibility = layers.map((layer) => `#${layer}{display:none!important}`).join("") + `#${selectedLayer}{display:inline!important}`;
+    floorMapAssets.push({ path: path.join(output, "svg", fileName.replace(/\.svg$/i, `-${selectedLayer}.svg`)), content: svg.replace(openingTag, `${openingTag}<style id="fieldnote-floor-layer">${visibility}</style>`) });
+  }
+}
+
 await mkdir(path.join(output, "svg"), { recursive: true });
 await mkdir(questsOutput, { recursive: true });
 await mkdir(traderImagesOutput, { recursive: true });
@@ -64,21 +84,48 @@ await mkdir(ballisticIconsOutput, { recursive: true });
 await mkdir(itemIconsOutput, { recursive: true });
 const hasTraderImages = await stat(traderImagesSource).then((info) => info.isDirectory()).catch(() => false);
 const items = JSON.parse(await readFile(itemsSource, "utf8"));
-const itemPropertyKeys = ["propertiesType", "caliber", "damage", "armorDamage", "penetrationPower", "ergonomics", "recoilVertical", "recoilHorizontal", "fireRate", "armorClass", "maxDurability", "useTime", "cures", "stackMaxSize", "ammoType"];
+const fleaObtainableAmmoIds = new Set();
+for (const item of Object.values(items)) {
+  if ((item.types ?? []).includes("noFlea")) continue;
+  if (item.properties?.propertiesType === "ItemPropertiesAmmo" && item.properties?.ammoType === "bullet") fleaObtainableAmmoIds.add(item.id);
+  if ((item.types ?? []).includes("ammoBox")) for (const content of item.containsItems ?? []) if (content.item) fleaObtainableAmmoIds.add(content.item);
+}
+const itemPropertyKeys = ["propertiesType", "class", "durability", "material", "zones", "caliber", "damage", "armorDamage", "penetrationPower", "ergonomics", "recoilVertical", "recoilHorizontal", "recoilModifier", "accuracyModifier", "fireRate", "armorClass", "maxDurability", "useTime", "cures", "stackMaxSize", "ammoType", "distanceModifier", "ambientVolume", "dryVolume", "distortion", "compressorGain", "compressorThreshold", "compressorAttack", "compressorRelease"];
 const humanizeItemName = (value) => value.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase()).replace(/\bM4a1\b/g, "M4A1").replace(/\bAk\b/g, "AK").replace(/\bSj(\d*)\b/g, "SJ$1");
-const itemPayload = Object.values(items).map((item) => ({
-  id: item.id,
-  name: item.name && !item.name.endsWith(" Name") ? item.name : humanizeItemName(item.normalizedName ?? item.id),
-  normalizedName: item.normalizedName ?? "",
-  types: (item.types ?? []).filter((type) => !["noFlea", "markedOnly"].includes(type)),
-  width: item.width ?? 1,
-  height: item.height ?? 1,
-  weight: item.weight ?? null,
-  basePrice: item.basePrice ?? null,
-  wikiLink: item.wikiLink ?? "",
-  icon: `/images/items/${item.id}.webp`,
-  properties: item.properties ? Object.fromEntries(itemPropertyKeys.filter((key) => item.properties[key] !== undefined && item.properties[key] !== null).map((key) => [key, item.properties[key]])) : {},
-}));
+const itemPayload = Object.values(items).map((item) => {
+  const properties = item.properties ? Object.fromEntries(itemPropertyKeys.filter((key) => item.properties[key] !== undefined && item.properties[key] !== null).map((key) => [key, item.properties[key]])) : {};
+  const slots = item.properties?.armorSlots;
+  const isArmorGear = (item.types ?? []).some((type) => ["armor", "helmet", "rig"].includes(type));
+  const hasPlateZones = (item.properties?.zones ?? []).some((zone) => /Armor Zone Plate_/i.test(zone));
+  if (Array.isArray(slots) && isArmorGear && item.properties?.propertiesType !== "ItemPropertiesArmorAttachment") {
+    const bodyClasses = slots.filter((slot) => Number.isFinite(slot.class) && !/plate/i.test(slot.nameId ?? "") && !(slot.zones ?? []).some((zone) => /Armor Zone Plate_/i.test(zone))).map((slot) => Number(slot.class));
+    if (bodyClasses.length) properties.class = Math.max(...bodyClasses);
+    else if (hasPlateZones) {
+      properties.class = 0;
+      properties.durability = 0;
+      properties.material = "None";
+    }
+  } else if (isArmorGear && hasPlateZones) {
+    properties.class = 0;
+    properties.durability = 0;
+    properties.material = "None";
+  }
+  return {
+    id: item.id,
+    name: item.name && !item.name.endsWith(" Name") ? item.name : humanizeItemName(item.normalizedName ?? item.id),
+    normalizedName: item.normalizedName ?? "",
+    types: (item.types ?? []).filter((type) => !["noFlea", "markedOnly"].includes(type)),
+    width: item.width ?? 1,
+    height: item.height ?? 1,
+    weight: item.weight ?? null,
+    basePrice: item.basePrice ?? null,
+    wikiLink: item.wikiLink ?? "",
+    icon: `/images/items/${item.id}.webp`,
+    rigGrids: (item.properties?.grids ?? []).map((grid) => ({ width: grid.width, height: grid.height })),
+    weaponSlots: (item.properties?.slots ?? []).filter((slot) => Array.isArray(slot.filters?.allowedItems) && slot.filters.allowedItems.length > 0).map((slot) => ({ id: slot.id, name: slot.nameId ?? slot.name ?? slot.id, required: !!slot.required, allowedItems: slot.filters.allowedItems })),
+    properties,
+  };
+});
 await writeFile(path.join(root, "apps/desktop/public/items.json"), `${JSON.stringify(itemPayload)}\n`, "utf8");
 const injectors = Object.values(items).filter((item) => ["ItemPropertiesStim", "ItemPropertiesPainkiller"].includes(item.properties?.propertiesType) && item.normalizedName?.endsWith("injector"));
 const injectorLabels = {
@@ -92,19 +139,28 @@ const injectorLabels = {
   "xtg-12-antidote-injector": "XTG-12", "propital-regenerative-stimulant-injector": "Propital",
   "zagustin-hemostatic-drug-injector": "Zagustin", "morphine-injector": "Morphine",
 };
-const injectorPayload = injectors.map((item) => ({
-  id: item.id,
-  name: injectorLabels[item.normalizedName] ?? item.normalizedName.replace(/-injector$/, "").split("-").map((word) => word.toUpperCase() === "sj" ? "SJ" : word[0]?.toUpperCase() + word.slice(1)).join(" "),
-  normalizedName: item.normalizedName,
-  icon: `/images/injectors/${item.id}.webp`,
-  wikiLink: item.wikiLink,
-  useTime: item.properties?.useTime ?? 2,
-  cures: item.properties?.cures ?? [],
-  effects: item.properties?.stimEffects ?? [],
-}));
+const injectorPayload = injectors.map((item) => {
+  const effects = [...(item.properties?.stimEffects ?? [])];
+  const painkillerDuration = item.properties?.painkillerDuration
+    ?? (item.properties?.cures?.includes("Pain") ? Math.max(0, ...effects.map((effect) => effect.duration)) : 0);
+  if (item.properties?.cures?.includes("Pain") && painkillerDuration > 0) {
+    effects.push({ chance: 1, delay: 0, duration: painkillerDuration, value: 0, percent: false, type: "Painkiller" });
+  }
+  return {
+    id: item.id,
+    name: injectorLabels[item.normalizedName] ?? item.normalizedName.replace(/-injector$/, "").split("-").map((word) => word.toUpperCase() === "sj" ? "SJ" : word[0]?.toUpperCase() + word.slice(1)).join(" "),
+    normalizedName: item.normalizedName,
+    icon: `/images/injectors/${item.id}.webp`,
+    wikiLink: item.wikiLink,
+    useTime: item.properties?.useTime ?? 2,
+    cures: (item.properties?.cures ?? []).filter((cure) => cure !== "Pain"),
+    painkillerDuration,
+    effects,
+  };
+});
 await writeFile(path.join(questsOutput, "..", "injectors.json"), `${JSON.stringify(injectorPayload)}\n`, "utf8");
 const ammo = Object.values(items).filter((item) => item.properties?.propertiesType === "ItemPropertiesAmmo" && item.properties?.ammoType === "bullet");
-const ammoPayload = ammo.map((item) => ({ id: item.id, name: item.normalizedName, icon: `/images/ammo/${item.id}.webp`, wikiLink: item.wikiLink, caliber: item.properties.caliber, damage: item.properties.damage, armorDamage: item.properties.armorDamage, penetrationPower: item.properties.penetrationPower, penetrationChance: item.properties.penetrationChance, initialSpeed: item.properties.initialSpeed, ballisticCoefficient: item.properties.ballisticCoeficient, fragmentationChance: item.properties.fragmentationChance, accuracyModifier: item.properties.accuracyModifier, recoilModifier: item.properties.recoilModifier, heatFactor: item.properties.heatFactor, tracer: item.properties.tracer }));
+const ammoPayload = ammo.map((item) => ({ id: item.id, name: item.normalizedName, icon: `/images/ammo/${item.id}.webp`, wikiLink: item.wikiLink, caliber: item.properties.caliber, damage: item.properties.damage, armorDamage: item.properties.armorDamage, penetrationPower: item.properties.penetrationPower, penetrationChance: item.properties.penetrationChance, initialSpeed: item.properties.initialSpeed, ballisticCoefficient: item.properties.ballisticCoeficient, fragmentationChance: item.properties.fragmentationChance, accuracyModifier: item.properties.accuracyModifier, recoilModifier: item.properties.recoilModifier, heatFactor: item.properties.heatFactor, tracer: item.properties.tracer, acquisition: { shop: (item.buyFromTrader ?? []).length > 0, craft: craftableItemIds.has(item.id), flea: fleaObtainableAmmoIds.has(item.id) } }));
 await writeFile(path.join(questsOutput, "..", "ammo.json"), `${JSON.stringify(ammoPayload)}\n`, "utf8");
 const itemAssetsManifest = path.join(root, "apps/desktop/public/item-assets-manifest.json");
 const itemSourceUpdated = (await stat(itemsSource)).mtimeMs;
@@ -126,5 +182,6 @@ await Promise.all([
   ...injectors.map((item) => cp(path.join(injectorIconsSource, `${item.id}.webp`), path.join(injectorIconsOutput, `${item.id}.webp`)).catch(() => {})),
   ...ammo.map((item) => cp(path.join(injectorIconsSource, `${item.id}.webp`), path.join(ballisticIconsOutput, `${item.id}.webp`)).catch(() => {})),
 ]);
+await Promise.all(floorMapAssets.map(({ path: assetPath, content }) => writeFile(assetPath, content, "utf8")));
 const copiedItemImageCount = (await readdir(itemIconsOutput)).filter((name) => name.endsWith(".webp")).length;
 await writeFile(itemAssetsManifest, `${JSON.stringify({ itemSourceUpdated, itemImagesUpdated, imageCount: copiedItemImageCount })}\n`, "utf8");

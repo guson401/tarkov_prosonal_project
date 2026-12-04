@@ -1,0 +1,1125 @@
+[
+  {
+    "id": "Secure container Gamma-Secure container Gamma",
+    "inputItems": [
+      {
+        "name": "Secure container Gamma",
+        "itemId": "5857a8bc2459772bad15db29"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Secure container Gamma",
+        "itemId": "5857a8bc2459772bad15db29"
+      }
+    ],
+    "duration": "6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Secure container Kappa-Secure container Kappa (Desecrated)",
+    "inputItems": [
+      {
+        "name": "Secure container Kappa",
+        "itemId": "5c093ca986f7740a1867ab12"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Secure container Kappa (Desecrated)",
+        "itemId": "676008db84e242067d0dc4c9"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "BEAR operative figurine-Grizzly medical kit",
+    "inputItems": [
+      {
+        "name": "BEAR operative figurine",
+        "itemId": "655c652d60d0ac437100fed7"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Grizzly medical kit",
+        "itemId": "590c657e86f77412b013051d"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Black Division Operator figurine-First Spear Siege-R Optimized M.A.S.S. Plate Carrier (Black Division)",
+    "inputItems": [
+      {
+        "name": "Black Division Operator figurine",
+        "itemId": "6ad9cd192b8132e9720f993a"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "First Spear Siege-R Optimized M.A.S.S. Plate Carrier (Black Division)",
+        "itemId": "68947a4be4bf255d1b0ca746"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Black Division Team Leader figurine-Spiritus Systems LV-119 Plate Carrier (Black Division V1)",
+    "inputItems": [
+      {
+        "name": "Black Division Team Leader figurine",
+        "itemId": "6ad9cce9e1f879d17605ca33"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Spiritus Systems LV-119 Plate Carrier (Black Division V1)",
+        "itemId": "689479a4a733b1602007e2eb"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Black Division Operator figurine+Black Division Team Leader figurine+Wedge figurine-M18 smoke grenade (Green)+Sudak-Tudak marine repair kit",
+    "inputItems": [
+      {
+        "name": "Black Division Operator figurine",
+        "itemId": "6ad9cd192b8132e9720f993a"
+      },
+      {
+        "name": "Black Division Team Leader figurine",
+        "itemId": "6ad9cce9e1f879d17605ca33"
+      },
+      {
+        "name": "Wedge figurine",
+        "itemId": "6ad9cf0b5394c084310cac90"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "M18 smoke grenade (Green)",
+        "itemId": "617aa4dd8166f034d57de9c5"
+      },
+      {
+        "name": "Sudak-Tudak marine repair kit",
+        "itemId": "6a8c4c7999baf8bd5802f7fe"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "BTR figurine-OFZ 30x165mm shell",
+    "inputItems": [
+      {
+        "name": "BTR figurine",
+        "itemId": "68f2608301fb9de974058be6"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "OFZ 30x165mm shell",
+        "itemId": "5d0379a886f77420407aa271"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Cultist figurine-Spooky skull mask",
+    "inputItems": [
+      {
+        "name": "Cultist figurine",
+        "itemId": "655c669103999d3c810c025b"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Spooky skull mask",
+        "itemId": "635267ab3c89e2112001f826"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Ded Moroz figurine-Santa's Bag",
+    "inputItems": [
+      {
+        "name": "Ded Moroz figurine",
+        "itemId": "655c67ab0d37ca5135388f4b"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Santa's Bag",
+        "itemId": "61b9e1aaef9a1b5d6a79899a"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Den figurine-Deadlyslob's beard oil+Baddie's red beard",
+    "inputItems": [
+      {
+        "name": "Den figurine",
+        "itemId": "66572b8d80b1cd4b6a67847f"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Deadlyslob's beard oil",
+        "itemId": "5bc9b9ecd4351e3bac122519"
+      },
+      {
+        "name": "Baddie's red beard",
+        "itemId": "62a09dd4621468534a797ac7"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Elvisvista figurine-Baseball cap+Elvisvista figurine",
+    "inputItems": [
+      {
+        "name": "Elvisvista figurine",
+        "itemId": "690c70a2a1461a01d605a1bd"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Baseball cap",
+        "itemId": "572b7d8524597762b472f9d1"
+      },
+      {
+        "name": "Elvisvista figurine",
+        "itemId": "690c70a2a1461a01d605a1bd"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Fence figurine-Fence figurine",
+    "inputItems": [
+      {
+        "name": "Fence figurine",
+        "itemId": "68f25da3b84c6e1f8a09cffb"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Fence figurine",
+        "itemId": "68f25da3b84c6e1f8a09cffb"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Hideout Cat figurine-Cat figurine",
+    "inputItems": [
+      {
+        "name": "Hideout Cat figurine",
+        "itemId": "68f260d7b84c6e1f8a09cffd"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Cat figurine",
+        "itemId": "59e3658a86f7741776641ac4"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Jaeger figurine-MTs-255-12 12ga shotgun+Salty Dog beef sausage",
+    "inputItems": [
+      {
+        "name": "Jaeger figurine",
+        "itemId": "68f25faa22c8979ee308f4da"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "MTs-255-12 12ga shotgun",
+        "itemId": "60db29ce99594040e04c4a27"
+      },
+      {
+        "name": "Salty Dog beef sausage",
+        "itemId": "635a758bfefc88a93f021b8a"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Killa figurine-Maska-1SCh bulletproof helmet (Killa Edition)",
+    "inputItems": [
+      {
+        "name": "Killa figurine",
+        "itemId": "66572c82ad599021091c6118"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Maska-1SCh bulletproof helmet (Killa Edition)",
+        "itemId": "5c0e874186f7745dc7616606"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Lightkeeper figurine-Sacred Amulet",
+    "inputItems": [
+      {
+        "name": "Lightkeeper figurine",
+        "itemId": "68f25fdf928cd23ddf0471fb"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Sacred Amulet",
+        "itemId": "64d0b40fbe2eed70e254e2d4"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Mastichin figurine-Voron's hideout key+Note with code word Voron+Raven figurine",
+    "inputItems": [
+      {
+        "name": "Mastichin figurine",
+        "itemId": "68f261f6928cd23ddf0471fd"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Voron's hideout key",
+        "itemId": "664d3ddfdda2e85aca370d75"
+      },
+      {
+        "name": "Note with code word Voron",
+        "itemId": "675aaab74bca0b001d02f356"
+      },
+      {
+        "name": "Raven figurine",
+        "itemId": "5e54f62086f774219b0f1937"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Mechanic figurine-Screw nuts+Leatherman Multitool",
+    "inputItems": [
+      {
+        "name": "Mechanic figurine",
+        "itemId": "68f25f1201fb9de974058be4"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Screw nuts",
+        "itemId": "57347c77245977448d35f6e2"
+      },
+      {
+        "name": "Leatherman Multitool",
+        "itemId": "544fb5454bdc2df8738b456a"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Politician Mutkevich figurine-Bottle of Tarkovskaya vodka",
+    "inputItems": [
+      {
+        "name": "Politician Mutkevich figurine",
+        "itemId": "655c66e40b2de553b618d4b8"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Bottle of Tarkovskaya vodka",
+        "itemId": "5d40407c86f774318526545a"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Peacekeeper figurine-MF-UNTAR body armor",
+    "inputItems": [
+      {
+        "name": "Peacekeeper figurine",
+        "itemId": "68f25eef19a2b503d70dc291"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "MF-UNTAR body armor",
+        "itemId": "5ab8e4ed86f7742d8e50c7fa"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Prapor figurine-42 Signature Blend English Tea",
+    "inputItems": [
+      {
+        "name": "Prapor figurine",
+        "itemId": "68f25c64b2b53abd200b954f"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "42 Signature Blend English Tea",
+        "itemId": "5bc9be8fd4351e00334cae6e"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Ragman figurine-Shemagh (Green)+Round frame sunglasses+RayBench Hipster Reserve sunglasses+Ghost balaclava",
+    "inputItems": [
+      {
+        "name": "Ragman figurine",
+        "itemId": "68f25f3a5d977110860c3350"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Shemagh (Green)",
+        "itemId": "5ab8f85d86f7745cd93a1cf5"
+      },
+      {
+        "name": "Round frame sunglasses",
+        "itemId": "5aa2b923e5b5b000137b7589"
+      },
+      {
+        "name": "RayBench Hipster Reserve sunglasses",
+        "itemId": "5aa2b9aee5b5b00015693121"
+      },
+      {
+        "name": "Ghost balaclava",
+        "itemId": "5ab8f4ff86f77431c60d91ba"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Reshala figurine-Tokarev TT-33 7.62x25 TT pistol (Golden)",
+    "inputItems": [
+      {
+        "name": "Reshala figurine",
+        "itemId": "66572be36a723f7f005a066e"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Tokarev TT-33 7.62x25 TT pistol (Golden)",
+        "itemId": "5b3b713c5acfc4330140bd8d"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Ryzhy figurine-Obdolbos cocktail injector+Pack of sugar",
+    "inputItems": [
+      {
+        "name": "Ryzhy figurine",
+        "itemId": "655c67782a1356436041c9c5"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Obdolbos cocktail injector",
+        "itemId": "5ed5166ad380ab312177c100"
+      },
+      {
+        "name": "Pack of sugar",
+        "itemId": "59e3577886f774176a362503"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Scav figurine-Scav backpack+Scav Vest",
+    "inputItems": [
+      {
+        "name": "Scav figurine",
+        "itemId": "655c673673a43e23e857aebd"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Scav backpack",
+        "itemId": "56e335e4d2720b6c058b456d"
+      },
+      {
+        "name": "Scav Vest",
+        "itemId": "572b7adb24597762ae139821"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Skier figurine-Pompon hat+Broken GPhone smartphone",
+    "inputItems": [
+      {
+        "name": "Skier figurine",
+        "itemId": "68f25eba19a2b503d70dc28f"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Pompon hat",
+        "itemId": "5b4329075acfc400153b78ff"
+      },
+      {
+        "name": "Broken GPhone smartphone",
+        "itemId": "56742c324bdc2d150f8b456d"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Tagilla figurine-Tagilla's welding mask \"Gorilla\"+Tagilla's welding mask \"UBEY\"",
+    "inputItems": [
+      {
+        "name": "Tagilla figurine",
+        "itemId": "66572cbdad599021091c611a"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Tagilla's welding mask \"Gorilla\"",
+        "itemId": "60a7ad3a0c5cb24b0134664a"
+      },
+      {
+        "name": "Tagilla's welding mask \"UBEY\"",
+        "itemId": "60a7ad2a2198820d95707a2e"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Therapist figurine-Salewa first aid kit",
+    "inputItems": [
+      {
+        "name": "Therapist figurine",
+        "itemId": "68f25ce9b2b53abd200b9551"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Salewa first aid kit",
+        "itemId": "544fb45d4bdc2dee738b4568"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "USEC operative figurine-HighCom Trooper TFO body armor (MultiCam)",
+    "inputItems": [
+      {
+        "name": "USEC operative figurine",
+        "itemId": "655c663a6689c676ce57af85"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "HighCom Trooper TFO body armor (MultiCam)",
+        "itemId": "5c0e655586f774045612eeb2"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Walking Tank figurine-BNTI Module-3M body armor+Kalashnikov AK-74 5.45x39 assault rifle",
+    "inputItems": [
+      {
+        "name": "Walking Tank figurine",
+        "itemId": "68f26124b84c6e1f8a09cfff"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "BNTI Module-3M body armor",
+        "itemId": "59e7635f86f7742cbf2c1095"
+      },
+      {
+        "name": "Kalashnikov AK-74 5.45x39 assault rifle",
+        "itemId": "5bf3e03b0db834001d2c4a9c"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Wedge figurine-Model 8230 CS gas grenade",
+    "inputItems": [
+      {
+        "name": "Wedge figurine",
+        "itemId": "6ad9cf0b5394c084310cac90"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Model 8230 CS gas grenade",
+        "itemId": "69f07893e761ac1c200ae15b"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Xenoalien figurine-Xenomorph sealing foam",
+    "inputItems": [
+      {
+        "name": "Xenoalien figurine",
+        "itemId": "679b9d55708cfcb2060b9ae3"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Xenomorph sealing foam",
+        "itemId": "590c346786f77423e50ed342"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Petya Crooker figurine-Video cassette with the Cyborg Killer movie",
+    "inputItems": [
+      {
+        "name": "Petya Crooker figurine",
+        "itemId": "679b9d43597ba2ed120c3d44"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Video cassette with the Cyborg Killer movie",
+        "itemId": "62a09e974f842e1bd12da3f0"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Nailhead figurine-Pack of nails",
+    "inputItems": [
+      {
+        "name": "Nailhead figurine",
+        "itemId": "679b9cce4e4ed4b3b40ae5c5"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Pack of nails",
+        "itemId": "590c31c586f774245e3141b2"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Count Bloodsucker figurine-Medical bloodset",
+    "inputItems": [
+      {
+        "name": "Count Bloodsucker figurine",
+        "itemId": "679b9d4b3374fb14f40efe6d"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Medical bloodset",
+        "itemId": "5b4335ba86f7744d2837a264"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Count Bloodsucker figurine+Nailhead figurine+Petya Crooker figurine+Pointy guy figurine+Xenoalien figurine-Tagilla's welding mask \"ZABEY\" (Replica)",
+    "inputItems": [
+      {
+        "name": "Count Bloodsucker figurine",
+        "itemId": "679b9d4b3374fb14f40efe6d"
+      },
+      {
+        "name": "Nailhead figurine",
+        "itemId": "679b9cce4e4ed4b3b40ae5c5"
+      },
+      {
+        "name": "Petya Crooker figurine",
+        "itemId": "679b9d43597ba2ed120c3d44"
+      },
+      {
+        "name": "Pointy guy figurine",
+        "itemId": "679b9d6390622daf9708da76"
+      },
+      {
+        "name": "Xenoalien figurine",
+        "itemId": "679b9d55708cfcb2060b9ae3"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Tagilla's welding mask \"ZABEY\" (Replica)",
+        "itemId": "67ea616a74f765cefd009fb7"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Can of duck pate-Duck figurine",
+    "inputItems": [
+      {
+        "name": "Can of duck pate",
+        "itemId": "69774bb0a247161ff1068335"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Duck figurine",
+        "itemId": "697cddb414e932098005748d"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Domontovich ushanka hat-Supply department director's office key+ZiD SP-81 26x75 signal pistol+Bottle of Dan Jackiel whiskey",
+    "inputItems": [
+      {
+        "name": "Domontovich ushanka hat",
+        "itemId": "6937f02dfd6488bb27024839"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Supply department director's office key",
+        "itemId": "63a39ce4cd6db0635c1975fa"
+      },
+      {
+        "name": "ZiD SP-81 26x75 signal pistol",
+        "itemId": "620109578d82e67e7911abf2"
+      },
+      {
+        "name": "Bottle of Dan Jackiel whiskey",
+        "itemId": "5d403f9186f7743cac3f229b"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Labrys research notes-Labrys access keycard",
+    "inputItems": [
+      {
+        "name": "Labrys research notes",
+        "itemId": "679b992329acd1f2f60985a5"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Labrys access keycard",
+        "itemId": "679b9819a2f2dd4da9023512"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "6-STEN-140-M military battery-Old house toilet key",
+    "inputItems": [
+      {
+        "name": "6-STEN-140-M military battery",
+        "itemId": "5d03794386f77420415576f5"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Old house toilet key",
+        "itemId": "6939948dc2ceb9acd7082eb2"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Tigzresq splint-Golden egg",
+    "inputItems": [
+      {
+        "name": "Tigzresq splint",
+        "itemId": "6937ecf8628ee476240c07cb"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Golden egg",
+        "itemId": "62a09cfe4f842e1bd12da3e4"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Nut Sack balaclava-SSh-68 steel helmet (Olive Drab)+BOSS cap+Ushanka ear flap hat+Bomber beanie",
+    "inputItems": [
+      {
+        "name": "Nut Sack balaclava",
+        "itemId": "69398e94ca94fd2877039504"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "SSh-68 steel helmet (Olive Drab)",
+        "itemId": "5c06c6a80db834001b735491"
+      },
+      {
+        "name": "BOSS cap",
+        "itemId": "60a7acf20c5cb24b01346648"
+      },
+      {
+        "name": "Ushanka ear flap hat",
+        "itemId": "59e7708286f7742cbd762753"
+      },
+      {
+        "name": "Bomber beanie",
+        "itemId": "60bf74184a63fc79b60c57f6"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Dundukk sport sunglasses-Axel parrot figurine",
+    "inputItems": [
+      {
+        "name": "Dundukk sport sunglasses",
+        "itemId": "5aa2b986e5b5b00014028f4c"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Axel parrot figurine",
+        "itemId": "62a091170b9d3c46de5b6cf2"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Relaxation room key-Bottle of Fierce Hatchling moonshine",
+    "inputItems": [
+      {
+        "name": "Relaxation room key",
+        "itemId": "6582dbf0b8d7830efc45016f"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Bottle of Fierce Hatchling moonshine",
+        "itemId": "5d1b376e86f774252519444e"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Soap-Awl",
+    "inputItems": [
+      {
+        "name": "Soap",
+        "itemId": "5c13cd2486f774072c757944"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Awl",
+        "itemId": "62a0a098de7ac8199358053b"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Zarya stun grenade-Light bulb",
+    "inputItems": [
+      {
+        "name": "Zarya stun grenade",
+        "itemId": "5a0c27731526d80618476ac4"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Light bulb",
+        "itemId": "5d1b392c86f77425243e98fe"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Bottle of water (0.6L)-Fleece fabric",
+    "inputItems": [
+      {
+        "name": "Bottle of water (0.6L)",
+        "itemId": "5448fee04bdc2dbc018b4567"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Fleece fabric",
+        "itemId": "5e2af47786f7746d404f3aaa"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Augmentin antibiotic pills-XTG-12 antidote injector",
+    "inputItems": [
+      {
+        "name": "Augmentin antibiotic pills",
+        "itemId": "590c695186f7741e566b64a2"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "XTG-12 antidote injector",
+        "itemId": "5fca138c2a7b221b2852a5c6"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "WD-40 (400ml)-WD-40 (100ml)",
+    "inputItems": [
+      {
+        "name": "WD-40 (400ml)",
+        "itemId": "590c5c9f86f77477c91c36e7"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "WD-40 (100ml)",
+        "itemId": "590c5bbd86f774785762df04"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Pumpkin with sweets-Jack-o'-lantern tactical pumpkin helmet",
+    "inputItems": [
+      {
+        "name": "Pumpkin with sweets",
+        "itemId": "634959225289190e5e773b3b"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Jack-o'-lantern tactical pumpkin helmet",
+        "itemId": "59ef13ca86f77445fd0e2483"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Christmas tree ornament (Red)-Christmas tree ornament (Silver)",
+    "inputItems": [
+      {
+        "name": "Christmas tree ornament (Red)",
+        "itemId": "5df8a6a186f77412640e2e80"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Christmas tree ornament (Silver)",
+        "itemId": "5df8a72c86f77412640e2e83"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Christmas tree ornament (Silver)-Christmas tree ornament (Violet)",
+    "inputItems": [
+      {
+        "name": "Christmas tree ornament (Silver)",
+        "itemId": "5df8a72c86f77412640e2e83"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Christmas tree ornament (Violet)",
+        "itemId": "5df8a77486f77412672a1e3f"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Christmas tree ornament (Violet)-Christmas tree ornament (Red)",
+    "inputItems": [
+      {
+        "name": "Christmas tree ornament (Violet)",
+        "itemId": "5df8a77486f77412672a1e3f"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Christmas tree ornament (Red)",
+        "itemId": "5df8a6a186f77412640e2e80"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Christmas tree ornament (Red)+Christmas tree ornament (Silver)+Christmas tree ornament (Violet)-Ded Moroz figurine",
+    "inputItems": [
+      {
+        "name": "Christmas tree ornament (Red)",
+        "itemId": "5df8a6a186f77412640e2e80"
+      },
+      {
+        "name": "Christmas tree ornament (Silver)",
+        "itemId": "5df8a72c86f77412640e2e83"
+      },
+      {
+        "name": "Christmas tree ornament (Violet)",
+        "itemId": "5df8a77486f77412672a1e3f"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Ded Moroz figurine",
+        "itemId": "655c67ab0d37ca5135388f4b"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Mr Kerman's cat hologram-Mr Kerman's cat hologram+TerraGroup Labs access keycard",
+    "inputItems": [
+      {
+        "name": "Mr Kerman's cat hologram",
+        "itemId": "6638a5474e92f038531e210e"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Mr Kerman's cat hologram",
+        "itemId": "6638a5474e92f038531e210e"
+      },
+      {
+        "name": "TerraGroup Labs access keycard",
+        "itemId": "5c94bbff86f7747ee735c08f"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Pointy guy figurine-Rusted bloody key",
+    "inputItems": [
+      {
+        "name": "Pointy guy figurine",
+        "itemId": "679b9d6390622daf9708da76"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Rusted bloody key",
+        "itemId": "64d4b23dc1b37504b41ac2b6"
+      }
+    ],
+    "duration": "1 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Cultist figurine-Cultist knife",
+    "inputItems": [
+      {
+        "name": "Cultist figurine",
+        "itemId": "655c669103999d3c810c025b"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "Cultist knife",
+        "itemId": "5fc64ea372b0dd78d51159dc"
+      }
+    ],
+    "duration": "11 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "LEDX Skin Transilluminator-TerraGroup \"Blue Folders\" materials",
+    "inputItems": [
+      {
+        "name": "LEDX Skin Transilluminator",
+        "itemId": "5c0530ee86f774697952d952"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "TerraGroup \"Blue Folders\" materials",
+        "itemId": "6389c8c5dbfd5e4b95197e6b"
+      }
+    ],
+    "duration": "11 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  },
+  {
+    "id": "Physical Bitcoin-GreenBat lithium battery+Tetriz portable game console",
+    "inputItems": [
+      {
+        "name": "Physical Bitcoin",
+        "itemId": "59faff1d86f7746c51718c9c"
+      }
+    ],
+    "outputItems": [
+      {
+        "name": "GreenBat lithium battery",
+        "itemId": "5e2aedd986f7746d404f3aa4"
+      },
+      {
+        "name": "Tetriz portable game console",
+        "itemId": "5c12620d86f7743f8b198b72"
+      }
+    ],
+    "duration": "11 h 6 min",
+    "wikiLink": "https://escapefromtarkov.fandom.com/wiki/Hideout#Cultist_Circle"
+  }
+]

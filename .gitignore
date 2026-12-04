@@ -16,3 +16,8 @@ apps/desktop/public/maps/
 apps/desktop/public/quests/
 
 .translation-runtime/
+
+# Local working notes and progress logs
+/메모장.md
+/진행 사항.md
+/온라인_전환_체크리스트.md

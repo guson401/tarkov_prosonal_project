@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 
 const api = "https://escapefromtarkov.fandom.com/api.php";
@@ -40,11 +40,13 @@ function removeTemplates(text) {
 
 function cleanInline(value) {
   return value
+    .replace(/<br\s*\/?>/gi, " or ")
     .replace(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/g, "$1")
     .replace(/<[^>]*>/g, "")
     .replace(/'{2,}/g, "")
     .replace(/\[\[Category:[^\]]+\]\]/gi, "")
     .replace(/\s+/g, " ")
+    .replace(/\s+(?:or\s+){2,}/gi, " or ")
     .trim();
 }
 
@@ -176,15 +178,17 @@ for (let offset = 0; offset < pages.length; offset += 20) {
 }
 
 if (conditionsOnly) {
+  const questPayload = JSON.parse(await readFile(resolve("resources/quests/quests.en.json"), "utf8"));
+  const questTitles = new Set(questPayload.quests.map((quest) => normalizeQuestTitle(quest.title)));
   const outputPath = resolve("resources/quests/quest-conditions.source.json");
   await mkdir(dirname(outputPath), { recursive: true });
   await writeFile(outputPath, `${JSON.stringify({
     source: "The Official Escape from Tarkov Wiki (English, Fandom)",
     sourceUrl: "https://escapefromtarkov.fandom.com/wiki/Category:Quests",
     fetchedAt: new Date().toISOString(),
-    quests: records.filter((quest) => quest.title !== "Quests" && !quest.title.startsWith("Category:")).sort((a, b) => a.title.localeCompare(b.title)),
+    quests: records.filter((quest) => quest.title !== "Quests" && !quest.title.startsWith("Category:") && questTitles.has(normalizeQuestTitle(quest.title))).sort((a, b) => a.title.localeCompare(b.title)),
   }, null, 2)}\n`, "utf8");
-  console.log(`Saved ${records.length} wiki condition records to ${outputPath}`);
+  console.log(`Saved ${records.filter((quest) => questTitles.has(normalizeQuestTitle(quest.title))).length} matched wiki condition records to ${outputPath}`);
   process.exit(0);
 }
 

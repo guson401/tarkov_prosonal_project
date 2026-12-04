@@ -63,21 +63,26 @@ const failures = [];
 
 async function main() {
   const mode = process.argv.includes("--pve") ? "pve" : "regular";
-  console.log(`Fetching ${mode} map, item, and trader data from tarkov.dev...`);
-  const [mapResponse, itemsResponse, traderResponse, mapCatalog] = await Promise.all([
+  console.log(`Fetching ${mode} map, item, trader, and hideout data from tarkov.dev...`);
+  const [mapResponse, itemsResponse, traderResponse, hideoutResponse, craftsResponse, mapCatalog] = await Promise.all([
     getJson(`${api}/${mode}/maps`),
     getJson(`${api}/${mode}/items`),
     getJson(`${api}/${mode}/traders`),
+    getJson(`${api}/${mode}/hideout`),
+    getJson(`${api}/${mode}/crafts`),
     getJson(mapCatalogUrl),
   ]);
 
   const maps = mapResponse.data?.maps ?? mapResponse.data;
   const items = itemsResponse.data?.items ?? itemsResponse.data;
   const traders = traderResponse.data?.traders ?? traderResponse.data;
+  const crafts = craftsResponse.data?.crafts ?? craftsResponse.data;
   if (!maps || !items || !traders) throw new Error("Unexpected tarkov.dev API response shape.");
 
   await saveJson(`maps/${mode}.json`, maps);
   await saveJson("icons/items.json", items);
+  await saveJson("hideout.json", hideoutResponse);
+  await saveJson("crafts.json", crafts);
 
   const svgUrls = new Set();
   for (const entry of mapCatalog) {
