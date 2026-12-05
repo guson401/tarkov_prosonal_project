@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
 import Database from "@tauri-apps/plugin-sql";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
@@ -10,7 +10,7 @@ import {
   Map, MapPin, Search, Settings, Shield, ShieldCheck, Sparkles, Store, UserRound, Users, Wallet,
 } from "lucide-react";
 import {
-  getMapMarkerCategories, getMapMarkers, getMapDisplayName, getMapLocationDisplayName, getBossDisplayName, getMapTileLayout, projectMapMarker, unprojectMapPosition, toMapOptions,
+  getMapMarkerCategories, getMapMarkers, getMapDisplayName, getMapLocationDisplayName, getBossDisplayName, getMapTileLayout, markerCategories, projectMapMarker, unprojectMapPosition, toMapOptions,
   type MapCatalogEntry, type MapMarker, type MarkerCategoryId, type MapOption, type MapPosition, type TarkovMap,
 } from "./map-data";
 import "./maps.css";
@@ -40,7 +40,9 @@ import "./polymarket.css";
 import "./shop.css";
 
 type Tab = "프로필" | "퀘스트" | "필요 아이템" | "은신처" | "컬티스트 서클" | "시즌 패스" | "방탄판" | "방탄 장비" | "헤드셋" | "아이템" | "주사기" | "탄도학" | "플리마켓" | "맵" | "보스" | "상점" | "스킬" | "설정" | "장비 가치" | "무기 프리셋";
-type QuestRecord = { id: number; title: string; titleKo: string; objectivesKo: string[]; sectionsKo?: { title: string; titleKo: string; text: string; translationSource: string }[]; url: string; content: string; trader: string; wikiTrader?: string; map: string; prerequisites: string; wikiPrerequisites?: string; wikiRequirements?: string; unlocks: string; kappa: boolean };
+type QuestCustomTraderRequirement = { trader: string; loyaltyLevel: number; minimumReputation: number | null };
+type QuestCustomAccess = { enabled: boolean; trader: string; playerLevel: number; loyaltyLevel: number; minimumReputation: number | null; traderRequirements?: QuestCustomTraderRequirement[]; prerequisiteQuestTitles: string[]; prerequisiteQuestCount: number };
+type QuestRecord = { id: number; title: string; titleKo: string; objectivesKo: string[]; objectiveCounts?: number[]; customSubmitGroups?: QuestSubmitGroup[]; mutuallyExclusiveQuestIds?: number[]; failureCondition?: string; resetObjectiveProgressOnFail?: boolean; sectionsKo?: { title: string; titleKo: string; text: string; translationSource: string }[]; url: string; content: string; trader: string; wikiTrader?: string; customAccess?: QuestCustomAccess; map: string; linkedMarkers?: { map: string; markerId: string }[]; prerequisites: string; wikiPrerequisites?: string; wikiRequirements?: string; unlocks: string; kappa: boolean };
 type QuestPayload = { source: string; sourceUrl: string; terminologySource: string; terminologySourceUrl: string; license: string; licenseUrl: string; attribution: string; fetchedAt: string; contentTranslation?: string; contentTranslationUrl?: string; contentTranslatedAt?: string; quests: QuestRecord[] };
 type TarkovDevQuestLocalization = { id: string; normalizedTitle: string; titleEn: string; titleKo: string; objectives: { en: string; ko: string }[] };
 type TarkovDevQuestLocalizationPayload = { fetchedAt: string; modes: Record<"regular" | "pve", TarkovDevQuestLocalization[]> };
@@ -56,6 +58,29 @@ type QuestSubmitGroup = { type: string; count: number; optional: boolean; foundI
 const questSubmitData = questRequiredItems as { modes: Record<"pve" | "pvp", { questId?: number; title: string; groups: QuestSubmitGroup[] }[]> };
 function questWikiPage(quest: QuestRecord) {
   try { return decodeURIComponent(new URL(quest.url).pathname).split("/").pop()?.toLowerCase() ?? ""; } catch { return ""; }
+}
+function normalizeQuestRewardStyle(text: string) {
+  return text.split(/\r?\n/).map((line) => {
+    const normalized = line.replaceAll("경험치", "EXP");
+    const level = normalized.match(/정보\s*(?:센터|시설)\s*(?:레벨|등급)\s*(\d+)/i)?.[1];
+    const amount = normalized.match(/([\d,]+(?:\.\d+)?)\s*(루블|달러|유로|GP 동전)/i);
+    if (!level || !amount) return normalized;
+    return `정보 센터 레벨 ${level} ${amount[1]} ${amount[2]}`;
+  }).join("\n");
+}
+function normalizeSavedQuestEdits(value: Record<number, Partial<QuestRecord>>) {
+  const replaceTraderName = (entry: unknown): unknown => {
+    if (typeof entry === "string") return entry.replaceAll("프라포르", "프라퍼");
+    if (Array.isArray(entry)) return entry.map(replaceTraderName);
+    if (entry && typeof entry === "object") return Object.fromEntries(Object.entries(entry).map(([key, child]) => [key, replaceTraderName(child)]));
+    return entry;
+  };
+  const normalized = replaceTraderName(value) as Record<number, Partial<QuestRecord>>;
+  for (const edit of Object.values(normalized)) {
+    if (!Array.isArray(edit.sectionsKo)) continue;
+    edit.sectionsKo = edit.sectionsKo.map((section) => /^(rewards|보상)$/i.test(section.title) ? { ...section, text: normalizeQuestRewardStyle(section.text) } : section);
+  }
+  return normalized;
 }
 function isQuestAvailableInMode(quest: QuestRecord, mode: GameMode) {
   const page = questWikiPage(quest);
@@ -191,8 +216,9 @@ function App() {
   const [completedQuestAt, setCompletedQuestAt] = useState<Record<number, number>>(() => { try { return JSON.parse(localStorage.getItem(COMPLETED_QUEST_AT_KEY) ?? "{}"); } catch { return {}; } });
   const [activeQuests, setActiveQuests] = useState<Set<number>>(() => { try { return new Set(JSON.parse(localStorage.getItem(ACTIVE_QUESTS_KEY) ?? "[]") as number[]); } catch { return new Set(); } });
   const [failedQuests, setFailedQuests] = useState<Set<number>>(() => { try { return new Set(JSON.parse(localStorage.getItem("fieldnote.failedQuests") ?? "[]") as number[]); } catch { return new Set(); } });
-  const updateQuestFailed = (questId: number) => { const next = new Set(failedQuests); if (next.has(questId)) next.delete(questId); else next.add(questId); setFailedQuests(next); localStorage.setItem("fieldnote.failedQuests", JSON.stringify([...next])); };
-  const updateQuestActive = (questId: number, active: boolean) => { const next = new Set(activeQuests); if (active) next.add(questId); else next.delete(questId); setActiveQuests(next); localStorage.setItem(ACTIVE_QUESTS_KEY, JSON.stringify([...next])); };
+  const [autoFailedSourcesByTarget, setAutoFailedSourcesByTarget] = useState<Record<number, number[]>>(() => { try { return JSON.parse(localStorage.getItem("fieldnote.autoFailedQuestSources") ?? "{}"); } catch { return {}; } });
+  const updateQuestFailed = (questId: number) => { const next = new Set(failedQuests); if (next.has(questId)) next.delete(questId); else next.add(questId); const sources = { ...autoFailedSourcesByTarget }; delete sources[questId]; setAutoFailedSourcesByTarget(sources); localStorage.setItem("fieldnote.autoFailedQuestSources", JSON.stringify(sources)); setFailedQuests(next); localStorage.setItem("fieldnote.failedQuests", JSON.stringify([...next])); };
+  const updateQuestActive = (questId: number, active: boolean) => setActiveQuests((current) => { const next = new Set(current); if (active) next.add(questId); else next.delete(questId); localStorage.setItem(ACTIVE_QUESTS_KEY, JSON.stringify([...next])); return next; });
   const [sqliteReady, setSqliteReady] = useState(false);
   const [questVisibility, setQuestVisibility] = useState<QuestVisibility>(() => localStorage.getItem(QUEST_VISIBILITY_KEY) === "available" ? "available" : "all");
   const updateQuestVisibility = (value: QuestVisibility) => { setQuestVisibility(value); localStorage.setItem(QUEST_VISIBILITY_KEY, value); };
@@ -425,8 +451,10 @@ function App() {
     setCompletedQuestAt({});
     setActiveQuests(new Set());
     setFailedQuests(new Set());
+    setAutoFailedSourcesByTarget({});
     localStorage.setItem(ACTIVE_QUESTS_KEY, "[]");
     localStorage.setItem("fieldnote.failedQuests", "[]");
+    localStorage.setItem("fieldnote.autoFailedQuestSources", "{}");
     localStorage.setItem("fieldnote.completedQuests", "[]");
     localStorage.setItem(COMPLETED_QUEST_AT_KEY, "{}");
     localStorage.removeItem("fieldnote.questObjectiveProgress");
@@ -481,13 +509,13 @@ function App() {
           ))}
         </nav>
         <div className="sidebar-bottom"><button className={`nav-item ${activeTab === "설정" ? "active" : "muted"}`} onClick={() => setActiveTab("설정")}><Settings size={18} /><span>설정</span></button></div>
-        <div className="sidebar-version">FIELDNOTE v0.10.0 <span>•</span> 로컬 모드</div>
+        <div className="sidebar-version">FIELDNOTE v0.11.0 <span>•</span> 로컬 모드</div>
       </aside>
 
       <main className="main-area">
         <header className="topbar"><div className="breadcrumb"><div className="brand-menu-wrap"><button className="brand-menu-trigger" aria-label="FIELDNOTE 메뉴" aria-haspopup="menu" aria-expanded={brandMenuOpen} onClick={() => setBrandMenuOpen((open) => !open)}>FIELDNOTE <ChevronDown size={13} /></button>{brandMenuOpen && <div className="brand-menu" role="menu"><button role="menuitem" onClick={() => { setActiveTab("프로필"); setBrandMenuOpen(false); }}><UserRound size={14} />프로필 바로가기</button><div className="brand-menu-version"><small>기준 게임 데이터</small><strong>Tarkov.dev 최신 API</strong><span>고정 EFT 패치 버전 없음</span></div></div>}</div><span>/</span> {activeTab.toUpperCase()}</div><div className="top-actions"><label className="font-scale-control" title="화면 크기 조절"><span>A</span><input type="range" min={70} max={200} step={5} value={fontScale} aria-label="글자 크기 조절" onChange={(event) => updateFontScale(Number(event.target.value))} /><strong>A</strong><output>{fontScale}%</output></label><button className="icon-button" aria-label="검색"><Search size={18} /></button><button className="icon-button notification" aria-label="알림"><Bell size={18} /><i /></button><div className="top-divider" /><button className="profile-chip" onClick={() => setActiveTab("프로필")}><div className="avatar small-avatar">{playerName.slice(0, 1)}</div><span>{playerName}</span><ChevronDown size={14} /></button></div></header>
 
-        {activeTab === "프로필" ? <ProfilePage profile={profile} updateProfile={updateProfile} completedQuests={completedQuests} setCompletedQuests={setCompletedQuests} setCompletedAt={setCompletedQuestAt} resetProfile={resetProfileProgress} /> : activeTab === "맵" ? <MapsPage completedQuests={completedQuests} activeQuests={activeQuests} screenshotShortcutStatus={screenshotShortcutStatus} /> : activeTab === "보스" ? <BossPage /> : activeTab === "상점" ? <ShopPage mode={profile.prestigeMode} /> : activeTab === "스킬" ? <SkillsPage profile={profile} updateProfile={updateProfile} /> : activeTab === "헤드셋" ? <ItemsPage filterType="headphones" /> : activeTab === "주사기" ? <InjectorsPage /> : activeTab === "탄도학" ? <BallisticsPage /> : activeTab === "플리마켓" ? <FleaMarketPage mode={profile.prestigeMode} data={fleaMarketState} onRefresh={() => { void fleaMarketLoader.current?.(true); }} /> : activeTab === "장비 가치" ? <LoadoutPage marketItems={fleaMarketState.items} updatedAt={fleaMarketState.updatedAt} loading={fleaMarketState.loading} /> : activeTab === "무기 프리셋" ? <WeaponPresetsPage marketItems={fleaMarketState.items} onImportToLoadout={() => setActiveTab("장비 가치")} /> : activeTab === "설정" ? <SettingsPage questVisibility={questVisibility} setQuestVisibility={updateQuestVisibility} showCompletedQuests={showCompletedQuests} setShowCompletedQuests={updateShowCompletedQuests} showPastEventQuests={showPastEventQuests} setShowPastEventQuests={updateShowPastEventQuests} screenshotShortcut={screenshotShortcut} setScreenshotShortcut={updateScreenshotShortcut} screenshotDelayMs={screenshotDelayMs} setScreenshotDelayMs={updateScreenshotDelayMs} screenshotShortcutStatus={screenshotShortcutStatus} screenshotFolder={screenshotFolder} setScreenshotFolder={updateScreenshotFolder} itemScannerEnabled={itemScannerEnabled} setItemScannerEnabled={updateItemScannerEnabled} itemScannerStatus={itemScannerStatus} itemScannerRestarting={itemScannerRestarting} restartItemScanner={() => { void restartItemScanner(); }} /> : activeTab === "필요 아이템" ? <NeededItemsPage profile={profile} completedQuests={completedQuests} onMaterialCountChange={(item, count) => updateProfile({ ...profile, hideoutMaterials: { ...profile.hideoutMaterials, [item]: count } })} onMaterialInRaidCountChange={(item, count) => updateProfile(withMaterialInRaidCount(profile, item, count))} /> : activeTab === "은신처" ? <HideoutPage profile={profile} onLevelChange={(station, level) => updateProfile({ ...profile, hideout: { ...profile.hideout, [station]: level } })} onMaterialCountChange={(item, count) => updateProfile({ ...profile, hideoutMaterials: { ...profile.hideoutMaterials, [item]: count } })} onMaterialInRaidCountChange={(item, count) => updateProfile(withMaterialInRaidCount(profile, item, count))} onBuild={(station, level, costs, firCosts) => updateProfile({ ...profile, hideout: { ...profile.hideout, [station]: level }, hideoutMaterials: Object.fromEntries(Object.entries(profile.hideoutMaterials).map(([item, count]) => [item, Math.max(0, count - (costs[item] ?? 0))])), hideoutMaterialsInRaid: Object.fromEntries(Object.entries(profile.hideoutMaterialsInRaid).map(([item, count]) => [item, Math.max(0, count - (firCosts[item] ?? 0))])) })} traderLevelFor={(id) => { const names: Record<string, string> = { "54cb50c76803fa8b248b4571": "Prapor", "54cb57776803fa99248b456e": "Therapist", "58330581ace78e27b8b10cee": "Skier", "5935c25fb3acc3127c3d8cd9": "Peacekeeper", "5a7c2eca46aef81a7ca2145d": "Mechanic", "5ac3b934156ae10c4430e83c": "Ragman", "5c0647fdd443bc2504c2d371": "Jaeger" }; const trader = names[id]; return trader ? traderLevel(trader, profile.traderRep[trader] ?? 0, profile.level, profile.traderSales[trader] ?? 0) : null; }} /> : activeTab === "방탄판" ? <ItemsPage filterType="armorPlate" /> : activeTab === "방탄 장비" ? <ItemsPage filterType="armor" /> : activeTab === "아이템" ? <ItemsPage /> : activeTab === "퀘스트" ? <QuestsPage completed={completedQuests} setCompleted={setCompletedQuests} completedAt={completedQuestAt} setCompletedAt={setCompletedQuestAt} activeQuests={activeQuests} setQuestActive={updateQuestActive} failedQuests={failedQuests} setQuestFailed={updateQuestFailed} profile={profile} updateProfile={updateProfile} questVisibility={questVisibility} showCompletedQuests={showCompletedQuests} showPastEventQuests={showPastEventQuests} storyProgress={storyProgress} updateStoryProgress={updateStoryProgress} /> : <ComingSoon tab={activeTab} />}
+        {activeTab === "프로필" ? <ProfilePage profile={profile} updateProfile={updateProfile} completedQuests={completedQuests} setCompletedQuests={setCompletedQuests} setCompletedAt={setCompletedQuestAt} resetProfile={resetProfileProgress} /> : activeTab === "맵" ? <MapsPage completedQuests={completedQuests} activeQuests={activeQuests} screenshotShortcutStatus={screenshotShortcutStatus} /> : activeTab === "보스" ? <BossPage /> : activeTab === "상점" ? <ShopPage mode={profile.prestigeMode} /> : activeTab === "스킬" ? <SkillsPage profile={profile} updateProfile={updateProfile} /> : activeTab === "헤드셋" ? <ItemsPage filterType="headphones" /> : activeTab === "주사기" ? <InjectorsPage /> : activeTab === "탄도학" ? <BallisticsPage /> : activeTab === "플리마켓" ? <FleaMarketPage mode={profile.prestigeMode} data={fleaMarketState} onRefresh={() => { void fleaMarketLoader.current?.(true); }} /> : activeTab === "장비 가치" ? <LoadoutPage marketItems={fleaMarketState.items} updatedAt={fleaMarketState.updatedAt} loading={fleaMarketState.loading} /> : activeTab === "무기 프리셋" ? <WeaponPresetsPage marketItems={fleaMarketState.items} onImportToLoadout={() => setActiveTab("장비 가치")} /> : activeTab === "설정" ? <SettingsPage questVisibility={questVisibility} setQuestVisibility={updateQuestVisibility} showCompletedQuests={showCompletedQuests} setShowCompletedQuests={updateShowCompletedQuests} showPastEventQuests={showPastEventQuests} setShowPastEventQuests={updateShowPastEventQuests} screenshotShortcut={screenshotShortcut} setScreenshotShortcut={updateScreenshotShortcut} screenshotDelayMs={screenshotDelayMs} setScreenshotDelayMs={updateScreenshotDelayMs} screenshotShortcutStatus={screenshotShortcutStatus} screenshotFolder={screenshotFolder} setScreenshotFolder={updateScreenshotFolder} itemScannerEnabled={itemScannerEnabled} setItemScannerEnabled={updateItemScannerEnabled} itemScannerStatus={itemScannerStatus} itemScannerRestarting={itemScannerRestarting} restartItemScanner={() => { void restartItemScanner(); }} /> : activeTab === "필요 아이템" ? <NeededItemsPage profile={profile} completedQuests={completedQuests} onMaterialCountChange={(item, count) => updateProfile({ ...profile, hideoutMaterials: { ...profile.hideoutMaterials, [item]: count } })} onMaterialInRaidCountChange={(item, count) => updateProfile(withMaterialInRaidCount(profile, item, count))} /> : activeTab === "은신처" ? <HideoutPage profile={profile} onLevelChange={(station, level) => updateProfile({ ...profile, hideout: { ...profile.hideout, [station]: level } })} onMaterialCountChange={(item, count) => updateProfile({ ...profile, hideoutMaterials: { ...profile.hideoutMaterials, [item]: count } })} onMaterialInRaidCountChange={(item, count) => updateProfile(withMaterialInRaidCount(profile, item, count))} onBuild={(station, level, costs, firCosts) => updateProfile({ ...profile, hideout: { ...profile.hideout, [station]: level }, hideoutMaterials: Object.fromEntries(Object.entries(profile.hideoutMaterials).map(([item, count]) => [item, Math.max(0, count - (costs[item] ?? 0))])), hideoutMaterialsInRaid: Object.fromEntries(Object.entries(profile.hideoutMaterialsInRaid).map(([item, count]) => [item, Math.max(0, count - (firCosts[item] ?? 0))])) })} traderLevelFor={(id) => { const names: Record<string, string> = { "54cb50c76803fa8b248b4571": "Prapor", "54cb57776803fa99248b456e": "Therapist", "58330581ace78e27b8b10cee": "Skier", "5935c25fb3acc3127c3d8cd9": "Peacekeeper", "5a7c2eca46aef81a7ca2145d": "Mechanic", "5ac3b934156ae10c4430e83c": "Ragman", "5c0647fdd443bc2504c2d371": "Jaeger" }; const trader = names[id]; return trader ? traderLevel(trader, profile.traderRep[trader] ?? 0, profile.level, profile.traderSales[trader] ?? 0) : null; }} /> : activeTab === "방탄판" ? <ItemsPage filterType="armorPlate" /> : activeTab === "방탄 장비" ? <ItemsPage filterType="armor" /> : activeTab === "아이템" ? <ItemsPage /> : activeTab === "퀘스트" ? <QuestsPage completed={completedQuests} setCompleted={setCompletedQuests} completedAt={completedQuestAt} setCompletedAt={setCompletedQuestAt} activeQuests={activeQuests} setQuestActive={updateQuestActive} failedQuests={failedQuests} setQuestFailed={updateQuestFailed} setFailedQuests={setFailedQuests} autoFailedSourcesByTarget={autoFailedSourcesByTarget} setAutoFailedSourcesByTarget={setAutoFailedSourcesByTarget} profile={profile} updateProfile={updateProfile} questVisibility={questVisibility} showCompletedQuests={showCompletedQuests} showPastEventQuests={showPastEventQuests} storyProgress={storyProgress} updateStoryProgress={updateStoryProgress} /> : <ComingSoon tab={activeTab} />}
       </main>
     </div>
   );
@@ -585,9 +613,9 @@ function BossEquipmentList({ title, items }: { title: string; items: BossWikiIte
   return <section className="boss-equipment-section"><header><strong>{title}</strong><span>{items.length}종</span></header>{items.length ? <div className="boss-equipment-grid">{items.map((item, index) => <div className="boss-equipment-item" key={`${item.name}-${index}`}>{item.icon ? <img src={item.icon} alt="" loading="lazy" /> : <span className="boss-item-placeholder"><Backpack size={18} /></span>}<strong>{item.name}</strong></div>)}</div> : <p className="boss-empty-detail">위키에 등록된 정보가 없습니다.</p>}</section>;
 }
 
-function BossDetailPanel({ listing, detail }: { listing: BossListing; detail?: BossDetail }) {
+function BossDetailPanel({ listing, detail, onEdit }: { listing: BossListing; detail?: BossDetail; onEdit: () => void }) {
   if (!detail) return <aside className="boss-detail-panel"><span className="eyebrow">WIKI DATA</span><h2>{listing.bossName}</h2><p>이 보스의 영문 위키 상세 데이터를 아직 연결하지 못했습니다.</p><div className="boss-map-tags">{listing.maps.map((map) => <span key={map.name}>{map.name}</span>)}</div></aside>;
-  return <aside className="boss-detail-panel"><header className="boss-detail-heading"><div><span className="eyebrow">BOSS DOSSIER · ENGLISH WIKI</span><h2>{listing.bossName}</h2><p>{listing.maps.map((map) => map.name).join(" · ")}</p><small>무장과 탄약은 영문 위키에 기재된 가능 구성이며 실제 출현 구성과 다를 수 있습니다.</small></div><a href={detail.wikiLink} target="_blank" rel="noreferrer">영문 위키 ↗</a></header>
+  return <aside className="boss-detail-panel"><header className="boss-detail-heading"><div><span className="eyebrow">BOSS DOSSIER · ENGLISH WIKI</span><h2>{listing.bossName}</h2><p>{listing.maps.map((map) => map.name).join(" · ")}</p><small>무장과 탄약은 영문 위키에 기재된 가능 구성이며 실제 출현 구성과 다를 수 있습니다.</small></div><div className="boss-detail-actions"><button type="button" onClick={onEdit}>출현 정보 수정</button><a href={detail.wikiLink} target="_blank" rel="noreferrer">영문 위키 ↗</a></div></header>
     <div className="boss-appearance-list">{listing.maps.map((map) => <div key={map.name}><strong>{map.name}</strong><span>{map.locations.join(" · ") || "구역 미상"}</span>{map.chances.length > 0 && <b>{map.chances.map((chance) => `${Math.round(chance * 100)}%`).join(" / ")}</b>}</div>)}</div>
     {detail.health ? <BossHealthPanel health={detail.health} title="보스 부위별 체력" /> : <p className="boss-empty-detail">영문 위키에서 체력 정보를 찾지 못했습니다.</p>}
     {detail.followerHealth.map((health, index) => <BossHealthPanel key={`follower-${index}`} health={health} title={`호위 병력 체력 ${detail.followerHealth.length > 1 ? index + 1 : ""}`} />)}
@@ -603,6 +631,8 @@ function BossPage() {
   const [details, setDetails] = useState<Record<string, BossDetail>>({});
   const [query, setQuery] = useState("");
   const [selectedMob, setSelectedMob] = useState("");
+  const [editMaps, setEditMaps] = useState<{ name: string; locations: string; chances: string }[] | null>(null);
+  const [bossOverrides, setBossOverrides] = useState<Record<string, BossListing["maps"]>>(() => { try { return JSON.parse(localStorage.getItem("fieldnote.bossAppearanceOverrides") ?? "{}"); } catch { return {}; } });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -633,18 +663,29 @@ function BossPage() {
       if (goonSquad) for (const [mob, bossName, companions] of [["bossBirdEye", "버드아이", ["나이트", "빅파이프"]], ["bossBigPipe", "빅파이프", ["나이트", "버드아이"]]] as [string, string, string[]][]) {
         if (bossDetails[mob]) merged.set(mob, { mob, bossName, maps: goonSquad.maps.map((map) => ({ ...map })), companions });
       }
-      if (!cancelled) { setDetails(bossDetails); const rows = [...merged.values()].sort((a, b) => a.bossName.localeCompare(b.bossName)); setListings(rows); setSelectedMob((current) => current || rows[0]?.mob || ""); }
+      if (!cancelled) { setDetails(bossDetails); const rows = [...merged.values()].map((listing) => ({ ...listing, maps: bossOverrides[listing.mob] ?? listing.maps })).sort((a, b) => a.bossName.localeCompare(b.bossName)); setListings(rows); setSelectedMob((current) => current || rows[0]?.mob || ""); }
     }).catch((reason) => { if (!cancelled) setError(reason instanceof Error ? reason.message : "보스 자료를 불러오지 못했습니다."); })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, []);
+
+  const openBossAppearanceEditor = (listing: BossListing) => setEditMaps(listing.maps.map((map) => ({ name: map.name, locations: map.locations.join(", "), chances: map.chances.map((chance) => String(Math.round(chance * 10000) / 100)).join(", ") })));
+  const saveBossAppearance = () => {
+    if (!selected) return;
+    const maps = (editMaps ?? []).map((map) => ({ name: map.name.trim(), locations: map.locations.split(/[,\n]/).map((value) => value.trim()).filter(Boolean), chances: map.chances.split(/[,\n]/).map((value) => Number(value.trim().replace(/%$/, ""))).filter((value) => Number.isFinite(value) && value >= 0).map((value) => value / 100) })).filter((map) => map.name);
+    const nextOverrides = { ...bossOverrides, [selected.mob]: maps };
+    setBossOverrides(nextOverrides); localStorage.setItem("fieldnote.bossAppearanceOverrides", JSON.stringify(nextOverrides));
+    setListings((current) => current.map((listing) => listing.mob === selected.mob ? { ...listing, maps } : listing));
+    setEditMaps(null);
+  };
 
   const filtered = useMemo(() => listings.filter((listing) => `${listing.bossName} ${listing.maps.map((map) => `${map.name} ${map.locations.join(" ")}`).join(" ")} ${listing.companions.join(" ")}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())), [listings, query]);
   const selected = filtered.find((listing) => listing.mob === selectedMob) ?? filtered[0];
 
   return <section className="page-content boss-page"><header className="page-heading"><div><span className="eyebrow">FIELD GUIDE · BOSSES</span><h1>보스</h1><p>보스를 선택하면 영문 위키 기준 무장, 탄약, 장비와 부위별 체력을 확인합니다.</p></div><span className="item-catalog-total">{filtered.length}명</span></header>
     <div className="boss-toolbar"><label><Search size={16} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="보스 또는 출현 지역 검색" /></label></div>
-    {loading ? <div className="polymarket-empty">보스 데이터를 불러오는 중입니다…</div> : error ? <div className="polymarket-empty">{error}</div> : <div className="boss-browser"><nav className="boss-select-list" aria-label="보스 선택">{filtered.map((listing) => <button type="button" key={listing.mob} className={`boss-select-card ${selected?.mob === listing.mob ? "active" : ""}`} onClick={() => setSelectedMob(listing.mob)}><span className="boss-mark"><Crosshair size={17} /></span><span><strong>{listing.bossName}</strong><small>{listing.maps.map((map) => map.name).join(" · ")}</small></span></button>)}{filtered.length === 0 && <div className="polymarket-empty">조건에 맞는 보스가 없습니다.</div>}</nav>{selected && <BossDetailPanel listing={selected} detail={details[selected.mob]} />}</div>}
+    {loading ? <div className="polymarket-empty">보스 데이터를 불러오는 중입니다…</div> : error ? <div className="polymarket-empty">{error}</div> : <div className="boss-browser"><nav className="boss-select-list" aria-label="보스 선택">{filtered.map((listing) => <button type="button" key={listing.mob} className={`boss-select-card ${selected?.mob === listing.mob ? "active" : ""}`} onClick={() => setSelectedMob(listing.mob)}><span className="boss-mark"><Crosshair size={17} /></span><span><strong>{listing.bossName}</strong><small>{listing.maps.map((map) => map.name).join(" · ")}</small></span></button>)}{filtered.length === 0 && <div className="polymarket-empty">조건에 맞는 보스가 없습니다.</div>}</nav>{selected && <BossDetailPanel listing={selected} detail={details[selected.mob]} onEdit={() => openBossAppearanceEditor(selected)} />}</div>}
+    {editMaps && selected && <div className="boss-editor-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setEditMaps(null); }}><section className="boss-editor" role="dialog" aria-modal="true" aria-labelledby="boss-editor-title"><header><div><span className="eyebrow">BOSS APPEARANCE</span><h2 id="boss-editor-title">{selected.bossName} 출현 정보</h2></div><button type="button" onClick={() => setEditMaps(null)} aria-label="닫기"><X size={18} /></button></header><p>확률은 %로 입력하고, 여러 장소와 확률은 쉼표로 구분하세요.</p><div className="boss-editor-rows">{editMaps.map((map, index) => <div className="boss-editor-row" key={index}><label>맵 이름<input value={map.name} onChange={(event) => setEditMaps((current) => current?.map((entry, itemIndex) => itemIndex === index ? { ...entry, name: event.target.value } : entry) ?? null)} /></label><label>출현 장소<input value={map.locations} placeholder="예: 기숙사, 신골조" onChange={(event) => setEditMaps((current) => current?.map((entry, itemIndex) => itemIndex === index ? { ...entry, locations: event.target.value } : entry) ?? null)} /></label><label>출현 확률 (%)<input value={map.chances} placeholder="예: 35, 42.5" onChange={(event) => setEditMaps((current) => current?.map((entry, itemIndex) => itemIndex === index ? { ...entry, chances: event.target.value } : entry) ?? null)} /></label><button type="button" className="boss-editor-remove" onClick={() => setEditMaps((current) => current?.filter((_, itemIndex) => itemIndex !== index) ?? null)}>맵 삭제</button></div>)}</div><button type="button" className="boss-editor-add" onClick={() => setEditMaps((current) => [...(current ?? []), { name: "", locations: "", chances: "" }])}>맵 추가</button><footer><button type="button" onClick={() => setEditMaps(null)}>취소</button><button type="button" className="primary" onClick={saveBossAppearance}>저장</button></footer></section></div>}
   </section>;
 }
 
@@ -667,7 +708,9 @@ function MapsPage({ completedQuests, activeQuests, screenshotShortcutStatus }: {
   const [markerSearch, setMarkerSearch] = useState("");
   const [selectedMarker, setSelectedMarker] = useState<MapMarker | null>(null);
   const [markerNameDraft, setMarkerNameDraft] = useState("");
+  const [markerCategoryDraft, setMarkerCategoryDraft] = useState<MarkerCategoryId>("userQuest");
   const [markerLabelOverrides, setMarkerLabelOverrides] = useState<Record<string, Record<string, string>>>(() => { try { return JSON.parse(localStorage.getItem("fieldnote.mapMarkerLabels") ?? "{}"); } catch { return {}; } });
+  const [markerCategoryOverrides, setMarkerCategoryOverrides] = useState<Record<string, Record<string, MarkerCategoryId>>>(() => { try { return JSON.parse(localStorage.getItem("fieldnote.mapMarkerCategories") ?? "{}"); } catch { return {}; } });
   const [deletedMarkersByMap, setDeletedMarkersByMap] = useState<Record<string, string[]>>(() => { try { return JSON.parse(localStorage.getItem("fieldnote.deletedMapMarkers") ?? "{}"); } catch { return {}; } });
   const mapCursorCoordinatesRef = useRef<HTMLOutputElement>(null);
   const [questPayload, setQuestPayload] = useState<QuestPayload | null>(null);
@@ -700,7 +743,13 @@ function MapsPage({ completedQuests, activeQuests, screenshotShortcutStatus }: {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/quests/quests.en.json").then((response) => response.json() as Promise<QuestPayload>).then((payload) => { if (!cancelled) setQuestPayload(payload); }).catch((reason) => console.error("Failed to load quests for map markers", reason));
+    fetch("/quests/quests.en.json").then((response) => response.json() as Promise<QuestPayload>).then((payload) => {
+      let edits: Record<number, Partial<QuestRecord>> = {};
+      try { edits = JSON.parse(localStorage.getItem("fieldnote.questEdits") ?? "{}"); } catch { /* Ignore invalid saved quest edits. */ }
+      const quests = payload.quests.map((quest) => ({ ...quest, ...(edits[quest.id] ?? {}) }));
+      quests.push(...Object.values(edits).filter((edit) => edit.id && !payload.quests.some((quest) => quest.id === edit.id)) as QuestRecord[]);
+      if (!cancelled) setQuestPayload({ ...payload, quests });
+    }).catch((reason) => console.error("Failed to load quests for map markers", reason));
     return () => { cancelled = true; };
   }, []);
 
@@ -758,7 +807,7 @@ function MapsPage({ completedQuests, activeQuests, screenshotShortcutStatus }: {
   const groundTileLayout = useMemo(() => showingUpperFloor && selectedMap && groundFloor ? getMapTileLayout(selectedMap, groundFloor) : null, [showingUpperFloor, selectedMap, groundFloor]);
   const tileLayout = useMemo(() => selectedMap && activeFloor ? getMapTileLayout(selectedMap, activeFloor) : null, [selectedMap, activeFloor]);
   const mapCoordinateTransform = useMemo(() => selectedMap?.tileMap ? selectedMap.tileMap.transform.map((value) => value * 2 ** selectedMap.tileMap!.zoom) as [number, number, number, number] : undefined, [selectedMap]);
-  const mapMarkers = useMemo(() => selectedMap ? getMapMarkers(selectedMap).filter((marker) => !(deletedMarkersByMap[selectedName] ?? []).includes(marker.id)).map((marker) => ({ ...marker, label: markerLabelOverrides[selectedName]?.[marker.id] ?? marker.label })) : [], [selectedMap, selectedName, markerLabelOverrides, deletedMarkersByMap]);
+  const mapMarkers = useMemo(() => selectedMap ? getMapMarkers(selectedMap).filter((marker) => !(deletedMarkersByMap[selectedName] ?? []).includes(marker.id)).map((marker) => ({ ...marker, label: markerLabelOverrides[selectedName]?.[marker.id] ?? marker.label, category: markerCategoryOverrides[selectedName]?.[marker.id] ?? marker.category })) : [], [selectedMap, selectedName, markerLabelOverrides, markerCategoryOverrides, deletedMarkersByMap]);
   const questMapMarkers = useMemo(() => selectedMap && questPayload
     ? questPayload.quests.filter((quest) => questMatchesMap(quest, selectedMap)).flatMap((quest) => {
       const categories = questReferenceCategories(quest);
@@ -810,7 +859,7 @@ function MapsPage({ completedQuests, activeQuests, screenshotShortcutStatus }: {
         style={{ left: `${point.left}%`, top: `${point.top}%` }}
         title={marker.label}
         aria-label={marker.label}
-        onClick={(event) => { event.stopPropagation(); if (isOffFloor && markerFloor) setSelectedFloorId(markerFloor.id); setSelectedMarker(marker); setMarkerNameDraft(marker.label); }}
+        onClick={(event) => { event.stopPropagation(); if (isOffFloor && markerFloor) setSelectedFloorId(markerFloor.id); setSelectedMarker(marker); setMarkerNameDraft(marker.label); setMarkerCategoryDraft(marker.category); }}
       >
         {category.symbol}
       </button>
@@ -847,6 +896,17 @@ function MapsPage({ completedQuests, activeQuests, screenshotShortcutStatus }: {
     const rect = mapCanvasRef.current?.getBoundingClientRect();
     if (rect) zoomMapAt(mapZoom * factor, rect.width / 2, rect.height / 2, rect.width, rect.height);
   };
+  useEffect(() => {
+    const canvas = mapCanvasRef.current;
+    if (!canvas) return;
+    const handleWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      zoomMapAt(mapZoom * (event.deltaY < 0 ? 1.15 : 1 / 1.15), event.clientX - rect.left, event.clientY - rect.top, rect.width, rect.height);
+    };
+    canvas.addEventListener("wheel", handleWheel, { passive: false });
+    return () => canvas.removeEventListener("wheel", handleWheel);
+  }, [mapZoom]);
   const mapPercentAt = (clientX: number, clientY: number, rect: DOMRect) => ({
     x: ((clientX - rect.left - mapPan.x) / (rect.width * mapZoom)) * 100,
     y: ((clientY - rect.top - mapPan.y) / (rect.height * mapZoom)) * 100,
@@ -911,6 +971,7 @@ function MapsPage({ completedQuests, activeQuests, screenshotShortcutStatus }: {
     });
     setSelectedMarker(pin);
     setMarkerNameDraft(pin.label);
+    setMarkerCategoryDraft(pin.category);
     setIsAddingUserQuestPin(false);
   };
 
@@ -923,20 +984,22 @@ function MapsPage({ completedQuests, activeQuests, screenshotShortcutStatus }: {
     setSelectedMarker((current) => current?.id === pinId ? null : current);
   };
 
-  const saveMarkerName = () => {
+  const saveMarkerEdits = () => {
     if (!selectedName || !selectedMarker || !markerNameDraft.trim()) return;
     const marker = selectedMarker;
     if (marker.id.startsWith("quest:")) return;
     if (marker.id.startsWith("user-quest:")) {
       setUserQuestPinsByMap((current) => {
-        const next = { ...current, [selectedName]: (current[selectedName] ?? []).map((pin) => pin.id === marker.id ? { ...pin, label: markerNameDraft.trim() } : pin) };
+        const next = { ...current, [selectedName]: (current[selectedName] ?? []).map((pin) => pin.id === marker.id ? { ...pin, label: markerNameDraft.trim(), category: markerCategoryDraft } : pin) };
         localStorage.setItem(USER_QUEST_PINS_KEY, JSON.stringify(next)); return next;
       });
     } else {
       const next = { ...markerLabelOverrides, [selectedName]: { ...(markerLabelOverrides[selectedName] ?? {}), [marker.id]: markerNameDraft.trim() } };
       setMarkerLabelOverrides(next); localStorage.setItem("fieldnote.mapMarkerLabels", JSON.stringify(next));
+      const categoriesNext = { ...markerCategoryOverrides, [selectedName]: { ...(markerCategoryOverrides[selectedName] ?? {}), [marker.id]: markerCategoryDraft } };
+      setMarkerCategoryOverrides(categoriesNext); localStorage.setItem("fieldnote.mapMarkerCategories", JSON.stringify(categoriesNext));
     }
-    setSelectedMarker({ ...marker, label: markerNameDraft.trim() });
+    setSelectedMarker({ ...marker, label: markerNameDraft.trim(), category: markerCategoryDraft });
   };
   const deleteSelectedMarker = () => {
     if (!selectedName || !selectedMarker || selectedMarker.id.startsWith("quest:")) return;
@@ -975,7 +1038,7 @@ function MapsPage({ completedQuests, activeQuests, screenshotShortcutStatus }: {
         <section className="map-layout">
           <div className="map-image-panel">
             <div className="map-image-heading"><span>TACTICAL OVERVIEW</span><b>{selectedMap.displayName}</b></div>
-            <div ref={mapCanvasRef} className={`map-canvas${isAddingUserQuestPin ? " adding-quest-pin" : ""}${isMapPanning ? " panning" : ""}`} style={{ aspectRatio: tileLayout?.aspectRatio ?? selectedMap.aspectRatio }} onPointerDown={handleMapPointerDown} onPointerMove={handleMapPointerMove} onPointerUp={handleMapPointerUp} onPointerCancel={handleMapPointerUp} onWheel={(event) => { event.preventDefault(); const rect = event.currentTarget.getBoundingClientRect(); zoomMapAt(mapZoom * (event.deltaY < 0 ? 1.15 : 1 / 1.15), event.clientX - rect.left, event.clientY - rect.top, rect.width, rect.height); }} onClick={(event) => {
+            <div ref={mapCanvasRef} className={`map-canvas${isAddingUserQuestPin ? " adding-quest-pin" : ""}${isMapPanning ? " panning" : ""}`} style={{ aspectRatio: tileLayout?.aspectRatio ?? selectedMap.aspectRatio }} onPointerDown={handleMapPointerDown} onPointerMove={handleMapPointerMove} onPointerUp={handleMapPointerUp} onPointerCancel={handleMapPointerUp} onClick={(event) => {
               if (suppressMapClick.current) { suppressMapClick.current = false; return; }
               if (!isAddingUserQuestPin || (event.target as HTMLElement).closest(".map-marker")) return;
               const rect = event.currentTarget.getBoundingClientRect();
@@ -1003,7 +1066,7 @@ function MapsPage({ completedQuests, activeQuests, screenshotShortcutStatus }: {
                  coordinates.hidden = false;
                }
              }} onMouseLeave={() => { if (mapCursorCoordinatesRef.current) mapCursorCoordinatesRef.current.hidden = true; }}>
-              <div className="map-view-transform" style={{ transform: `translate(${mapPan.x}px, ${mapPan.y}px) scale(${mapZoom})` }}>
+              <div className="map-view-transform" style={{ transform: `scale(${mapZoom}) translate(${mapPan.x / mapZoom}px, ${mapPan.y / mapZoom}px)` }}>
               {showingUpperFloor && groundFloor && (groundTileLayout ? <div className="map-tile-layer map-ground-floor" aria-hidden="true">{groundTileLayout.tiles.map((tile) => <img key={tile.key} className="map-tile-image" src={tile.src} alt="" loading="lazy" draggable={false} onError={(event) => { event.currentTarget.style.display = "none"; }} style={{ left: `${tile.left}%`, top: `${tile.top}%`, width: `${tile.width}%`, height: `${tile.height}%` }} />)}</div> : <img className="map-ground-floor" src={groundFloor.imagePath} alt="" aria-hidden="true" />)}
               {tileLayout ? <div className="map-tile-layer map-selected-floor" aria-label={`${selectedMap.displayName} ${activeFloor?.name ?? ""} 지도`}>{tileLayout.tiles.map((tile) => <img key={tile.key} className="map-tile-image" src={tile.src} alt="" loading="lazy" draggable={false} onError={(event) => { event.currentTarget.style.display = "none"; }} style={{ left: `${tile.left}%`, top: `${tile.top}%`, width: `${tile.width}%`, height: `${tile.height}%` }} />)}</div> : <img className="map-selected-floor" src={activeFloor?.imagePath ?? selectedMap.imagePath} alt={`${selectedMap.displayName} ${activeFloor?.name ?? ""} 지도`} />}
               {playerScreenshot && (() => {
@@ -1094,11 +1157,11 @@ function MapsPage({ completedQuests, activeQuests, screenshotShortcutStatus }: {
                   );
                 })}
               </div>
-              {selectedMarker && <div className="selected-marker-info"><i className={`marker-key marker-${selectedMarker.category}`}>{mapMarkerCategories.find((category) => category.id === selectedMarker.category)?.symbol}</i><input aria-label="마커 이름" value={markerNameDraft} onChange={(event) => setMarkerNameDraft(event.target.value)} disabled={selectedMarker.id.startsWith("quest:")} /><button type="button" onClick={saveMarkerName} disabled={selectedMarker.id.startsWith("quest:")}>이름 저장</button>{!selectedMarker.id.startsWith("quest:") && <button type="button" onClick={deleteSelectedMarker}>삭제</button>}<button type="button" onClick={() => setSelectedMarker(null)} aria-label="선택한 마커 닫기">×</button></div>}
             </div>
           </aside>
         </section>
       ) : <div className="map-loading">표시할 수 있는 맵 데이터가 없습니다.</div>}
+      {selectedMarker && <div className="map-marker-dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedMarker(null); }}><section className="map-marker-dialog" role="dialog" aria-modal="true" aria-labelledby="map-marker-dialog-title"><header><div><span className="eyebrow">MAP MARKER</span><h2 id="map-marker-dialog-title">마커 정보 수정</h2></div><button type="button" className="map-marker-dialog-close" aria-label="닫기" onClick={() => setSelectedMarker(null)}><X size={18} /></button></header><label>마커 이름<input autoFocus value={markerNameDraft} onChange={(event) => setMarkerNameDraft(event.target.value)} disabled={selectedMarker.id.startsWith("quest:")} /></label><label>카테고리<select value={markerCategoryDraft} onChange={(event) => setMarkerCategoryDraft(event.target.value as MarkerCategoryId)} disabled={selectedMarker.id.startsWith("quest:")}>{[...markerCategories, ...mapMarkerCategories.filter((category) => category.id.startsWith("lootContainer:"))].map((category) => <option key={category.id} value={category.id}>{category.label}</option>)}</select></label><div className="map-marker-dialog-preview"><i className={`marker-key marker-${markerCategoryDraft}`}>{mapMarkerCategories.find((category) => category.id === markerCategoryDraft)?.symbol ?? markerCategories.find((category) => category.id === markerCategoryDraft)?.symbol ?? "C"}</i><span>{selectedMarker.id.startsWith("quest:") ? "퀘스트 목표에서 자동 생성된 마커입니다." : "저장하면 지도와 마커 목록에 변경 사항이 반영됩니다."}</span></div><footer>{!selectedMarker.id.startsWith("quest:") && <button type="button" className="danger" onClick={deleteSelectedMarker}>마커 삭제</button>}<div><button type="button" onClick={() => setSelectedMarker(null)}>취소</button>{!selectedMarker.id.startsWith("quest:") && <button type="button" className="primary" onClick={saveMarkerEdits} disabled={!markerNameDraft.trim()}>저장</button>}</div></footer></section></div>}
     </div>
   );
 }
@@ -1106,6 +1169,7 @@ function MapsPage({ completedQuests, activeQuests, screenshotShortcutStatus }: {
 const questTraders = ["Prapor", "Therapist", "Fence", "Skier", "Peacekeeper", "Mechanic", "Ragman", "Jaeger", "Lightkeeper", "Ref", "BTR Driver"];
 
 function getQuestTrader(quest: QuestRecord) {
+  if (quest.customAccess?.enabled) return quest.customAccess.trader || quest.trader;
   if (quest.wikiTrader || quest.trader) return quest.wikiTrader || quest.trader;
   const text = quest.content.toLowerCase();
   return questTraders.find((trader) => text.includes(trader.toLowerCase())) ?? "Other";
@@ -1118,7 +1182,7 @@ function normalizeKoreanSpacing(text: string) {
 }
 
 const traderNamesKo: Record<string, string> = {
-  Prapor: "프라포르", Therapist: "테라피스트", Fence: "펜스", Skier: "스키어", Peacekeeper: "피스키퍼",
+  Prapor: "프라퍼", Therapist: "테라피스트", Fence: "펜스", Skier: "스키어", Peacekeeper: "피스키퍼",
   Mechanic: "메카닉", Ragman: "래그맨", Jaeger: "예거", Lightkeeper: "라이트키퍼", Ref: "리플", "BTR Driver": "BTR 운전기사",
 };
 const mapNamesKo: Record<string, string> = {
@@ -1134,17 +1198,25 @@ function getQuestSections(content: string) {
     text: content.slice(match.index! + match[0].length, matches[index + 1]?.index ?? content.length).trim(),
   })).filter(({ text }) => text.length > 0);
 }
+function getQuestFailureCondition(quest: QuestRecord) {
+  if (quest.failureCondition !== undefined) return quest.failureCondition.trim();
+  const sections = getQuestSections(quest.content);
+  const explicit = sections.find((section) => /^(?:fail(?:ure)? conditions?)$/i.test(section.title));
+  if (explicit) return explicit.text;
+  const guide = sections.find((section) => section.title.toLowerCase() === "guide")?.text ?? "";
+  return /\b(?:fail|failure|reset|restart|dying|death|disconnect|MIA|run through)\b/i.test(guide) ? guide : "";
+}
 function splitQuestRewardText(text: string) {
   const rewards: string[] = [];
   const dialogue: string[] = [];
   const rewardLine = /^(?:[+\-−]?\s*[\d,.]+\s*(?:exp\b|experience\b|roubles?\b|rubles?\b|rubl\b|₽|x\b|×)|[*•]\s*)|\b(?:exp|experience|roubles?|rubles?|rubl|rep(?:utation)?|unlock(?:s|ed)?|items?|weapons?|ammo|access)\b|₽|경험치|루블|평판|해금|아이템|무기|탄약|방탄|열쇠|장비|상인|레벨/i;
-  for (const rawLine of text.split(/\r?\n/)) {
-    const line = rawLine.trim().replace(/^[*•]\s*/, "");
-    if (!line) continue;
-    if (rewardLine.test(line)) rewards.push(line);
-    else dialogue.push(line);
+  for (const [paragraphIndex, paragraph] of text.trim().split(/\r?\n\s*\r?\n+/).entries()) {
+    const lines = paragraph.split(/\r?\n/).map((line) => line.trim().replace(/^[*•]\s*/, "")).filter(Boolean);
+    if (!lines.length) continue;
+    if (paragraphIndex === 0 || lines.some((line) => rewardLine.test(line))) rewards.push(...lines);
+    else dialogue.push(lines.join(" "));
   }
-  return { rewards, dialogue: dialogue.join(" ") };
+  return { rewards, dialogue: dialogue.join("\n\n") };
 }
 function getQuestPrerequisites(quest: QuestRecord) {
   return quest.wikiPrerequisites ?? quest.prerequisites;
@@ -1180,13 +1252,17 @@ function getQuestTraderReputationRewards(quest: QuestRecord) {
 
 const OBJECTIVE_PROGRESS_KEY = "fieldnote.questObjectiveProgress";
 type ObjectiveState = Record<string, number[]>;
+function inferObjectiveTotal(text: string) {
+  const count = text.match(/(?:[\u00D7x]\s*(\d+)|times?\s+(\d+)|(\d+)\s*(?:items?|kills?|scavs?|pmcs?)|(\d+)\s*(?:\uAC1C|\uD68C|\uB9C8\uB9AC|\uACF3))/i);
+  return Math.max(1, Number(count?.slice(1).find(Boolean) ?? 1));
+}
 function questObjectives(quest: QuestRecord, showOriginal = false) {
   const translated = quest.objectivesKo?.filter(Boolean) ?? [];
   const source = getQuestSections(quest.content).find((section) => section.title.toLowerCase() === "objectives")?.text ?? "";
   const sourceLines = source.split("\n").map((line) => line.replace(/^\s*[*#:-]+\s*/, "").trim()).filter(Boolean);
   const lines = showOriginal || !translated.length ? sourceLines : translated;
   const totals = questWikiPage(quest) === "bad_rep_evidence" ? [1, 1, 1, 1, 1] : [];
-  return lines.map((rawText, index) => { const text = showOriginal ? rawText : normalizeKoreanSpacing(rawText); const count = text.match(/(?:[\u00D7x]\s*(\d+)|times?\s+(\d+)|(\d+)\s*(?:items?|kills?|scavs?|pmcs?)|(\d+)\s*(?:\uAC1C|\uD68C|\uB9C8\uB9AC|\uACF3))/i); return { text, total: totals[index] ?? Math.max(1, Number(count?.slice(1).find(Boolean) ?? 1)) }; });
+  return lines.map((rawText, index) => { const text = showOriginal ? rawText : normalizeKoreanSpacing(rawText); return { text, total: Math.max(1, quest.objectiveCounts?.[index] ?? totals[index] ?? inferObjectiveTotal(text)) }; });
 }
 function koreanQuestWikiSearchUrl(quest: QuestRecord) {
   const query = [quest.titleKo, quest.title].filter(Boolean).join(" ");
@@ -1224,6 +1300,19 @@ function prerequisiteGroups(raw: string, quests: QuestRecord[]) {
   return groups;
 }
 function questConditionLabel(quest: QuestRecord, quests: QuestRecord[], mode: GameMode = "PVE") {
+  if (quest.customAccess?.enabled) {
+    const access = quest.customAccess;
+    const traderConditions = access.traderRequirements?.length
+      ? access.traderRequirements.map((entry) => `${toKoreanTrader(entry.trader)}${entry.loyaltyLevel > 0 ? ` LL${entry.loyaltyLevel}` : ""}${entry.minimumReputation != null ? ` 평판 ${entry.minimumReputation} 이상` : ""}`)
+      : [access.loyaltyLevel > 0 ? `${toKoreanTrader(access.trader)} LL${access.loyaltyLevel}` : "", access.minimumReputation != null ? `${toKoreanTrader(access.trader)} 평판 ${access.minimumReputation} 이상` : ""];
+    const conditions = [
+      access.trader ? toKoreanTrader(access.trader) : "상인 미지정",
+      access.playerLevel > 0 ? `레벨 ${access.playerLevel} 이상` : "",
+      ...traderConditions,
+      access.prerequisiteQuestCount > 0 ? `선행 퀘스트 ${access.prerequisiteQuestCount}개 완료` : "",
+    ].filter(Boolean);
+    return conditions.join(" · ") || "선행 조건 없음";
+  }
   const prerequisite = getQuestPrerequisites(quest);
   const groups = prerequisiteGroups(prerequisite, quests);
   const requirements = getQuestRequirements(quest).trim();
@@ -1284,6 +1373,44 @@ function hasUnresolvedQuestRequirement(requirements: string, quests: QuestRecord
 }
 function questConditionsMet(quest: QuestRecord, payload: QuestPayload, completed: Set<number>, completedAt: Record<number, number>, activeQuests: Set<number>, failedQuests: Set<number>, profile: PlayerProfile, storyProgress: StoryProgress) {
   if (!isQuestAvailableInMode(quest, profile.prestigeMode)) return false;
+  if (quest.customAccess?.enabled) {
+    const access = quest.customAccess;
+    if (access.playerLevel > profile.level) return false;
+    if (!traderQuestAccessMet(access.trader, payload, completed, activeQuests, storyProgress)) return false;
+    const traderRequirements = access.traderRequirements?.length ? access.traderRequirements : [{ trader: access.trader, loyaltyLevel: access.loyaltyLevel, minimumReputation: access.minimumReputation }];
+    for (const requirement of traderRequirements) {
+      if (!traderQuestAccessMet(requirement.trader, payload, completed, activeQuests, storyProgress)) return false;
+      const traderRep = profile.traderRep[requirement.trader] ?? 0;
+      if (requirement.loyaltyLevel > 0 && (traderLevel(requirement.trader, traderRep, profile.level, profile.traderSales[requirement.trader] ?? 0) ?? 0) < requirement.loyaltyLevel) return false;
+      if (requirement.minimumReputation != null && traderRep < requirement.minimumReputation) return false;
+    }
+    if (access.prerequisiteQuestCount > 0) {
+      const normalized = (value: string) => value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+      const namedQuests = access.prerequisiteQuestTitles.map((title) => {
+        const key = normalized(title);
+        return payload.quests.find((candidate) => normalized(candidate.title) === key || normalized(candidate.titleKo) === key || normalized(questWikiPage(candidate)) === key);
+      }).filter((candidate): candidate is QuestRecord => !!candidate);
+      const candidates = access.prerequisiteQuestTitles.length ? namedQuests : payload.quests.filter((candidate) => {
+        if (getQuestTrader(candidate) !== access.trader) return false;
+        return access.loyaltyLevel === 0 || (explicitTraderLevel(candidate) ?? 0) <= access.loyaltyLevel;
+      });
+      if (candidates.length < access.prerequisiteQuestCount || candidates.filter((candidate) => completed.has(candidate.id)).length < access.prerequisiteQuestCount) return false;
+    }
+    const requirements = getQuestRequirements(quest);
+    const skillMatch = requirements.match(/(?:required\s+)?(\d+)\s+([A-Za-z ]+?)\s+skill\s+level/i);
+    if (skillMatch) {
+      const skill = skillCatalog.find((item) => item.name.toLowerCase() === skillMatch[2].trim().toLowerCase());
+      if (skill && (profile.skills[skill.id] ?? 0) < Number(skillMatch[1])) return false;
+    }
+    if (/must be playing in the seasonal mode/i.test(requirements) || /only obtainable by BEAR PMCs/i.test(requirements) || /only obtainable by buyers of the .* edition/i.test(requirements)) return false;
+    for (const chapter of mainStoryChapters) {
+      if (!requirements.toLowerCase().includes(chapter.title.toLowerCase()) || !/story chapter/i.test(requirements)) continue;
+      const state = storyProgress[chapter.title] ?? "not-started";
+      const explicitlyNeedsCompletion = new RegExp(`complete[^.\\n]*story chapter[^.\\n]*${chapter.title}`, "i").test(requirements);
+      if (state === "not-started" || (explicitlyNeedsCompletion && state !== "completed")) return false;
+    }
+    return true;
+  }
   const modeData = questAccessData.modes[profile.prestigeMode === "PVE" ? "pve" : "pvp"][questWikiPage(quest)];
   const apiParentFor = (requirement: QuestAccessTaskRequirement) => {
     const parentKey = questPageKey(requirement.page);
@@ -1487,7 +1614,137 @@ function TicketEndingPanel({ ending, onChange }: { ending: TicketEnding; onChang
   return <section className="ticket-ending-panel"><div className="ticket-ending-heading"><div><span className="eyebrow">ENDING ROUTE</span><h3>The Ticket · {ending}</h3></div><label>목표 엔딩<select value={ending} onChange={(event) => onChange(event.target.value as TicketEnding)}>{Object.keys(ticketEndings).map((name) => <option key={name} value={name}>{name}</option>)}</select></label></div><p>{route.premise}</p><ol>{route.steps.map((step) => <li key={step}>{step}</li>)}</ol><div className="ticket-ending-achievement"><strong>관련 업적</strong><span>{route.achievement}</span></div><p className="ticket-ending-warning">분기 주의: {route.lockouts}</p></section>;
 }
 
-function QuestsPage({ completed, setCompleted, completedAt, setCompletedAt, activeQuests, setQuestActive, failedQuests, setQuestFailed, profile, updateProfile, questVisibility, showCompletedQuests, showPastEventQuests, storyProgress, updateStoryProgress }: { completed: Set<number>; setCompleted: (value: Set<number>) => void; completedAt: Record<number, number>; setCompletedAt: (value: Record<number, number>) => void; activeQuests: Set<number>; setQuestActive: (questId: number, active: boolean) => void; failedQuests: Set<number>; setQuestFailed: (questId: number) => void; profile: PlayerProfile; updateProfile: (value: PlayerProfile) => void; questVisibility: QuestVisibility; showCompletedQuests: boolean; showPastEventQuests: boolean; storyProgress: StoryProgress; updateStoryProgress: (chapter: string, value: StoryProgress[string]) => void }) {
+type QuestEditorModalProps = { quest: QuestRecord; quests: QuestRecord[]; mode: GameMode; itemNames: Record<string, string>; itemSearchNames: Record<string, string>; onCancel: () => void; onSave: (edit: Partial<QuestRecord>) => void };
+function QuestEditorModal({ quest, quests, mode, itemNames, itemSearchNames, onCancel, onSave }: QuestEditorModalProps) {
+  const modeKey = mode === "PVE" ? "pve" : "pvp";
+  const variants = questAccessData.modes[modeKey][questWikiPage(quest)] ?? [];
+  const variant = variants.find((entry) => entry.enforceRequirements) ?? variants[0];
+  const initialAccess = quest.customAccess?.enabled ? quest.customAccess : null;
+  const initialTrader = initialAccess?.trader || quest.wikiTrader || quest.trader || "Other";
+  const traderRequirement = variant?.traderRequirements.find((entry) => entry.trader === initialTrader && entry.type === "level");
+  const reputationRequirement = variant?.traderRequirements.find((entry) => entry.trader === initialTrader && entry.type === "reputation");
+  const countRequirement = variant?.taskCountRequirements?.find((entry) => entry.trader === initialTrader);
+  const prerequisiteTitles = initialAccess?.prerequisiteQuestTitles ?? countRequirement?.tasks.map((entry) => entry.title) ?? prerequisiteGroups(getQuestPrerequisites(quest), quests).flatMap((group) => group.map((id) => quests.find((entry) => entry.id === id)?.title ?? ""));
+  const initialTraderRequirements = initialAccess?.traderRequirements ?? [{ trader: initialTrader, loyaltyLevel: initialAccess?.loyaltyLevel ?? countRequirement?.level ?? traderRequirement?.value ?? explicitTraderLevel(quest) ?? 0, minimumReputation: initialAccess?.minimumReputation ?? (reputationRequirement?.value ?? null) }];
+  const initialObjectives = (quest.objectivesKo?.length ? quest.objectivesKo : getQuestSections(quest.content).find((section) => section.title.toLowerCase() === "objectives")?.text.split(/\r?\n/) ?? []).map((line) => line.trim()).filter(Boolean);
+  const [title, setTitle] = useState(quest.title);
+  const [titleKo, setTitleKo] = useState(quest.titleKo);
+  const [trader, setTrader] = useState(initialTrader);
+  const [accessEnabled, setAccessEnabled] = useState(true);
+  const [playerLevel, setPlayerLevel] = useState(initialAccess?.playerLevel ?? variant?.playerLevel ?? 0);
+  const [prerequisiteQuestTitles, setPrerequisiteQuestTitles] = useState(prerequisiteTitles.join("\n"));
+  const [prerequisiteSearch, setPrerequisiteSearch] = useState("");
+  const [prerequisiteQuestCount, setPrerequisiteQuestCount] = useState(initialAccess?.prerequisiteQuestCount ?? countRequirement?.count ?? prerequisiteGroups(getQuestPrerequisites(quest), quests).length);
+  const [traderRequirements, setTraderRequirements] = useState<QuestCustomTraderRequirement[]>(initialTraderRequirements.map((entry) => ({ ...entry })));
+  const sectionText = (sectionName: string) => getQuestSections(quest.content).find((section) => section.title.toLowerCase() === sectionName.toLowerCase())?.text ?? "";
+  const [dialogue, setDialogue] = useState(quest.sectionsKo?.find((section) => section.title.toLowerCase() === "dialogue")?.text ?? sectionText("Dialogue"));
+  const [objectives, setObjectives] = useState(initialObjectives.join("\n"));
+  const [objectiveCounts, setObjectiveCounts] = useState(initialObjectives.map((objective, index) => Math.max(1, quest.objectiveCounts?.[index] ?? inferObjectiveTotal(objective))));
+  const [rewards, setRewards] = useState(quest.sectionsKo?.find((section) => section.title.toLowerCase() === "rewards")?.text ?? sectionText("Rewards"));
+  const [linkedMarkers, setLinkedMarkers] = useState(quest.linkedMarkers ?? []);
+  const initialSubmitGroups = quest.customSubmitGroups ?? questSubmitData.modes[modeKey].find((entry) => entry.questId === quest.id)?.groups.filter((group) => group.type === "giveItem") ?? [];
+  const [submitGroups, setSubmitGroups] = useState<QuestSubmitGroup[]>(initialSubmitGroups.map((group) => ({ ...group, items: [...group.items] })));
+  const [submitSearches, setSubmitSearches] = useState<Record<number, string>>({});
+  const [mutuallyExclusiveQuestIds, setMutuallyExclusiveQuestIds] = useState<number[]>(() => [...new Set([...(quest.mutuallyExclusiveQuestIds ?? []), ...quests.filter((candidate) => candidate.mutuallyExclusiveQuestIds?.includes(quest.id)).map((candidate) => candidate.id)])]);
+  const [failureCondition, setFailureCondition] = useState(() => quest.failureCondition ?? getQuestFailureCondition(quest));
+  const [resetObjectiveProgressOnFail, setResetObjectiveProgressOnFail] = useState(() => quest.resetObjectiveProgressOnFail ?? /\b(?:reset|restart)\b/i.test(getQuestFailureCondition(quest)));
+  const [autoFailSearch, setAutoFailSearch] = useState("");
+  const [mapName, setMapName] = useState(quest.linkedMarkers?.[0]?.map ?? "");
+  const [markerSearch, setMarkerSearch] = useState("");
+  const [maps, setMaps] = useState<MapOption[]>([]);
+  const [mapsLoading, setMapsLoading] = useState(false);
+  const [mapsLoaded, setMapsLoaded] = useState(false);
+  const [mapsError, setMapsError] = useState(false);
+  const [markerRevision, setMarkerRevision] = useState(0);
+
+  const hasMarkerSearch = markerSearch.trim().length >= 2;
+  useEffect(() => {
+    if (!hasMarkerSearch || mapsLoaded || mapsLoading || mapsError) return;
+    setMapsLoading(true);
+    Promise.all([fetch("/maps/catalog.json"), fetch("/maps/regular.json")]).then(async ([catalogResponse, mapsResponse]) => {
+      if (!catalogResponse.ok || !mapsResponse.ok) throw new Error("Map data unavailable");
+      const catalog = await catalogResponse.json() as MapCatalogEntry[];
+      const cachedPayload = await mapsResponse.json();
+      const mapOptions = toMapOptions(Object.values((cachedPayload.data?.maps ?? cachedPayload) as Record<string, TarkovMap>), catalog);
+      setMaps(mapOptions);
+      const preferred = quest.linkedMarkers?.[0]?.map ?? mapOptions.find((item) => questMatchesMap(quest, item))?.normalizedName ?? mapOptions[0]?.normalizedName ?? "";
+      setMapName((current) => current || preferred);
+      setMapsLoaded(true);
+    }).catch((reason) => { console.warn("Could not load quest editor map markers", reason); setMapsError(true); }).finally(() => setMapsLoading(false));
+  }, [hasMarkerSearch, mapsLoaded, mapsLoading, mapsError, quest]);
+
+  const selectedMap = maps.find((item) => item.normalizedName === mapName);
+  const availableMarkers = useMemo(() => {
+    if (!selectedMap || !hasMarkerSearch) return [];
+    let userPins: Record<string, MapMarker[]> = {};
+    let overrides: Record<string, Record<string, string>> = {};
+    try { userPins = JSON.parse(localStorage.getItem(USER_QUEST_PINS_KEY) ?? "{}"); } catch { /* Ignore invalid saved pins. */ }
+    try { overrides = JSON.parse(localStorage.getItem("fieldnote.mapMarkerLabels") ?? "{}"); } catch { /* Ignore invalid saved labels. */ }
+    return [...getMapMarkers(selectedMap).map((marker) => ({ ...marker, label: overrides[mapName]?.[marker.id] ?? marker.label })), ...(userPins[mapName] ?? [])];
+  }, [selectedMap, mapName, hasMarkerSearch, markerRevision]);
+  const matchingMarkers = useMemo(() => availableMarkers.filter((marker) => `${marker.label} ${marker.searchText ?? ""}`.toLocaleLowerCase().includes(markerSearch.trim().toLocaleLowerCase())), [availableMarkers, markerSearch]);
+  const toggleMarker = (marker: MapMarker) => {
+    if (linkedMarkers.some((entry) => entry.map === mapName && entry.markerId === marker.id)) {
+      setLinkedMarkers((current) => current.filter((entry) => entry.map !== mapName || entry.markerId !== marker.id));
+      return;
+    }
+    if (marker.category === "userQuest") { setLinkedMarkers((current) => [...current, { map: mapName, markerId: marker.id }]); return; }
+    let pins: Record<string, MapMarker[]> = {};
+    try { pins = JSON.parse(localStorage.getItem(USER_QUEST_PINS_KEY) ?? "{}"); } catch { /* Start with an empty pin collection. */ }
+    const duplicate: MapMarker = { ...marker, id: `user-quest:${crypto.randomUUID()}`, groupId: undefined, category: "userQuest", searchText: `${marker.searchText ?? ""} ${marker.label}` };
+    localStorage.setItem(USER_QUEST_PINS_KEY, JSON.stringify({ ...pins, [mapName]: [...(pins[mapName] ?? []), duplicate] }));
+    setMarkerRevision((revision) => revision + 1);
+    setLinkedMarkers((current) => [...current, { map: mapName, markerId: duplicate.id }]);
+  };
+  const updateObjectives = (value: string) => {
+    const rows = value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+    setObjectives(value);
+    setObjectiveCounts((current) => rows.map((row, index) => current[index] ?? inferObjectiveTotal(row)));
+  };
+  const normalizedQuestSearch = (value: string) => value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const selectedPrerequisites = prerequisiteQuestTitles.split(/\r?\n/).map((title) => title.trim()).filter(Boolean);
+  const prerequisiteResults = useMemo(() => {
+    const search = normalizedQuestSearch(prerequisiteSearch);
+    if (search.length < 2) return [];
+    const selectedKeys = new Set(selectedPrerequisites.map(normalizedQuestSearch));
+    return quests.filter((candidate) => candidate.id !== quest.id
+      && !selectedKeys.has(normalizedQuestSearch(candidate.title))
+      && !selectedKeys.has(normalizedQuestSearch(candidate.titleKo))
+      && [candidate.title, candidate.titleKo, questWikiPage(candidate)].some((value) => normalizedQuestSearch(value).includes(search)))
+      .slice(0, 20);
+  }, [quests, quest, prerequisiteSearch, prerequisiteQuestTitles]);
+  const autoFailResults = useMemo(() => {
+    const search = normalizedQuestSearch(autoFailSearch);
+    if (search.length < 2) return [];
+    return quests.filter((candidate) => candidate.id !== quest.id && !mutuallyExclusiveQuestIds.includes(candidate.id)
+      && normalizedQuestSearch(`${candidate.title} ${candidate.titleKo}`).includes(search)).slice(0, 20);
+  }, [quests, quest.id, autoFailSearch, mutuallyExclusiveQuestIds]);
+  const addPrerequisite = (candidate: QuestRecord) => {
+    if (selectedPrerequisites.some((title) => normalizedQuestSearch(title) === normalizedQuestSearch(candidate.title))) return;
+    setPrerequisiteQuestTitles([...selectedPrerequisites, candidate.title].join("\n"));
+    setPrerequisiteSearch("");
+  };
+  const submitItemSearchResults = (query: string) => {
+    const normalized = query.trim().toLocaleLowerCase();
+    if (normalized.length < 2) return [] as [string, string][];
+    return Object.entries(itemNames).filter(([id, name]) => `${name} ${itemSearchNames[id] ?? ""} ${id}`.toLocaleLowerCase().includes(normalized)).slice(0, 12);
+  };
+  const addSubmitItem = (groupIndex: number, itemId: string) => {
+    setSubmitGroups((current) => current.map((group, index) => index === groupIndex && !group.items.includes(itemId) ? { ...group, items: [...group.items, itemId] } : group));
+    setSubmitSearches((current) => ({ ...current, [groupIndex]: "" }));
+  };
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const objectiveRows = objectives.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+    const cleanTraderRequirements = traderRequirements.map((entry) => ({ trader: entry.trader, loyaltyLevel: Math.max(0, Math.min(4, Math.floor(entry.loyaltyLevel || 0))), minimumReputation: entry.minimumReputation != null && Number.isFinite(entry.minimumReputation) ? entry.minimumReputation : null })).filter((entry) => entry.trader && (entry.loyaltyLevel > 0 || entry.minimumReputation != null));
+    const customAccess: QuestCustomAccess = { enabled: accessEnabled, trader, playerLevel: Math.max(0, Math.floor(playerLevel || 0)), loyaltyLevel: 0, minimumReputation: null, traderRequirements: cleanTraderRequirements, prerequisiteQuestTitles: selectedPrerequisites, prerequisiteQuestCount: Math.max(0, Math.floor(prerequisiteQuestCount || 0)) };
+    const sectionsKo = [...(quest.sectionsKo ?? []).filter((section) => !["dialogue", "rewards"].includes(section.title.toLowerCase())), { title: "Dialogue", titleKo: "대화", text: dialogue.trim(), translationSource: "사용자 편집" }, { title: "Rewards", titleKo: "보상", text: rewards.trim(), translationSource: "사용자 편집" }];
+    onSave({ title: title.trim() || quest.title, titleKo: titleKo.trim() || title.trim() || quest.titleKo, trader, wikiTrader: trader, customAccess, map: linkedMarkers[0]?.map ?? quest.map, linkedMarkers, sectionsKo, objectivesKo: objectiveRows, objectiveCounts: objectiveRows.map((_, index) => Math.max(1, Math.floor(objectiveCounts[index] || 1))), customSubmitGroups: submitGroups.map((group) => ({ ...group, type: "giveItem", count: Math.max(1, Math.floor(group.count || 1)), items: [...new Set(group.items.map((item) => item.trim()).filter(Boolean))] })).filter((group) => group.items.length > 0), mutuallyExclusiveQuestIds: [...new Set(mutuallyExclusiveQuestIds)], failureCondition: failureCondition.trim(), resetObjectiveProgressOnFail });
+  };
+  return <div className="quest-editor-backdrop"><form className="quest-editor" onSubmit={submit}><h3>퀘스트 편집</h3><label>영문 퀘스트명<input value={title} onChange={(event) => setTitle(event.target.value)} /></label><label>한글 퀘스트명<input value={titleKo} onChange={(event) => setTitleKo(event.target.value)} /></label><label>대화<textarea value={dialogue} onChange={(event) => setDialogue(event.target.value)} /></label><label>목표 (한 줄에 하나씩)<textarea value={objectives} onChange={(event) => updateObjectives(event.target.value)} /></label><fieldset className="quest-objective-count-editor"><legend>목표별 필요 체크 수</legend><div className="quest-objective-count-list">{objectives.split(/\r?\n/).map((objective, index) => objective.trim() ? <label key={`${index}-${objective}`}>목표 {index + 1}: {objective}<input type="number" min="1" value={objectiveCounts[index] ?? inferObjectiveTotal(objective)} onChange={(event) => setObjectiveCounts((current) => current.map((count, countIndex) => countIndex === index ? Math.max(1, Math.floor(Number(event.target.value) || 1)) : count))} /></label> : null)}</div></fieldset><label>보상<textarea value={rewards} onChange={(event) => setRewards(event.target.value)} /></label><fieldset className="quest-submit-editor"><legend>아이템 제출 체크 항목</legend><p className="quest-submit-editor-help">제출 체크마다 그룹을 하나씩 추가하세요. 각 그룹은 별도 체크 항목이며, 그룹 안의 아이템들은 제출 가능한 대체 선택지입니다.</p>{submitGroups.map((group, index) => <article className="quest-submit-editor-group" key={index}><header><div><strong>제출 체크 {index + 1}</strong><small>이 체크에서 제출할 아이템 선택지</small></div><button type="button" onClick={() => setSubmitGroups((current) => current.filter((_, groupIndex) => groupIndex !== index))}>그룹 삭제</button></header><label>그룹 이름<input value={group.label ?? ""} onChange={(event) => setSubmitGroups((current) => current.map((entry, groupIndex) => groupIndex === index ? { ...entry, label: event.target.value } : entry))} /></label><div className="quest-submit-editor-options"><label>제출 수량<input type="number" min="1" value={group.count} onChange={(event) => setSubmitGroups((current) => current.map((entry, groupIndex) => groupIndex === index ? { ...entry, count: Math.max(1, Number(event.target.value) || 1) } : entry))} /></label><label><input type="checkbox" checked={group.foundInRaid} onChange={(event) => setSubmitGroups((current) => current.map((entry, groupIndex) => groupIndex === index ? { ...entry, foundInRaid: event.target.checked } : entry))} />인레이드 필요</label><label><input type="checkbox" checked={group.optional} onChange={(event) => setSubmitGroups((current) => current.map((entry, groupIndex) => groupIndex === index ? { ...entry, optional: event.target.checked } : entry))} />선택 항목</label></div><label className="quest-submit-search-label">아이템명 검색<input value={submitSearches[index] ?? ""} onChange={(event) => setSubmitSearches((current) => ({ ...current, [index]: event.target.value }))} placeholder="한글/영문 이름으로 검색" /></label>{(submitSearches[index] ?? "").trim().length >= 2 && <div className="quest-submit-item-search-results">{submitItemSearchResults(submitSearches[index] ?? "").filter(([itemId]) => !group.items.includes(itemId)).map(([itemId, itemName]) => <button type="button" key={itemId} onClick={() => addSubmitItem(index, itemId)}><span>{itemName}</span><small>{itemId}</small></button>)}{!submitItemSearchResults(submitSearches[index] ?? "").filter(([itemId]) => !group.items.includes(itemId)).length && <small>추가할 수 있는 검색 결과가 없습니다.</small>}</div>}<div className="quest-submit-selected-items"><strong>선택한 아이템 · {group.items.length}종</strong>{group.items.length ? group.items.map((itemId) => <div key={itemId}><span>{itemNames[itemId] ?? itemId}</span><small>{itemId}</small><button type="button" aria-label={`${itemNames[itemId] ?? itemId} 제거`} onClick={() => setSubmitGroups((current) => current.map((entry, groupIndex) => groupIndex === index ? { ...entry, items: entry.items.filter((value) => value !== itemId) } : entry))}>제거</button></div>) : <small>아이템 이름을 검색해 추가하세요.</small>}</div></article>)}<button type="button" onClick={() => setSubmitGroups((current) => [...current, { type: "giveItem", count: 1, optional: false, foundInRaid: false, items: [] }])}>제출 그룹 추가</button></fieldset><fieldset className="quest-marker-editor"><legend>목표 마커 연결</legend><label>마커 검색 (2자 이상 입력 시 불러옵니다)<input value={markerSearch} onChange={(event) => setMarkerSearch(event.target.value)} placeholder="마커명 검색" /></label>{mapsLoaded && <label>맵<select value={mapName} onChange={(event) => setMapName(event.target.value)}>{maps.map((map) => <option key={map.normalizedName} value={map.normalizedName}>{map.displayName}</option>)}</select></label>}<div className="quest-editor-marker-list">{mapsLoading ? <small>맵과 마커를 불러오는 중입니다…</small> : mapsError ? <small>맵 마커 데이터를 불러오지 못했습니다.</small> : markerSearch.trim().length < 2 ? <small>마커를 찾으려면 검색어를 2자 이상 입력하세요.</small> : matchingMarkers.map((marker) => { const checked = linkedMarkers.some((entry) => entry.map === mapName && entry.markerId === marker.id); return <label className="quest-editor-marker-option" key={marker.id}><input type="checkbox" checked={checked} onChange={() => toggleMarker(marker)} /><span>{marker.label}</span><small>{marker.category === "userQuest" ? "퀘스트용" : "연결 시 복제"}</small></label>; })}{mapsLoaded && markerSearch.trim().length >= 2 && !matchingMarkers.length && <small>일치하는 마커가 없습니다.</small>}</div></fieldset><fieldset className="quest-access-editor"><legend>개방 조건</legend><label className="quest-access-enabled"><input type="checkbox" checked={accessEnabled} onChange={(event) => setAccessEnabled(event.target.checked)} />직접 설정</label>{accessEnabled && <><label>상인<select value={trader} onChange={(event) => setTrader(event.target.value)}>{["Other", ...questTraders].map((name) => <option key={name} value={name}>{traderNamesKo[name] ?? name}</option>)}</select></label><label>플레이어 레벨<input type="number" min="0" value={playerLevel} onChange={(event) => setPlayerLevel(Number(event.target.value))} /></label><section className="quest-trader-requirements"><strong>상인별 평판 조건</strong>{traderRequirements.map((requirement, index) => <div className="quest-trader-requirement" key={index}><select aria-label="조건 상인" value={requirement.trader} onChange={(event) => setTraderRequirements((current) => current.map((entry, entryIndex) => entryIndex === index ? { ...entry, trader: event.target.value } : entry))}>{questTraders.map((name) => <option key={name} value={name}>{traderNamesKo[name] ?? name}</option>)}</select><select aria-label="필요 평판 등급" value={requirement.loyaltyLevel} onChange={(event) => setTraderRequirements((current) => current.map((entry, entryIndex) => entryIndex === index ? { ...entry, loyaltyLevel: Number(event.target.value) } : entry))}><option value={0}>등급 조건 없음</option>{[1, 2, 3, 4].map((level) => <option key={level} value={level}>LL{level} 이상</option>)}</select><input aria-label="최소 상인 평판" type="number" step="0.01" value={requirement.minimumReputation ?? ""} placeholder="최소 평판 점수" onChange={(event) => setTraderRequirements((current) => current.map((entry, entryIndex) => entryIndex === index ? { ...entry, minimumReputation: event.target.value.trim() === "" ? null : Number(event.target.value) } : entry))} /><button type="button" onClick={() => setTraderRequirements((current) => current.filter((_, entryIndex) => entryIndex !== index))}>조건 삭제</button></div>)}<button type="button" onClick={() => setTraderRequirements((current) => [...current, { trader: questTraders.find((name) => !current.some((entry) => entry.trader === name)) ?? questTraders[0], loyaltyLevel: 1, minimumReputation: null }])}>상인 평판 조건 추가</button></section><label>필요 선행 퀘스트 수<input type="number" min="0" value={prerequisiteQuestCount} onChange={(event) => setPrerequisiteQuestCount(Number(event.target.value))} /></label><label>선행 퀘스트 검색 (영문/한글)<input value={prerequisiteSearch} onChange={(event) => setPrerequisiteSearch(event.target.value)} placeholder="퀘스트 이름 입력" /></label>{prerequisiteSearch.trim().length >= 2 && <div className="quest-prerequisite-search-results">{prerequisiteResults.map((candidate) => <button type="button" key={candidate.id} onClick={() => addPrerequisite(candidate)}><strong>{candidate.titleKo || candidate.title}</strong><small>{candidate.title}</small></button>)}{!prerequisiteResults.length && <small>검색 결과가 없습니다.</small>}</div>}<div className="quest-prerequisite-selected"><strong>선행 퀘스트 목록</strong>{selectedPrerequisites.map((title, index) => { const parent = quests.find((candidate) => normalizedQuestSearch(candidate.title) === normalizedQuestSearch(title) || normalizedQuestSearch(candidate.titleKo) === normalizedQuestSearch(title)); return <div key={`${title}-${index}`}><span>{parent ? `${parent.titleKo || parent.title} · ${parent.title}` : title}</span><button type="button" onClick={() => setPrerequisiteQuestTitles((current) => current.split(/\r?\n/).filter((_, itemIndex) => itemIndex !== index).join("\n"))}>삭제</button></div>; })}</div></>}</fieldset><fieldset className="quest-failure-editor"><legend>실패 조건</legend><label>실패 조건 설명<textarea value={failureCondition} onChange={(event) => setFailureCondition(event.target.value)} placeholder="예: 사망하거나 제한된 탈출 상태가 누적되면 진행도를 초기화" /></label><label className="quest-failure-reset"><input type="checkbox" checked={resetObjectiveProgressOnFail} onChange={(event) => setResetObjectiveProgressOnFail(event.target.checked)} />실패 기록 시 목표 진행도 초기화</label><small>게임 이벤트는 앱에서 자동 감지하지 않습니다. 조건이 발생하면 퀘스트 실패 기록 기능으로 반영하세요.</small></fieldset><fieldset className="quest-auto-fail-editor"><legend>선택 분기 퀘스트</legend><p>목록에 연결된 퀘스트 중 하나를 완료하면 나머지 연결 퀘스트를 자동으로 실패 처리합니다. 한쪽에서 연결하면 서로 적용됩니다.</p><label>선택 분기 퀘스트 검색 (영문/한글)<input value={autoFailSearch} onChange={(event) => setAutoFailSearch(event.target.value)} placeholder="퀘스트 이름 입력" /></label>{autoFailSearch.trim().length >= 2 && <div className="quest-auto-fail-results">{autoFailResults.map((candidate) => <button type="button" key={candidate.id} onClick={() => { setMutuallyExclusiveQuestIds((current) => [...current, candidate.id]); setAutoFailSearch(""); }}><strong>{candidate.titleKo || candidate.title}</strong><small>{candidate.title}</small></button>)}{!autoFailResults.length && <small>추가할 퀘스트가 없습니다.</small>}</div>}<div className="quest-auto-fail-selected"><strong>연결된 선택 분기 · {mutuallyExclusiveQuestIds.length}개</strong>{mutuallyExclusiveQuestIds.map((id) => { const candidate = quests.find((entry) => entry.id === id); return <div key={id}><span>{candidate ? `${candidate.titleKo || candidate.title} · ${candidate.title}` : `퀘스트 ${id}`}</span><button type="button" onClick={() => setMutuallyExclusiveQuestIds((current) => current.filter((value) => value !== id))}>제거</button></div>; })}{!mutuallyExclusiveQuestIds.length && <small>등록된 퀘스트가 없습니다.</small>}</div></fieldset><footer><button type="button" onClick={onCancel}>취소</button><button type="submit">저장</button></footer></form></div>;
+}
+
+function QuestsPage({ completed, setCompleted, completedAt, setCompletedAt, activeQuests, setQuestActive, failedQuests, setQuestFailed, setFailedQuests, autoFailedSourcesByTarget, setAutoFailedSourcesByTarget, profile, updateProfile, questVisibility, showCompletedQuests, showPastEventQuests, storyProgress, updateStoryProgress }: { completed: Set<number>; setCompleted: (value: Set<number>) => void; completedAt: Record<number, number>; setCompletedAt: (value: Record<number, number>) => void; activeQuests: Set<number>; setQuestActive: (questId: number, active: boolean) => void; failedQuests: Set<number>; setQuestFailed: (questId: number) => void; setFailedQuests: (value: Set<number>) => void; autoFailedSourcesByTarget: Record<number, number[]>; setAutoFailedSourcesByTarget: (value: Record<number, number[]>) => void; profile: PlayerProfile; updateProfile: (value: PlayerProfile) => void; questVisibility: QuestVisibility; showCompletedQuests: boolean; showPastEventQuests: boolean; storyProgress: StoryProgress; updateStoryProgress: (chapter: string, value: StoryProgress[string]) => void }) {
   const [payload, setPayload] = useState<QuestPayload | null>(null);
   const [tarkovDevLocalizations, setTarkovDevLocalizations] = useState<TarkovDevQuestLocalizationPayload | null>(null);
   const [selected, setSelected] = useState<QuestRecord | null>(null);
@@ -1495,31 +1752,19 @@ function QuestsPage({ completed, setCompleted, completedAt, setCompletedAt, acti
   const [query, setQuery] = useState("");
   const [questSort, setQuestSort] = useState<"reputation" | "name">("reputation");
   const [questItemNames, setQuestItemNames] = useState<Record<string, string>>({});
+  const [questItemSearchNames, setQuestItemSearchNames] = useState<Record<string, string>>({});
   const [trader, setTrader] = useState("All traders");
   const [view, setView] = useState<"traders" | "story">("traders");
   const [selectedStoryChapter, setSelectedStoryChapter] = useState<string | null>(null);
   const [storyObjectiveProgress, setStoryObjectiveProgress] = useState<Record<string, number[]>>(() => { try { return JSON.parse(localStorage.getItem("fieldnote.storyObjectiveProgress") ?? "{}"); } catch { return {}; } });
-  const updateStoryObjective = (chapter: string, index: number, completed: boolean) => {
-    const nextForChapter = new Set(storyObjectiveProgress[chapter] ?? []);
-    if (completed) nextForChapter.add(index); else nextForChapter.delete(index);
-    const next = { ...storyObjectiveProgress, [chapter]: [...nextForChapter].sort((a, b) => a - b) };
-    setStoryObjectiveProgress(next);
-    localStorage.setItem("fieldnote.storyObjectiveProgress", JSON.stringify(next));
-    if (completed && storyProgress[chapter] !== "completed" && storyProgress[chapter] !== "active") updateStoryProgress(chapter, "active");
-  };
-  const recommendedStoryChapter = mainStoryChapters.find((chapter) => storyProgress[chapter.title] === "active")
-    ?? mainStoryChapters.find((chapter) => storyProgress[chapter.title] !== "completed");
+  const updateStoryObjective = (chapter: string, index: number, completed: boolean) => { const nextForChapter = new Set(storyObjectiveProgress[chapter] ?? []); if (completed) nextForChapter.add(index); else nextForChapter.delete(index); const next = { ...storyObjectiveProgress, [chapter]: [...nextForChapter].sort((a, b) => a - b) }; setStoryObjectiveProgress(next); localStorage.setItem("fieldnote.storyObjectiveProgress", JSON.stringify(next)); if (completed && storyProgress[chapter] !== "completed" && storyProgress[chapter] !== "active") updateStoryProgress(chapter, "active"); };
+  const recommendedStoryChapter = mainStoryChapters.find((chapter) => storyProgress[chapter.title] === "active") ?? mainStoryChapters.find((chapter) => storyProgress[chapter.title] !== "completed");
   const completedStoryChapterCount = mainStoryChapters.filter((chapter) => storyProgress[chapter.title] === "completed").length;
   const [ticketEnding, setTicketEnding] = useState<TicketEnding>(() => { const saved = localStorage.getItem(STORY_ENDING_KEY); return saved && saved in ticketEndings ? saved as TicketEnding : "Savior"; });
   const updateTicketEnding = (value: TicketEnding) => { setTicketEnding(value); localStorage.setItem(STORY_ENDING_KEY, value); };
   const [showOriginal, setShowOriginal] = useState(false);
-  const [editorOpen, setEditorOpen] = useState(false);
-  const [editorTitle, setEditorTitle] = useState("");
-  const [editorTitleKo, setEditorTitleKo] = useState("");
-  const [editorDialogue, setEditorDialogue] = useState("");
-  const [editorObjectives, setEditorObjectives] = useState("");
-  const [editorRewards, setEditorRewards] = useState("");
-  const [customQuestEdits, setCustomQuestEdits] = useState<Record<number, Partial<QuestRecord>>>(() => { try { return JSON.parse(localStorage.getItem("fieldnote.questEdits") ?? "{}"); } catch { return {}; } });
+  const [editorQuest, setEditorQuest] = useState<QuestRecord | null>(null);
+  const [customQuestEdits, setCustomQuestEdits] = useState<Record<number, Partial<QuestRecord>>>(() => { try { const saved = localStorage.getItem("fieldnote.questEdits") ?? "{}"; const normalized = normalizeSavedQuestEdits(JSON.parse(saved)); const serialized = JSON.stringify(normalized); if (serialized !== saved) localStorage.setItem("fieldnote.questEdits", serialized); return normalized; } catch { return {}; } });
   const [objectiveProgress, setObjectiveProgress] = useState<ObjectiveState>(() => { try { return JSON.parse(localStorage.getItem(OBJECTIVE_PROGRESS_KEY) ?? "{}"); } catch { return {}; } });
   const [submittedQuestItems, setSubmittedQuestItems] = useState<Record<string, { item: string; count: number; foundInRaid: boolean }>>(() => { try { return JSON.parse(localStorage.getItem("fieldnote.questSubmittedItems") ?? "{}"); } catch { return {}; } });
   const [questSubmitChoices, setQuestSubmitChoices] = useState<Record<string, string>>(() => { try { return JSON.parse(localStorage.getItem("fieldnote.questSubmitChoices") ?? "{}"); } catch { return {}; } });
@@ -1557,25 +1802,41 @@ function QuestsPage({ completed, setCompleted, completedAt, setCompletedAt, acti
     return () => { cancelled = true; };
   }, []);
 
-  const openQuestEditor = (quest: QuestRecord) => {
-    const sectionText = (title: string) => getQuestSections(quest.content).find((section) => section.title.toLowerCase() === title.toLowerCase())?.text ?? "";
-    setEditorTitle(quest.title);
-    setEditorTitleKo(quest.titleKo);
-    setEditorDialogue(quest.sectionsKo?.find((section) => section.title.toLowerCase() === "dialogue")?.text ?? sectionText("Dialogue"));
-    setEditorObjectives((quest.objectivesKo?.length ? quest.objectivesKo : sectionText("Objectives").split(/\r?\n/)).join("\n"));
-    setEditorRewards(quest.sectionsKo?.find((section) => section.title.toLowerCase() === "rewards")?.text ?? sectionText("Rewards"));
-    setEditorOpen(true);
-  };
-  const saveQuestEditor = (quest: QuestRecord) => {
-    const sectionsKo = [...(quest.sectionsKo ?? []).filter((section) => !["dialogue", "rewards"].includes(section.title.toLowerCase())),
-      { title: "Dialogue", titleKo: "대화", text: editorDialogue.trim(), translationSource: "사용자 편집" },
-      { title: "Rewards", titleKo: "보상", text: editorRewards.trim(), translationSource: "사용자 편집" }];
-    const edit = { title: editorTitle.trim() || quest.title, titleKo: editorTitleKo.trim() || editorTitle.trim() || quest.titleKo, sectionsKo, objectivesKo: editorObjectives.split(/\r?\n/).map((line) => line.trim()).filter(Boolean) };
+  const openQuestEditor = (quest: QuestRecord) => setEditorQuest(quest);
+  const saveQuestEditor = (quest: QuestRecord, edit: Partial<QuestRecord>) => {
+    const mode = profile.prestigeMode === "PVE" ? "pve" : "pvp";
+    const existingSubmitGroups = quest.customSubmitGroups ?? questSubmitData.modes[mode].find((entry) => entry.questId === quest.id)?.groups.filter((group) => group.type === "giveItem") ?? [];
+    if (JSON.stringify(existingSubmitGroups) !== JSON.stringify(edit.customSubmitGroups ?? [])) {
+      const submittedForQuest = Object.entries(submittedQuestItems).filter(([key]) => key.startsWith(`${quest.id}:`));
+      if (submittedForQuest.length) {
+        const hideoutMaterials = { ...profile.hideoutMaterials };
+        const hideoutMaterialsInRaid = { ...profile.hideoutMaterialsInRaid };
+        for (const [, saved] of submittedForQuest) {
+          hideoutMaterials[saved.item] = (hideoutMaterials[saved.item] ?? 0) + saved.count;
+          if (saved.foundInRaid) hideoutMaterialsInRaid[saved.item] = (hideoutMaterialsInRaid[saved.item] ?? 0) + saved.count;
+        }
+        updateProfile({ ...profile, hideoutMaterials, hideoutMaterialsInRaid });
+        const remainingSubmissions = Object.fromEntries(Object.entries(submittedQuestItems).filter(([key]) => !key.startsWith(`${quest.id}:`)));
+        setSubmittedQuestItems(remainingSubmissions); localStorage.setItem("fieldnote.questSubmittedItems", JSON.stringify(remainingSubmissions));
+        const remainingChoices = Object.fromEntries(Object.entries(questSubmitChoices).filter(([key]) => !key.startsWith(`${quest.id}:`)));
+        setQuestSubmitChoices(remainingChoices); localStorage.setItem("fieldnote.questSubmitChoices", JSON.stringify(remainingChoices));
+      }
+    }
     const nextEdits = { ...customQuestEdits, [quest.id]: edit };
+    const selectedExclusiveIds = new Set(edit.mutuallyExclusiveQuestIds ?? []);
+    const previouslyLinkedIds = new Set([...(quest.mutuallyExclusiveQuestIds ?? []), ...(payload?.quests.filter((candidate) => candidate.mutuallyExclusiveQuestIds?.includes(quest.id)).map((candidate) => candidate.id) ?? [])]);
+    for (const relatedId of new Set([...previouslyLinkedIds, ...selectedExclusiveIds])) {
+      const relatedQuest = payload?.quests.find((entry) => entry.id === relatedId);
+      if (!relatedQuest) continue;
+      const relatedExclusiveIds = new Set(relatedQuest.mutuallyExclusiveQuestIds ?? []);
+      if (selectedExclusiveIds.has(relatedId)) relatedExclusiveIds.add(quest.id);
+      else relatedExclusiveIds.delete(quest.id);
+      nextEdits[relatedId] = { ...(customQuestEdits[relatedId] ?? {}), mutuallyExclusiveQuestIds: [...relatedExclusiveIds] };
+    }
     setCustomQuestEdits(nextEdits); localStorage.setItem("fieldnote.questEdits", JSON.stringify(nextEdits));
     const updated = { ...quest, ...edit };
-    setPayload((current) => current ? { ...current, quests: current.quests.map((entry) => entry.id === quest.id ? updated : entry) } : current);
-    setSelected(updated); setEditorOpen(false);
+    setPayload((current) => current ? { ...current, quests: current.quests.map((entry) => entry.id === quest.id ? updated : nextEdits[entry.id]?.mutuallyExclusiveQuestIds ? { ...entry, mutuallyExclusiveQuestIds: nextEdits[entry.id].mutuallyExclusiveQuestIds } : entry) } : current);
+    setSelected(updated); setEditorQuest(null);
   };
   const addCustomQuest = () => {
     if (!payload) return;
@@ -1584,14 +1845,13 @@ function QuestsPage({ completed, setCompleted, completedAt, setCompletedAt, acti
     const next = { ...customQuestEdits, [id]: quest };
     setCustomQuestEdits(next); localStorage.setItem("fieldnote.questEdits", JSON.stringify(next));
     const updated = { ...payload, quests: [quest, ...payload.quests] }; setPayload(updated); setSelected(quest);
-    setEditorDialogue(""); setEditorObjectives(""); setEditorRewards(""); setEditorOpen(true);
-    setEditorTitle(quest.title); setEditorTitleKo(quest.titleKo);
+    setEditorQuest(quest);
   };
 
   useEffect(() => {
     let cancelled = false;
     fetch("/items.json").then((response) => response.ok ? response.json() as Promise<{ id?: string; name?: string; nameKo?: string }[]> : []).then((items) => {
-      if (!cancelled) setQuestItemNames(Object.fromEntries(items.filter((item) => item.id && (item.nameKo || item.name)).map((item) => [item.id!, item.nameKo || item.name!])));
+      if (!cancelled) { setQuestItemNames(Object.fromEntries(items.filter((item) => item.id && (item.nameKo || item.name)).map((item) => [item.id!, item.nameKo || item.name!]))); setQuestItemSearchNames(Object.fromEntries(items.filter((item) => item.id).map((item) => [item.id!, `${item.name ?? ""} ${item.nameKo ?? ""}`.trim()]))); }
     }).catch(() => {});
     return () => { cancelled = true; };
   }, []);
@@ -1648,12 +1908,51 @@ function QuestsPage({ completed, setCompleted, completedAt, setCompletedAt, acti
       if (!window.confirm(`${modeWarning}퀘스트 조건이 충족되지 않았습니다.\n조건: ${conditions}\n\n그래도 완료로 표시할까요?`)) return;
     }
     if (direction < 0) { next.delete(quest.id); delete nextCompletedAt[quest.id]; } else { next.add(quest.id); nextCompletedAt[quest.id] = Date.now(); setQuestActive(quest.id, false); }
+    const nextFailed = new Set(failedQuests);
+    const nextAutoFailedSources = Object.fromEntries(Object.entries(autoFailedSourcesByTarget).map(([targetId, sources]) => [Number(targetId), [...sources]])) as Record<number, number[]>;
+    if (direction > 0) {
+      const conflictingQuestIds = new Set([...(quest.mutuallyExclusiveQuestIds ?? []), ...(payload?.quests.filter((candidate) => candidate.mutuallyExclusiveQuestIds?.includes(quest.id)).map((candidate) => candidate.id) ?? [])]);
+      for (const targetId of conflictingQuestIds) {
+        if (completed.has(targetId)) continue;
+        const sources = nextAutoFailedSources[targetId] ?? [];
+        if (failedQuests.has(targetId) && sources.length === 0) continue;
+        nextAutoFailedSources[targetId] = [...new Set([...sources, quest.id])];
+        setQuestActive(targetId, false);
+        nextFailed.add(targetId);
+      }
+    } else {
+      for (const [targetIdText, sources] of Object.entries(nextAutoFailedSources)) {
+        const remainingSources = sources.filter((sourceId) => sourceId !== quest.id);
+        if (remainingSources.length === sources.length) continue;
+        const targetId = Number(targetIdText);
+        if (remainingSources.length) nextAutoFailedSources[targetId] = remainingSources;
+        else { delete nextAutoFailedSources[targetId]; nextFailed.delete(targetId); }
+      }
+    }
     for (const [traderName, rep] of repRewards) traderRep[traderName] = Number(((traderRep[traderName] ?? 0) + direction * rep).toFixed(2));
     localStorage.setItem("fieldnote.completedQuests", JSON.stringify([...next]));
     localStorage.setItem(COMPLETED_QUEST_AT_KEY, JSON.stringify(nextCompletedAt));
     setCompleted(next);
     setCompletedAt(nextCompletedAt);
+    setFailedQuests(nextFailed);
+    setAutoFailedSourcesByTarget(nextAutoFailedSources);
+    localStorage.setItem("fieldnote.failedQuests", JSON.stringify([...nextFailed]));
+    localStorage.setItem("fieldnote.autoFailedQuestSources", JSON.stringify(nextAutoFailedSources));
     if (repRewards.length) updateProfile({ ...profile, traderRep });
+  };
+  const toggleQuestFailed = (quest: QuestRecord) => {
+    if (failedQuests.has(quest.id)) { setQuestFailed(quest.id); return; }
+    const shouldResetProgress = quest.resetObjectiveProgressOnFail ?? /\b(?:reset|restart)\b/i.test(getQuestFailureCondition(quest));
+    if (shouldResetProgress) {
+      const hasProgress = (objectiveProgress[quest.id] ?? []).some((value) => value > 0);
+      if (hasProgress && !window.confirm("실패로 기록하면 이 퀘스트의 목표 진행도가 초기화됩니다. 계속할까요?")) return;
+      const next = { ...objectiveProgress };
+      delete next[quest.id];
+      setObjectiveProgress(next);
+      localStorage.setItem(OBJECTIVE_PROGRESS_KEY, JSON.stringify(next));
+    }
+    setQuestActive(quest.id, false);
+    setQuestFailed(quest.id);
   };
 
   return <div className="page-content quest-page">
@@ -1674,8 +1973,8 @@ function QuestsPage({ completed, setCompleted, completedAt, setCompletedAt, acti
         <span className="quest-list-check">{completed.has(quest.id) ? "✓" : ""}</span><span className="quest-list-copy"><strong>{getQuestTitle(quest)}</strong><small>{toKoreanTrader(getQuestTrader(quest))} · {quest.objectivesKo[0] ?? getQuestSections(quest.content).find((section) => section.title.toLowerCase() === "objectives")?.text.split("\n")[0] ?? "상세 정보 보기"}</small></span><span className="quest-chevron">›</span>
       </button>)}</div>; })}{filtered.length === 0 && <p className="quest-empty">검색 결과가 없습니다.</p>}</div>
       <article className="quest-detail">{selected ? <>
-      <div className="quest-detail-top"><div><span className="eyebrow">{toKoreanTrader(getQuestTrader(selected)).toUpperCase()} · WIKI QUEST</span><h2>{showOriginal ? selected.title : getQuestTitle(selected)}</h2><div className="quest-tags">{selected.map && <span>{toKoreanMap(selected.map)}</span>}{selected.kappa && <span>카파 필수</span>}<span className="quest-condition-tag">조건: {questConditionLabel(selected, payload?.quests ?? [], profile.prestigeMode)}</span>{selected.unlocks && <span>해금: {getQuestTitle(payload?.quests.find((quest) => quest.title === selected.unlocks) ?? { ...selected, title: selected.unlocks, titleKo: "" })}</span>}</div>{isQuestAvailableInMode(selected, "PVE") !== isQuestAvailableInMode(selected, "PVP") && <p className="quest-mode-unavailable">{isQuestAvailableInMode(selected, "PVE") ? "PvE 전용 퀘스트" : "PvP 전용 퀘스트"}{!isQuestAvailableInMode(selected, profile.prestigeMode) ? " · 현재 모드에서 수락할 수 없음" : ""}</p>}</div><div className="quest-detail-actions"><button type="button" className="quest-view-toggle" onClick={() => openQuestEditor(selected)}>퀘스트 편집</button><button type="button" disabled={!isQuestAvailableInMode(selected, profile.prestigeMode)} className={`quest-active-toggle ${activeQuests.has(selected.id) ? "is-active" : ""}`} aria-pressed={activeQuests.has(selected.id)} onClick={() => setQuestActive(selected.id, !activeQuests.has(selected.id))}>{activeQuests.has(selected.id) ? "\uC9C4\uD589 \uD574\uC81C" : "\uC9C4\uD589 \uD45C\uC2DC"}</button><button type="button" className="quest-view-toggle" aria-pressed={showOriginal} onClick={() => setShowOriginal((value) => !value)}>{showOriginal ? "번역 보기" : "원문 보기"}</button><button type="button" className={`quest-complete ${completed.has(selected.id) ? "is-complete" : ""}`} onClick={() => toggleCompleted(selected)}>{completed.has(selected.id) ? "완료됨 ✓" : "완료 표시"}</button><button type="button" className="quest-failed-toggle" aria-pressed={failedQuests.has(selected.id)} onClick={() => setQuestFailed(selected.id)}>{failedQuests.has(selected.id) ? "실패 기록 해제" : "실패 기록"}</button></div></div>
-        {showTranslationComparison && <section className="quest-translation-compare"><header><div><span className="eyebrow">TRANSLATION SOURCES</span><h3>번역 비교 · {localizationMode === "pve" ? "PvE" : "PvP"}</h3></div><small>{tarkovDevLocalizations ? `Tarkov.dev 갱신 ${new Date(tarkovDevLocalizations.fetchedAt).toLocaleDateString("ko-KR")}` : "Tarkov.dev 현지화 데이터를 불러오는 중입니다."}</small></header><div className="quest-translation-compare-columns"><article><h4>현재 앱 번역</h4><dl><dt>퀘스트 이름</dt><dd>{selected.titleKo || selected.title}</dd><dt>목표</dt><dd className="comparison-preline">{appObjectivesText || "앱 번역 데이터가 없습니다."}<small>{appObjectiveTranslation?.translationSource ?? (selected.objectivesKo.length ? "현재 퀘스트 데이터" : "번역 없음")}</small></dd><dt>대화</dt><dd className="comparison-preline">{selected.sectionsKo?.find((section) => section.title.toLowerCase() === "dialogue")?.text || "번역 데이터가 없습니다."}</dd><dt>보상</dt><dd className="comparison-preline">{selected.sectionsKo?.find((section) => section.title.toLowerCase() === "rewards")?.text || "번역 데이터가 없습니다."}</dd></dl></article><article><h4>Tarkov.dev 게임 현지화</h4>{selectedDevLocalization ? <><dl><dt>퀘스트 이름</dt><dd>{selectedDevLocalization.titleKo || "한국어 이름 없음"}</dd><dt>목표</dt><dd>{selectedDevLocalization.objectives.length ? selectedDevLocalization.objectives.map((objective, index) => <p className="comparison-objective" key={`${selected.id}-dev-${index}`}><span>{objective.ko || "한국어 번역 없음"}</span><small>{objective.en}</small></p>) : "목표 현지화 데이터가 없습니다."}</dd></dl><p className="comparison-source-note">Tarkov.dev의 게임 현지화 API에는 위키 대화문과 상세 보상 설명이 포함되지 않습니다.</p></> : <p className="comparison-source-note">현재 모드의 Tarkov.dev 데이터에서 일치하는 퀘스트를 찾지 못했습니다.</p>}</article></div></section>}
+      <div className="quest-detail-top"><div><span className="eyebrow">{toKoreanTrader(getQuestTrader(selected)).toUpperCase()} · WIKI QUEST</span><h2>{showOriginal ? selected.title : getQuestTitle(selected)}</h2><div className="quest-tags">{selected.map && <span>{toKoreanMap(selected.map)}</span>}{selected.kappa && <span>카파 필수</span>}<span className="quest-condition-tag">조건: {questConditionLabel(selected, payload?.quests ?? [], profile.prestigeMode)}</span>{selected.unlocks && <span>해금: {getQuestTitle(payload?.quests.find((quest) => quest.title === selected.unlocks) ?? { ...selected, title: selected.unlocks, titleKo: "" })}</span>}</div>{isQuestAvailableInMode(selected, "PVE") !== isQuestAvailableInMode(selected, "PVP") && <p className="quest-mode-unavailable">{isQuestAvailableInMode(selected, "PVE") ? "PvE 전용 퀘스트" : "PvP 전용 퀘스트"}{!isQuestAvailableInMode(selected, profile.prestigeMode) ? " · 현재 모드에서 수락할 수 없음" : ""}</p>}</div><div className="quest-detail-actions"><button type="button" className="quest-view-toggle" onClick={() => openQuestEditor(selected)}>퀘스트 편집</button><button type="button" disabled={!isQuestAvailableInMode(selected, profile.prestigeMode)} className={`quest-active-toggle ${activeQuests.has(selected.id) ? "is-active" : ""}`} aria-pressed={activeQuests.has(selected.id)} onClick={() => setQuestActive(selected.id, !activeQuests.has(selected.id))}>{activeQuests.has(selected.id) ? "\uC9C4\uD589 \uD574\uC81C" : "\uC9C4\uD589 \uD45C\uC2DC"}</button><button type="button" className="quest-view-toggle" aria-pressed={showOriginal} onClick={() => setShowOriginal((value) => !value)}>{showOriginal ? "번역 보기" : "원문 보기"}</button><button type="button" className={`quest-complete ${completed.has(selected.id) ? "is-complete" : ""}`} onClick={() => toggleCompleted(selected)}>{completed.has(selected.id) ? "완료됨 ✓" : "완료 표시"}</button><button type="button" className="quest-failed-toggle" aria-pressed={failedQuests.has(selected.id)} disabled={!failedQuests.has(selected.id) && completed.has(selected.id)} onClick={() => toggleQuestFailed(selected)}>{failedQuests.has(selected.id) ? "실패 기록 해제" : "실패 기록"}</button></div></div>
+        {getQuestFailureCondition(selected) && <aside className="quest-failure-condition"><strong>실패 조건</strong><p>{getQuestFailureCondition(selected)}</p>{(selected.resetObjectiveProgressOnFail ?? /\b(?:reset|restart)\b/i.test(getQuestFailureCondition(selected))) && <small>실패 기록 시 목표 진행도가 초기화됩니다.</small>}</aside>}{showTranslationComparison && <section className="quest-translation-compare"><header><div><span className="eyebrow">TRANSLATION SOURCES</span><h3>번역 비교 · {localizationMode === "pve" ? "PvE" : "PvP"}</h3></div><small>{tarkovDevLocalizations ? `Tarkov.dev 갱신 ${new Date(tarkovDevLocalizations.fetchedAt).toLocaleDateString("ko-KR")}` : "Tarkov.dev 현지화 데이터를 불러오는 중입니다."}</small></header><div className="quest-translation-compare-columns"><article><h4>현재 앱 번역</h4><dl><dt>퀘스트 이름</dt><dd>{selected.titleKo || selected.title}</dd><dt>목표</dt><dd className="comparison-preline">{appObjectivesText || "앱 번역 데이터가 없습니다."}<small>{appObjectiveTranslation?.translationSource ?? (selected.objectivesKo.length ? "현재 퀘스트 데이터" : "번역 없음")}</small></dd><dt>대화</dt><dd className="comparison-preline">{selected.sectionsKo?.find((section) => section.title.toLowerCase() === "dialogue")?.text || "번역 데이터가 없습니다."}</dd><dt>보상</dt><dd className="comparison-preline">{selected.sectionsKo?.find((section) => section.title.toLowerCase() === "rewards")?.text || "번역 데이터가 없습니다."}</dd></dl></article><article><h4>Tarkov.dev 게임 현지화</h4>{selectedDevLocalization ? <><dl><dt>퀘스트 이름</dt><dd>{selectedDevLocalization.titleKo || "한국어 이름 없음"}</dd><dt>목표</dt><dd>{selectedDevLocalization.objectives.length ? selectedDevLocalization.objectives.map((objective, index) => <p className="comparison-objective" key={`${selected.id}-dev-${index}`}><span>{objective.ko || "한국어 번역 없음"}</span><small>{objective.en}</small></p>) : "목표 현지화 데이터가 없습니다."}</dd></dl><p className="comparison-source-note">Tarkov.dev의 게임 현지화 API에는 위키 대화문과 상세 보상 설명이 포함되지 않습니다.</p></> : <p className="comparison-source-note">현재 모드의 Tarkov.dev 데이터에서 일치하는 퀘스트를 찾지 못했습니다.</p>}</article></div></section>}
         <div className="quest-sections">{getQuestSections(selected.content).filter((section) => ["dialogue", "objectives", "rewards"].includes(section.title.toLowerCase())).map((section) => {
           const translatedSection = selected.sectionsKo?.find((item) => item.title === section.title);
           const heading = translatedSection?.titleKo ?? ({ Dialogue: "대화", Requirements: "요구 조건", Objectives: "목표", Rewards: "보상", Guide: "공략", "Failure Penalty": "실패 시 불이익", "Failure Dialogue": "실패 대사", "See also": "관련 문서" } as Record<string, string>)[section.title] ?? section.title;
@@ -1688,8 +1987,8 @@ function QuestsPage({ completed, setCompleted, completedAt, setCompletedAt, acti
           }
           return <section key={section.title}><h3>{heading}<small className={translatedSection ? "quest-translation-mark" : "quest-source-mark"}>{sourceLabel}</small></h3><div>{text.split("\n").map((line, index) => line.trim() ? <p key={`${section.title}-${index}`}>{line.trim()}</p> : null)}</div></section>;
         })}</div>
-        {(() => { const mode = profile.prestigeMode === "PVE" ? "pve" : "pvp"; const submitGroups = questSubmitData.modes[mode].find((entry) => entry.questId === selected.id)?.groups.map((group, index) => ({ group, index })).filter(({ group }) => group.type === "giveItem") ?? []; return submitGroups.length ? <section className="quest-submit-items"><h3>아이템 제출 체크<small>체크하면 보유 수량에서 차감됩니다. 체크를 해제하면 복원됩니다.</small></h3>{submitGroups.map(({ group, index }) => { const key = `${selected.id}:${index}`; const saved = submittedQuestItems[key]; const chosenItem = saved?.item ?? questSubmitChoices[key] ?? group.items[0]; return <label className="quest-submit-item" key={key}><input type="checkbox" checked={!!saved} onChange={(event) => submitQuestItem(key, chosenItem, group.count, group.foundInRaid, event.target.checked)} /><span>{group.label && <strong className="quest-submit-label">{group.label}: </strong>}{group.items.length > 1 ? <select value={chosenItem} disabled={!!saved} onChange={(event) => { const next = { ...questSubmitChoices, [key]: event.target.value }; setQuestSubmitChoices(next); localStorage.setItem("fieldnote.questSubmitChoices", JSON.stringify(next)); }}>{group.items.map((item) => <option key={item} value={item}>{questItemNames[item] ?? item}</option>)}</select> : questItemNames[chosenItem] ?? chosenItem}</span><b>{group.count}개{group.foundInRaid ? " · 인레이드" : ""}</b></label>; })}</section> : null; })()}
-        {editorOpen && <div className="quest-editor-backdrop"><form className="quest-editor" onSubmit={(event) => { event.preventDefault(); saveQuestEditor(selected); }}><h3>퀘스트 편집</h3><label>영문 퀘스트명<input value={editorTitle} onChange={(event) => setEditorTitle(event.target.value)} /></label><label>한글 퀘스트명<input value={editorTitleKo} onChange={(event) => setEditorTitleKo(event.target.value)} /></label><label>대화<textarea value={editorDialogue} onChange={(event) => setEditorDialogue(event.target.value)} /></label><label>목표 (한 줄에 하나씩)<textarea value={editorObjectives} onChange={(event) => setEditorObjectives(event.target.value)} /></label><label>보상<textarea value={editorRewards} onChange={(event) => setEditorRewards(event.target.value)} /></label><footer><button type="button" onClick={() => setEditorOpen(false)}>취소</button><button type="submit">저장</button></footer></form></div>}
+        {(() => { const mode = profile.prestigeMode === "PVE" ? "pve" : "pvp"; const submitGroups = (selected.customSubmitGroups ?? questSubmitData.modes[mode].find((entry) => entry.questId === selected.id)?.groups.filter((group) => group.type === "giveItem"))?.map((group, index) => ({ group, index })) ?? []; return submitGroups.length ? <section className="quest-submit-items"><h3>아이템 제출 체크<small>체크하면 보유 수량에서 차감됩니다. 체크를 해제하면 복원됩니다.</small></h3>{submitGroups.map(({ group, index }) => { const key = `${selected.id}:${index}`; const saved = submittedQuestItems[key]; const chosenItem = saved?.item ?? questSubmitChoices[key] ?? group.items[0]; return <label className="quest-submit-item" key={key}><input type="checkbox" checked={!!saved} onChange={(event) => submitQuestItem(key, chosenItem, group.count, group.foundInRaid, event.target.checked)} /><span>{group.label && <strong className="quest-submit-label">{group.label}: </strong>}{group.items.length > 1 ? <select value={chosenItem} disabled={!!saved} onChange={(event) => { const next = { ...questSubmitChoices, [key]: event.target.value }; setQuestSubmitChoices(next); localStorage.setItem("fieldnote.questSubmitChoices", JSON.stringify(next)); }}>{group.items.map((item) => <option key={item} value={item}>{questItemNames[item] ?? item}</option>)}</select> : questItemNames[chosenItem] ?? chosenItem}</span><b>{group.count}개{group.foundInRaid ? " · 인레이드" : ""}</b></label>; })}</section> : null; })()}
+        {editorQuest && <QuestEditorModal key={editorQuest.id} quest={editorQuest} quests={payload?.quests ?? []} mode={profile.prestigeMode} itemNames={questItemNames} itemSearchNames={questItemSearchNames} onCancel={() => setEditorQuest(null)} onSave={(edit) => saveQuestEditor(editorQuest, edit)} />}
         <div className="quest-source-links"><a className="quest-source" href={selected.url} target="_blank" rel="noreferrer" onClick={(event) => { if (isTauri()) { event.preventDefault(); void openUrl(selected.url).catch((reason) => console.error("Failed to open quest wiki page", reason)); } }}>영문 위키 보기 ↗</a><a className="quest-source" href={koreanQuestWikiSearchUrl(selected)} target="_blank" rel="noreferrer" onClick={(event) => { if (isTauri()) { event.preventDefault(); void openUrl(koreanQuestWikiSearchUrl(selected)).catch((reason) => console.error("Failed to open Korean quest wiki search", reason)); } }}>한글 위키 보기 ↗</a></div>
       </> : <p className="quest-empty">왼쪽 목록에서 퀘스트를 선택하세요.</p>}</article>
     </section>}
