@@ -26,13 +26,17 @@ npm.cmd run tauri:dev --workspace @tarkov/desktop
 npm.cmd run tauri:build --workspace @tarkov/desktop
 ```
 
-Tauri가 프론트엔드를 빌드한 다음 Windows용 배포 산출물을 만듭니다. 산출물은 보통 다음 경로 아래에 생성됩니다.
+저장소 루트에서 실행하면 프론트엔드와 Rust 앱을 빌드한 뒤 Windows 설치 프로그램과 휴대용 실행본을 준비합니다. 빌드에는 Rust 도구 체인, Windows C++ 빌드 도구, WebView2가 필요합니다.
 
 ```text
-apps/desktop/src-tauri/target/release/bundle/
+apps/desktop/src-tauri/target/release/bundle/nsis/
 ```
 
-실제 파일 형식과 폴더 이름은 `tauri.conf.json`의 번들 타깃 설정과 빌드 환경에 따라 달라질 수 있습니다. 이 프로젝트는 번들 타깃을 `all`로 설정했습니다.
+현재 Tauri 번들 타깃은 NSIS이므로 `*-setup.exe` 설치 파일이 위 폴더에 생성됩니다. MSI 설치 파일은 이 설정으로 생성되지 않습니다.
+
+빌드 스크립트는 설치 파일과 같은 폴더에 `tarkov-companion.exe`와 `_up_` 리소스 폴더도 복사합니다. 휴대용 실행본을 배포하거나 실행할 때는 두 항목을 함께 보관해야 합니다.
+
+빌드할 때마다 기존 설치 파일을 자동 업데이트하지는 않습니다. 새 버전을 배포하려면 새로 생성된 설치 파일을 전달하고 다시 설치해야 합니다.
 
 ## 수정 사항이 반영되는 시점
 

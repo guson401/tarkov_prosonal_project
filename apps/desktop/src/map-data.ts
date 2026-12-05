@@ -121,7 +121,7 @@ export const markerCategories: {
   { id: "transits", label: "전환 지점", symbol: "T" },
   { id: "stationaryWeapons", label: "고정 무기", symbol: "W" },
   { id: "btrStops", label: "BTR 정차 지점", symbol: "BTR" },
-  { id: "userQuest", label: "사용자 퀘스트 마커", symbol: "Q" },
+  { id: "userQuest", label: "퀘스트 마커", symbol: "Q" },
 ];
 
 const lootContainerNames: Record<string, string> = {
@@ -686,9 +686,14 @@ export function toMapOptions(maps: TarkovMap[], catalog: MapCatalogEntry[]): Map
 
 export function getMapMarkers(map: TarkovMap): MapMarker[] {
   const markers: MapMarker[] = [];
+  const usedIds = new Set<string>();
   const add = (category: MarkerCategoryId, id: string, label: string, position?: MapPosition, groupId?: string, searchText?: string) => {
     if (position && Number.isFinite(position.x) && Number.isFinite(position.z)) {
-      markers.push({ id, groupId, category, label, position, searchText });
+      let uniqueId = id;
+      let suffix = 2;
+      while (usedIds.has(uniqueId)) uniqueId = `${id}#${suffix++}`;
+      usedIds.add(uniqueId);
+      markers.push({ id: uniqueId, groupId, category, label, position, searchText });
     }
   };
 

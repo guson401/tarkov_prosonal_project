@@ -84,6 +84,19 @@ await mkdir(ballisticIconsOutput, { recursive: true });
 await mkdir(itemIconsOutput, { recursive: true });
 const hasTraderImages = await stat(traderImagesSource).then((info) => info.isDirectory()).catch(() => false);
 const items = JSON.parse(await readFile(itemsSource, "utf8"));
+const itemsKo = await readFile(path.join(root, "resources/icons/items.ko.json"), "utf8").then(JSON.parse).catch(() => ({}));
+const localizedItems = itemsKo.data?.items ?? itemsKo.data ?? itemsKo;
+const localizedItemList = Array.isArray(localizedItems) ? localizedItems : Object.values(localizedItems ?? {});
+const itemNamesKo = new Map(localizedItemList.filter((item) => item?.id && item?.name).map((item) => [item.id, item.name]));
+itemNamesKo.set("customdogtags12345678910", "인식표");
+for (const [key, value] of Object.entries(itemsKo.translations ?? {})) {
+  const itemId = key.match(/^([a-f\d]{24}) Name$/i)?.[1];
+  if (itemId && typeof value === "string") itemNamesKo.set(itemId, value);
+}
+for (const [key, value] of Object.entries(itemsKo)) {
+  const itemId = key.match(/^([a-f\d]{24}) Name$/i)?.[1];
+  if (itemId && typeof value === "string") itemNamesKo.set(itemId, value);
+}
 const fleaObtainableAmmoIds = new Set();
 for (const item of Object.values(items)) {
   if ((item.types ?? []).includes("noFlea")) continue;
@@ -113,6 +126,7 @@ const itemPayload = Object.values(items).map((item) => {
   return {
     id: item.id,
     name: item.name && !item.name.endsWith(" Name") ? item.name : humanizeItemName(item.normalizedName ?? item.id),
+    nameKo: itemNamesKo.get(item.id) ?? "",
     normalizedName: item.normalizedName ?? "",
     types: (item.types ?? []).filter((type) => !["noFlea", "markedOnly"].includes(type)),
     width: item.width ?? 1,
@@ -177,6 +191,7 @@ await Promise.all([
   cp(path.join(source, "svg"), path.join(output, "svg"), { recursive: true, force: true }),
   cp(questsSource, path.join(questsOutput, "quests.en.json")),
   cp(questConditionsSource, path.join(questsOutput, "quest-conditions.source.json")),
+  cp(path.join(root, "resources/quests/tarkovdev-localizations.json"), path.join(questsOutput, "tarkovdev-localizations.json")).catch(() => {}),
   ...(hasTraderImages ? [cp(traderImagesSource, traderImagesOutput, { recursive: true, force: true })] : []),
   ...(shouldCopyItemIcons ? itemPayload.map((item) => cp(path.join(injectorIconsSource, `${item.id}.webp`), path.join(itemIconsOutput, `${item.id}.webp`)).catch(() => {})) : []),
   ...injectors.map((item) => cp(path.join(injectorIconsSource, `${item.id}.webp`), path.join(injectorIconsOutput, `${item.id}.webp`)).catch(() => {})),

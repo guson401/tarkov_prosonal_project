@@ -225,6 +225,22 @@ export function HideoutPage({ profile, onLevelChange, onMaterialCountChange, onM
     return (profile.skills[key] ?? 0) < requirement.level;
   });
   const canBuild = !!next && !itemMissing.length && !stationMissing.length && !traderMissing.length && !skillMissing.length;
+  const requestBuild = () => {
+    if (!next) return;
+    const missing = [
+      ...itemMissing.map(([item, count]) => {
+        const owned = profile.hideoutMaterials[item] ?? 0;
+        const requiredFir = firCosts[item] ?? 0;
+        const firOwned = profile.hideoutMaterialsInRaid[item] ?? 0;
+        return `${itemsById.get(item)?.name ?? item}: 보유 ${owned}/${count}${requiredFir ? `, 인레이드 ${firOwned}/${requiredFir}` : ""}`;
+      }),
+      ...stationMissing.map((requirement) => `${stationIdMap.has(requirement.station) ? stationName(stationIdMap.get(requirement.station)!) : requirement.station} ${requirement.level}단계 필요`),
+      ...traderMissing.map((requirement) => `${traderNamesKo[requirement.trader] ?? requirement.trader} LL${requirement.value} 필요`),
+      ...skillMissing.map((requirement) => `${requirement.skill} ${requirement.level}레벨 필요`),
+    ];
+    if (missing.length && !window.confirm(`건설 조건이 충족되지 않았습니다.\n${missing.map((condition) => `• ${condition}`).join("\n")}\n\n그래도 ${stationName(selected)} ${next.level}단계를 건설한 것으로 표시할까요?`)) return;
+    onBuild(levelKey, next.level, costs, firCosts);
+  };
   return <section className="page-content progression-page hideout-page"><header className="page-heading"><div><span className="eyebrow">HIDEOUT STATUS</span><h1>은신처</h1><p>현재 모듈 단계를 기록하고 다음 업그레이드 조건을 확인합니다.</p></div><div className="hideout-edition-badge"><span>{gameEditions.find((edition) => edition.id === profile.edition)?.name}</span><b>창고 {editionStashLevel(profile.edition)}단계 시작</b></div></header>
     <div className="progression-summary"><div><span>설치 모듈</span><b>{hideoutStations.filter((station) => (profile.hideout[stationKey(station)] ?? (station.normalizedName === "stash" ? baseLevel : 0)) > 0).length} / {hideoutStations.length}</b></div><div><span>현재 선택</span><b>{stationName(selected)} {currentLevel}단계</b></div><div><span>창고 크기</span><b>{stashCells ? `10 × ${stashCells / 10}` : "—"}</b></div></div>
     <div className="hideout-layout"><div className="hideout-grid">{orderedStations.map((station) => {
@@ -243,7 +259,7 @@ export function HideoutPage({ profile, onLevelChange, onMaterialCountChange, onM
           {next.skillRequirements.map((requirement, index) => { const key = requirement.skill.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase().replaceAll(" ", "_"); return <p key={index} className={`hideout-requirement ${(profile.skills[key] ?? 0) < requirement.level ? "missing" : ""}`}>{requirement.skill} {requirement.level}레벨 · 현재 {profile.skills[key] ?? 0}</p>; })}
           {next.stationLevelRequirements.length > 0 && stationMissing.length > 0 && <p className="hideout-blocked">모듈 선행 조건을 충족해야 건설할 수 있습니다.</p>}
           {itemMissing.length > 0 && <p className="hideout-blocked">건설 재료 보유량이 부족합니다.</p>}
-          <button type="button" className="hideout-build" disabled={!canBuild} onClick={() => onBuild(levelKey, next.level, costs, firCosts)}>건설하기 · {next.level}단계</button>
+          <button type="button" className={`hideout-build${canBuild ? "" : " blocked"}`} onClick={requestBuild}>건설하기 · {next.level}단계</button>
         </> : <div className="hideout-max-level">최고 단계입니다.</div>}
         {selected.normalizedName === "stash" && <p className="hideout-bonus">현재 창고 크기 · {stashCells}칸</p>}
       </aside>

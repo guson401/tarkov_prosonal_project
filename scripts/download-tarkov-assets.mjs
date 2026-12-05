@@ -64,9 +64,10 @@ const failures = [];
 async function main() {
   const mode = process.argv.includes("--pve") ? "pve" : "regular";
   console.log(`Fetching ${mode} map, item, trader, and hideout data from tarkov.dev...`);
-  const [mapResponse, itemsResponse, traderResponse, hideoutResponse, craftsResponse, mapCatalog] = await Promise.all([
+  const [mapResponse, itemsResponse, itemsKoResponse, traderResponse, hideoutResponse, craftsResponse, mapCatalog] = await Promise.all([
     getJson(`${api}/${mode}/maps`),
     getJson(`${api}/${mode}/items`),
+    getJson(`${api}/${mode}/items_ko`).catch((error) => { console.warn(`Korean item localization unavailable: ${error}`); return null; }),
     getJson(`${api}/${mode}/traders`),
     getJson(`${api}/${mode}/hideout`),
     getJson(`${api}/${mode}/crafts`),
@@ -75,12 +76,14 @@ async function main() {
 
   const maps = mapResponse.data?.maps ?? mapResponse.data;
   const items = itemsResponse.data?.items ?? itemsResponse.data;
+  const itemsKo = itemsKoResponse?.data?.items ?? itemsKoResponse?.data;
   const traders = traderResponse.data?.traders ?? traderResponse.data;
   const crafts = craftsResponse.data?.crafts ?? craftsResponse.data;
   if (!maps || !items || !traders) throw new Error("Unexpected tarkov.dev API response shape.");
 
   await saveJson(`maps/${mode}.json`, maps);
   await saveJson("icons/items.json", items);
+  if (itemsKo) await saveJson("icons/items.ko.json", itemsKo);
   await saveJson("hideout.json", hideoutResponse);
   await saveJson("crafts.json", crafts);
 

@@ -4,3 +4,4 @@
 @media(max-width:760px){.flea-price-row>span:nth-of-type(2){display:flex}.flea-price-row>span:nth-of-type(3){display:none}}
 
 @media(max-width:760px){.flea-price-row{grid-template-columns:34px minmax(100px,1fr) 1fr 1fr}.flea-price-row>span:nth-of-type(2){display:flex}.flea-price-row>span:nth-of-type(3){display:none}.flea-price-row small{grid-column:2/5;text-align:left}}
+.flea-pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0;padding:10px;border:1px solid #2d3229;background:#171a15}.flea-pagination button{min-width:72px;height:32px;border:1px solid #3a4032;background:#20241c;color:#c8d3ad;font-size:calc(9px * var(--font-scale,1));cursor:pointer}.flea-pagination button:hover:not(:disabled){border-color:#74854f;background:#282f20}.flea-pagination button:disabled{opacity:.4;cursor:default}.flea-pagination span{color:#9ca58d;font:calc(9px * var(--font-scale,1)) var(--mono)}

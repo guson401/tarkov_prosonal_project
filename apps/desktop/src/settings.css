@@ -1,0 +1,7 @@
+.settings-page-content{min-height:calc(100vh - 64px);overflow:visible}
+.scanner-settings-grid{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin-bottom:14px}
+.scanner-settings-grid>.settings-panel{max-width:none;min-width:0;margin:0;padding:20px}
+.scanner-restart-button{margin-top:12px;padding:8px 11px;border:1px solid #414838;background:#242920;color:#d7dfc6;font-size:11px;cursor:pointer}
+.scanner-restart-button:hover:not(:disabled){border-color:#a8b978;background:#2b3223}
+.scanner-restart-button:disabled{opacity:.45;cursor:not-allowed}
+.settings-page-content>.settings-panel{margin:0 0 14px;max-width:100%}

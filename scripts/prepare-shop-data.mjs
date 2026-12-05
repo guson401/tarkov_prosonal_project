@@ -8,6 +8,19 @@ const itemSources = {
   PVP: await loadJson("resources/icons/items.json"),
   PVE: (await loadJson("resources/items.pve.json")).data.items,
 };
+const localizedPayload = await loadJson("resources/icons/items.ko.json").catch(() => ({}));
+const localizedItems = localizedPayload.data?.items ?? localizedPayload.data ?? localizedPayload;
+const localizedItemList = Array.isArray(localizedItems) ? localizedItems : Object.values(localizedItems ?? {});
+const itemNamesKo = new Map(localizedItemList.filter((item) => item?.id && item?.name).map((item) => [item.id, item.name]));
+itemNamesKo.set("customdogtags12345678910", "인식표");
+for (const [key, value] of Object.entries(localizedPayload.translations ?? {})) {
+  const itemId = key.match(/^([a-f\d]{24}) Name$/i)?.[1];
+  if (itemId && typeof value === "string") itemNamesKo.set(itemId, value);
+}
+for (const [key, value] of Object.entries(localizedPayload)) {
+  const itemId = key.match(/^([a-f\d]{24}) Name$/i)?.[1];
+  if (itemId && typeof value === "string") itemNamesKo.set(itemId, value);
+}
 const questPayload = await loadJson("resources/quests/quests.en.json");
 const questKey = (url) => {
   try { return decodeURIComponent(new URL(url).pathname.split("/").pop() ?? "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
@@ -78,6 +91,7 @@ for (const mode of ["PVP", "PVE"]) {
   const itemIndex = Object.fromEntries(Object.values(itemSources[mode]).map((item) => [item.id, {
     id: item.id,
     name: item.name,
+    nameKo: itemNamesKo.get(item.id) ?? "",
     normalizedName: item.normalizedName,
     icon: `/images/items/${item.id}.webp`,
     wikiLink: item.wikiLink ?? "",
