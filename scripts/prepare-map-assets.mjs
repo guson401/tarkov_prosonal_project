@@ -84,6 +84,66 @@ await mkdir(ballisticIconsOutput, { recursive: true });
 await mkdir(itemIconsOutput, { recursive: true });
 const hasTraderImages = await stat(traderImagesSource).then((info) => info.isDirectory()).catch(() => false);
 const items = JSON.parse(await readFile(itemsSource, "utf8"));
+const bartersPayload = await readFile(path.join(root, "resources/barters.regular.json"), "utf8").then(JSON.parse).catch(() => ({}));
+const barterRows = bartersPayload.data?.barters ?? bartersPayload.data ?? [];
+const itemRows = Object.values(items);
+const itemById = new Map(itemRows.map((item) => [item.id, item]));
+const roubleItemId = "5449016a4bdc2d6f028b456f";
+const dollarItemId = "5696686a4bdc2da3298b456a";
+const euroItemId = "569668774bdc2da2298b4568";
+const gpCoinItemId = "5d235b4d86f7742e017bc88a";
+const dollarRate = Math.min(...(itemById.get(dollarItemId)?.buyFromTrader ?? []).filter((offer) => offer.trader === "5935c25fb3acc3127c3d8cd9").map((offer) => Number(offer.priceRUB) || 0).filter((price) => price > 0));
+const euroRate = Math.min(...(itemById.get(euroItemId)?.buyFromTrader ?? []).filter((offer) => offer.trader === "58330581ace78e27b8b10cee").map((offer) => Number(offer.priceRUB) || 0).filter((price) => price > 0));
+const purchaseCostInRoubles = (offer) => {
+  const amount = Number(offer.price) || 0;
+  if (offer.currency === "RUB" || offer.currencyItem === roubleItemId) return Number(offer.priceRUB) || amount;
+  if (offer.currency === "USD" || offer.currencyItem === dollarItemId) return amount * (Number.isFinite(dollarRate) ? dollarRate : 0);
+  if (offer.currency === "EUR" || offer.currencyItem === euroItemId) return amount * (Number.isFinite(euroRate) ? euroRate : 0);
+  if (offer.currencyItem === gpCoinItemId) return amount * (itemById.get(gpCoinItemId)?.basePrice ?? 0);
+  return Number(offer.priceRUB) || 0;
+};
+const itemPrices = new Map();
+const traderPrices = new Map();
+const itemPriceSources = new Map();
+for (const item of itemRows) {
+  const offers = Array.isArray(item.buyFromTrader) ? item.buyFromTrader : [];
+  const purchasePrice = Math.min(...offers.map(purchaseCostInRoubles).filter((price) => price > 0));
+  if (Number.isFinite(purchasePrice)) traderPrices.set(item.id, purchasePrice);
+  const fleaPrice = Number(item.lastLowPrice) || 0;
+  const directPrice = Math.min(...[purchasePrice, fleaPrice].filter((price) => price > 0));
+  if (Number.isFinite(directPrice)) {
+    itemPrices.set(item.id, directPrice);
+    itemPriceSources.set(item.id, purchasePrice > 0 && purchasePrice <= fleaPrice ? "shop" : "flea");
+  } else if (item.id === gpCoinItemId && Number(item.basePrice) > 0) {
+    itemPrices.set(item.id, Number(item.basePrice));
+    itemPriceSources.set(item.id, "gp");
+  }
+}
+for (const barter of Array.isArray(barterRows) ? barterRows : Object.values(barterRows ?? {})) {
+  if (!barter.offeredItem?.item || !Array.isArray(barter.requiredItems) || !barter.requiredItems.length) continue;
+  const choices = itemPrices.get(`barter:${barter.offeredItem.item}`) ?? [];
+  choices.push(barter);
+  itemPrices.set(`barter:${barter.offeredItem.item}`, choices);
+}
+for (let pass = 0; pass < 100; pass += 1) {
+  let changed = false;
+  for (const [itemId, offers] of itemPrices) {
+    if (!itemId.startsWith("barter:")) continue;
+    const outputId = itemId.slice(7);
+    if (itemPrices.has(outputId)) continue;
+    const costs = offers.map((offer) => {
+      const total = offer.requiredItems.reduce((sum, required) => {
+        const unitPrice = itemPrices.get(required.item) ?? (required.item === gpCoinItemId ? itemById.get(gpCoinItemId)?.basePrice : undefined);
+        return Number.isFinite(unitPrice) ? sum + unitPrice * (Number(required.count) || 1) : Number.NaN;
+      }, 0);
+      return total > 0 && Number.isFinite(total) ? total / (Number(offer.offeredItem.count) || 1) : Number.NaN;
+    }).filter((price) => Number.isFinite(price) && price > 0);
+    const price = Math.min(...costs);
+    if (Number.isFinite(price)) { itemPrices.set(outputId, price); itemPriceSources.set(outputId, "barter"); changed = true; }
+  }
+  if (!changed) break;
+}
+
 const itemsKo = await readFile(path.join(root, "resources/icons/items.ko.json"), "utf8").then(JSON.parse).catch(() => ({}));
 const localizedItems = itemsKo.data?.items ?? itemsKo.data ?? itemsKo;
 const localizedItemList = Array.isArray(localizedItems) ? localizedItems : Object.values(localizedItems ?? {});
@@ -132,7 +192,10 @@ const itemPayload = Object.values(items).map((item) => {
     width: item.width ?? 1,
     height: item.height ?? 1,
     weight: item.weight ?? null,
-    basePrice: item.basePrice ?? null,
+    basePrice: itemPrices.get(item.id) ?? null,
+    basePriceSource: itemPriceSources.get(item.id) ?? null,
+    traderPrice: traderPrices.get(item.id) ?? null,
+    priceUnavailable: itemPrices.get(item.id) == null && craftableItemIds.has(item.id),
     wikiLink: item.wikiLink ?? "",
     icon: `/images/items/${item.id}.webp`,
     rigGrids: (item.properties?.grids ?? []).map((grid) => ({ width: grid.width, height: grid.height })),

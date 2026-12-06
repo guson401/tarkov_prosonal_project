@@ -6,3 +6,6 @@
 .scanner-restart-button:hover:not(:disabled){border-color:#a8b978;background:#2b3223}
 .scanner-restart-button:disabled{opacity:.45;cursor:not-allowed}
 .settings-page-content>.settings-panel{margin:0 0 14px;max-width:100%}
+
+.map-marker-default-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px}.map-marker-default-grid label{display:flex;align-items:center;gap:8px;min-height:35px;padding:6px 9px;border:1px solid #30352c;background:#1a1e18;color:#bfc6b4;cursor:pointer}.map-marker-default-grid label:has(input:checked){border-color:#596744;background:#23291e;color:#d5dfc1}.map-marker-default-grid input{margin:0;accent-color:#9bb56a}
+.map-marker-default-map{display:flex;align-items:center;gap:10px;max-width:440px;margin:0 0 12px;color:#9ea690;font-size:calc(9px * var(--font-scale,1))}.map-marker-default-map select{flex:1;min-width:0;height:34px;padding:0 9px;border:1px solid #3b4232;background:#121410;color:#dce2d1;font-size:calc(10px * var(--font-scale,1))}

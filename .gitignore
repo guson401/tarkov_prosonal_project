@@ -2,6 +2,7 @@ node_modules/
 **/node_modules/
 dist/
 **/dist/
+/tarkov-companion.exe - 바로 가기.lnk
 target/
 **/target/
 *.db
