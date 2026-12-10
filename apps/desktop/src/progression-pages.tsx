@@ -32,7 +32,11 @@ type HideoutLevel = {
 type HideoutStation = { id: string; normalizedName: string; levels: HideoutLevel[]; imageLink?: string };
 type QuestItemsPayload = { modes: Record<"pve" | "pvp", QuestItemRequirement[]> };
 const questItemsData = questRequiredItems as QuestItemsPayload;
-const questWikiUrls = new Map((questCatalog as unknown as { quests: { url: string }[] }).quests.map(({ url }) => [decodeURIComponent(new URL(url).pathname.split("/").pop() ?? "").toLowerCase(), url]));
+const questWikiUrls = new Map((questCatalog as unknown as { quests: { url?: string }[] }).quests.flatMap(({ url }) => {
+  if (!url) return [];
+  try { return [[decodeURIComponent(new URL(url).pathname.split("/").pop() ?? "").toLowerCase(), url] as const]; }
+  catch { return []; }
+}));
 const questWikiUrl = (page: string) => questWikiUrls.get(page.toLowerCase());
 const hideoutStations = Object.values((hideoutPayload as unknown as { data: Record<string, HideoutStation> }).data)
   .sort((a, b) => a.normalizedName.localeCompare(b.normalizedName));

@@ -1,0 +1,6509 @@
+{
+  "source": "Tauri WebView localStorage: fieldnote.questEdits",
+  "basis": "PvE profile quest editor values",
+  "exportedAt": "2026-12-08",
+  "appliedTo": "resources/quests/quests.en.json",
+  "questCount": 503,
+  "fieldCounts": {
+    "titleKo": 60,
+    "objectivesKo": 428,
+    "Dialogue": 17,
+    "Rewards": 404
+  },
+  "edits": {
+    "6137": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n프라퍼 평판 +0.1 \n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6162": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n프라퍼 평판 +0.1\n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6179": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n프라퍼 평판 +0.1 \n80,000 루블 \n1× Electric motor 전동 모터\n구매 해금: 9x21mm BT gzh (프라퍼 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6181": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n프라퍼 평판 +0.1 \n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6183": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP \n프라퍼 평판 +0.25\n165,000 루블\n1× Toolset 공구세트\n은신처 English herringbone 바닥 스타일 해금",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6187": {
+      "objectivesKo": [
+        "Salewa 응급 치료 키트 레이드에서 3개 획득하기",
+        "Salewa 응급 치료 키트 인레이드 건네기"
+      ]
+    },
+    "6193": {
+      "objectivesKo": [
+        "BNTI Module-3M 방탄복 건네기",
+        "TOZ-106 20게이지 볼트액션 산탄총 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n스키어 평판 +0.1 \n450 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6194": {
+      "objectivesKo": [
+        "커스텀에 숨겨진 귀중한 화물 획득하기 (Unknown key)",
+        "(선택) 커스텀에서 사신의 시체가 찾기 (Unknown key 획득)",
+        "(선택) 사신자가 커스텀에 화물을 숨긴 장소 찾기",
+        "가치 있는 화물 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n스키어 평판 +0.1\n450 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6250": {
+      "objectivesKo": [
+        "공장에서 권총을 이용하여 아무 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n스키어 평판 +0.25\n450 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6321": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n프라퍼 평판 +0.1 \n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6324": {
+      "objectivesKo": [
+        "가스 분석기 레이드에서 획득하기",
+        "가스 분석기 인레이드 건네기",
+        "(선택) 팩토리에 있는 가스 분석기 찾기",
+        "팩토리(낮)에 가스 분석기를 메디 연구실에서 설치 (의료동 2층)"
+      ]
+    },
+    "6328": {
+      "objectivesKo": [
+        "세관의 2층짜리 기숙사 206호 방문(물방)",
+        "물 카테고리 아이템 3개 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n테라피스트 평판 +0.1\n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6370": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP \n프라퍼 평판 +0.25 \n165,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6377": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP \n프라퍼 평판 +0.25 \n165,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6380": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n80,000 루블\n구매 해금: Salewa 응급 치료 키트 (테라피스트 LL1)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6394": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n프라퍼 평판 +0.1 \n80,000 루블 \n1× Electric motor 전동 모터\n구매 해금: 9x21mm BT gzh (프라퍼 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6402": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1× RPK-16 5.45x39 경기관총\n1× 60발, AK-74 5.45x39 6L31 탄창\n교환 해금: RPK-16 5.45x39 경기관총 (프라퍼 LL2)\n교환 해금: 60발, AK-74 5.45x39 6L31 탄창 (프라퍼 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6404": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n275,000 루블\n5× 7.62x39mm PS gzh 탄약 팩 (20발)\n구매 해금: 7.62x39mm PS gzh (프라퍼 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6405": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n3× 7.62x54mm R PS gzh ammo pack (20 pcs)\n3× 9x39mm SP-6 gs ammo pack (20 pcs)\n구매 해금: 7.62x54mm R PS gzh (프라퍼 LL4)\n구매 해금: 9x39mm SP-6 (프라퍼 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6414": {
+      "objectivesKo": [
+        "아드레날린 주사 5개 획득하기",
+        "아드레날린 주사 5개 제출하기"
+      ]
+    },
+    "6417": {
+      "objectivesKo": [
+        "커스텀에 슈트케이스 획득하기 (Dorm room 114 key)",
+        "(선택) 커스텀에서 구급자의 차 찾기",
+        "(선택) 커스텀에서 2층짜리 기숙사 114호에 들어갈 방법 찾기",
+        "슈트케이스 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "저는 여러분께 부탁드립니다. 그런 모습을 하지 마세요. 물론 무료는 아닙니다. 작은 숙소에서, 네, 그 강도들이 거주하던 숙소에서, 제1층 어딘가에 팩토리의 젊은 의병원이 살고 있었습니다. 불행히도, 저는 객실 번호를 모릅니다. 제 동료들과 제가 의료 노동자 날에 그의 손님이었을 때, 이미 어두웠고, 파티 중이었습니다. 그는 젊은 전문가가였지만 여전히 인턴이지만 매우 열정적이었습니다. 상트페테르부르크의 군사 의학 아카데미에 등록할 계획이었습니다. 그리고 그의 안전보장 안에, 바로 그 방에, 그는 특정 새로운 의료 장치와 함께 한 케이스를 보관했습니다. 그에게 발행되었습니다. 그는 세인트페테르부르크의 파란색 VAZ 2109로 마을 밖으로 나가려고 시도했습니다. 그는 세인트페테르부르크의 파란색 판을 가지고 있습니다. 그는 멀리 떨어져 있거나 가스 스테이션 근처에 갇혀있는지 모르지만, 나는 알지 못합니다.\n어쨌든, 저는 그 도구를 잘 사용할 수 있습니다. 가장 어두운 시간으로 오시면, 여러분도 필요할 수도 있습니다. 그런 일이 일어나기를 바라지는 않지만, 오해하지 마세요. 하지만... 당신은 나보다 모든 것을 잘 이해한다고 가정합니다.",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6418": {
+      "objectivesKo": [
+        "우드의 제재소에서  \"안전 폴더 0052\"  획득하기(3집 북쪽건물)",
+        "생존 후 탈출하기",
+        "폴더 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n테라피스트 평판 +0.1 \n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6420": {
+      "objectivesKo": [
+        "레이드에서 15 소형 쇠고기 스튜 통조림 (Can of beef stew (Small)) 찾기",
+        "15개의 항목 건네기"
+      ]
+    },
+    "6424": {
+      "objectivesKo": [
+        "레이드에서 보안 플래시 드라이브 획득하기 (USB)",
+        "보안 플래시 드라이브 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n스키어 평판 +0.1\n450 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6530": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n1× 칼라시니코프 AK-308 7.62x51 돌격소총\n1× AK-308 7.62x51 QD 소음기\n1× 서류 가방 (Document case)\n구매 해금: 칼라시니코프 AK-308 7.62x51 돌격소총 (프라퍼 LL4)\n구매 해금: AK-308 7.62x51 QD 소음기 (프라퍼 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6532": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n5× 9x39mm SP-6 gs ammo pack (20 pcs)\n1× SR-3M 9x39 compact assault rifle\n1× 보안 컨테이너 엡실론\n구매 해금: SR-3M 9x39 compact assault rifle (프라퍼 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6743": {
+      "objectivesKo": [
+        "세관 기숙사 303호에서 금색 지뽀 라이터 획득하기",
+        "세관 기숙사 303호에 일반 지뽀 라이터 설치하기",
+        "금색 지뽀 라이터 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n스키어 평판 +0.1\n450 유로\n2× Screws 나사 한 봉지",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6745": {
+      "objectivesKo": [
+        "인터체인지, 그라운드 제로 또는 삼림에서 스캐브 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n스키어 평판 +0.1\n450 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6748": {
+      "objectivesKo": [
+        "세관에서 Secure Folder 0013 획득하기",
+        "(선택) 커스텀의 전 부안보장장의 숙소 찾기",
+        "스키어에게 Secure Folder 0013 건네기",
+        "조사에 도움이 될 수 있는 모든 아이템 획득하기 (Dorm room 220 key)",
+        "스키어에게 아이템 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "셜록, 수수께끼가 필요해? 당신은 이 머리 찢어지는 데 우리의 프로야구야? 여기, 보세요. 한 마리 이 여기 왔습니다. 아니면 그냥 미쳤던 견과류, 지옥 내가 알았다면. 모두 에, 은 머리부터 발까지, 그리고 냄새! 걷는 화학 무기. 어떤 벡터에서 발사, 그리고 그가 가는 곳, 모든 것이 사라집니다. hehe. 망할, 눈물을 통해 웃음. 하지만 나는 돌아갑니다. 그냥 그를 제거하고 싶었습니다, 냄새가 우리를 도달하지 않도록 조금 더 멀리, 하지만 우리 아들 중 한 명은 그 똥의 덩어리에 그의 전 동료를 알아! 상상해! 끔찍한 일이 일어나고 있습니다. 평범한 존재에서 그런 쓰레기로 사람들을 바꾸는, 그리고 모든 아무것도! 하지만 그것은 특별한 포인트가 아닙니다. 그는 두 개의 이 그를 알아냈어요. 그는 말했다, 그는 단지 두 개의 이, 그는 단지 민감한 구역에 대한 비석, 그러나 그는 평소에 보안 상장이었다는 것을 인식했다.\n그가 자신의 이름을 기억하고, 그냥 콧물만 씹지 않고, 미친 사람처럼 입술을 찌르면서 을 수 있는 것이 아니라, 어떤 소원이 될 수 있었는지 상상해 보세요. 얼마나 부끄러운 일이죠! 그에게 무슨 일이 있었는지 모르겠지만, 이것이 제가 생각하는 것입니다. 이 모든 시간 동안 그 가구가 어딘가에 살았고, 을 뚫고 있는 매트리스에 잠을 자고 있었지요. 맞습니까? 그 곳을 찾아야 합니다. 위험복이 필요하십니까?",
+          "translationSource": "사용자 편집"
+        },
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n450 유로\n1× MSA ACH TC-2002 MICH 시리즈 헬멧 (Olive Drab)\n1× 7.62x54mm R SP BT gzh ammo pack (20 pcs)\n구매 해금: 7.62x54mm R SP BT (스키어 LL1)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6752": {
+      "objectivesKo": [
+        "조사에 도움이 될 모든 증거 획득하기 (Dorm room 220 key)",
+        "스키어에게 증거 건네기",
+        "조사에 도움이 될 모든 정보 획득하기 (Dorm room 220 key)",
+        "스키어에게 정보 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n450 유로\n2× AK-74 Hexagon 5.45x39 소음기\n3× xTG-12 해독제 주사기\n구매 해금: AK-74 Hexagon 5.45x39 소음기 (스키어 LL1)\n제작 해금: xTG-12 해독제 주사기 (의료실 Lv2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6776": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "10,000 EXP\n1× 탄약 보관함\n1× 수류탄 보관함\n5× RGD-5 수류탄\n5× Zarya 기절 수류탄\n2× Gunpowder \"Kite\" 화약",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6778": {
+      "objectivesKo": [
+        "커스텀에 있는 화학물질의 운송 차량 찾기",
+        "차량을 MS2000 마커 설치"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1× 의약품 보관함 (Medicine case)\n1× 서류 가방 (Document case)\n2× Salewa 응급 치료 키트\n1× Aluminum splint 알루미늄 부목\n1× CMS 휴대용 수술 키트",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6780": {
+      "objectivesKo": [
+        "세관에 있는 화학물질의 운송 차량 찾기",
+        "차량을 MS2000 마커 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "자, 이렇게 된 거야. 이 화학물질이 아주 끝내주게 효과를 발휘했고, 누구에게 팔아넘겨야 할지도 바로 알게 됐어. 구매자도 이미 준비된 상태야. 이제 해결해야 할 문제는 딱 하나야. 이 노란색 화학물질을 더 찾아오는 거지. 사실 누군가 우리보다 먼저 이 문제를 해결하려고 시도했던 모양이야. 의도적이었는지는 모르겠지만, 그 문서에 있던 화물 운송장을 믿는다면 누군가 이 물질이 가득 담긴 상자를 공장(Factory)에서 반출하려고 했던 것 같아. 하지만 어느 검문소에도 이 화물이 통과했다는 기록이 없어. 그러니 세관(Customs)의 창고 어딘가를 찾아보는 게 좋겠어. 운반하려고 했다면 아직 차량 안에 있을 가능성이 높아. 아마도 밴일 거야. 고작 주사기 하나가 아니라 상자 하나가 통째로 들어 있는 거지. 상자에 식별 표시가 있으니 잘 살펴봐. 알겠지? 아, 그리고 한 가지 더. 내 친애하는 친구들인 프라퍼(Prapor)와 테라피스트(Therapist)가 나타나서 이것저것 캐묻고 다니더군. 그러니까 이제 와서 배신할 생각은 하지 마. 조금만 더 있으면 우리가 이곳을 장악하게 될 테니까. 행운을 빌어, 친구. 래그맨(Ragman)에게도 네 이야기를 해 둘게. 네가 좋은 헬멧을 구매할 수 있도록 해 줄 거야.",
+          "translationSource": "사용자 편집"
+        },
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1× 열쇠 보관함\n1× 탄창 보관함\n2× 테라그룹 연구소 출입 키카드 (TerraGroup Labs access keycard)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "6786": {
+      "objectivesKo": [
+        "공장에 숨겨진 화학 물질 주사기 획득하기",
+        "화학 물질 주사기를 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1,000 유로\n1× ORSIS T-5000M 7.62x51 볼트액션 저격소총\n1× 7.62x51mm M80 ammo pack (20 pcs)\n구매 해금: ORSIS T-5000M 7.62x51 볼트액션 저격소총 (스키어 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7013": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP \n프라퍼 평판 +0.75 \n275,000 루블 \n1× Military power filter 군용 전력 필터\n구매 해금: Korund-VM ballistic plates (Front)\n구매 해금: 23x75mm Zvezda flashbang round",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7014": {
+      "objectivesKo": [
+        "Dorm room 303 key 획득하기",
+        "ZB-014 key 획득하기",
+        "1 Military checkpoint key 획득하기",
+        "Gas station storage room key 획득하기",
+        "Dorm room 303 key 건네기",
+        "ZB-014 key 건네기",
+        "1 Military checkpoint key 건네기",
+        "Gas station storage room key 건네기"
+      ]
+    },
+    "7367": {
+      "objectivesKo": [
+        "쇼어라인 또는 라이트하우스에서 50m 이상에서 DMR 7.62x51로 아무 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n2,750 달러\n1× FN40GL Mk2 유탄발사기\n6× 40x46mm M386 (HE) grenade\n1× LOBAEV Arms DVL-10 Saboteur 7.62x51 볼트액션 저격소총  Saboteur\n3× 7.62x51mm M61 ammo pack (20 pcs)\n구매 해금: FN40GL Mk2 유탄발사기 (피스키퍼 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7460": {
+      "objectivesKo": [
+        "PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n스키어 평판 +0.25\n1,000 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7463": {
+      "objectivesKo": [
+        "해안선 해수욕장 옆에 숨겨진 배 찾기",
+        "배에 MF-UNTAR 방탄복 설치하기",
+        "배에 Leatherman 멀티툴 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n피스키퍼 평판 +0.25\n1,100 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7470": {
+      "objectivesKo": [
+        "세관에서 아무 UN Tigr 차량에 MS2000 마커설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n피스키퍼 평판 +0.1\n550 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7471": {
+      "objectivesKo": [
+        "첫 번째 T-90 탱크애 MS2000 마커 설치하기",
+        "두 번째 T-90 탱크애 MS2000 마커 설치하기",
+        "세 번째 T-90 탱크애 MS2000 마커 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n피스키퍼 평판 +0.25\n1,100 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7472": {
+      "objectivesKo": [
+        "첫 번째 UAV 충돌 장소 찾기 (밀수업자 기지 남서쪽)",
+        "첫 번째 추락한 드론에서 SAS 디스크 획득하기",
+        "첫 SAS 디스크 건네기",
+        "두 번째 추락한 UAV 충돌 장소 찾기 (헬스리조트 서쪽)",
+        "두 번째 추락한 드론에서 SAS 디스크 획득하기",
+        "두 번째 SAS 디스크 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n피스키퍼 평판 +0.25\n1,100 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7473": {
+      "objectivesKo": [
+        "첫 번째 트럭에 MS2000 마커 설치하기",
+        "(선택) 쇼어라인에서 첫 번째 잃어버린 UN 화물 트럭 찾기",
+        "두 번째 트럭에 MS2000 마커 설치하기",
+        "(선택) 쇼어라인에서 두 번째 잃어버린 UN 화물 트럭 찾기",
+        "MRE 전투식량 획득하기",
+        "MRE 전투식량 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n피스키퍼 평판 +0.25\n1,100 달러\n2× Weapon parts 무기 부품\n구매 해금: 5.56x45mm Warmageddon (피스키퍼 LL2)\n구매 해금: AK-74 Hexagon 5.45x39 소음기 (스키어 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7474": {
+      "objectivesKo": [
+        "해안선의 실종된 정보원 찾기",
+        "생존 후 탈출하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n피스키퍼 평판 +0.25\n1,100 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7475": {
+      "objectivesKo": [
+        "공장에서 AUG를 사용하여 아무 적 헤드샷으로 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n피스키퍼 평판 +0.25\n1,100 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7496": {
+      "objectivesKo": [
+        "가전용품 카테고리 아이템 인레이드 건네기",
+        "발화성 물질 카테고리 아이템 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n피스키퍼 평판 +0.1\n550 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7497": {
+      "objectivesKo": [
+        "해안선 헬스 리조트의 동관에 있는 발전기 찾기 (E220)",
+        "해안선 헬스 리조트의 서관에 있는 발전기 찾기 (W219 or W220)",
+        "아무 종류의 연료 탱크 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n피스키퍼 평판 +0.25\n1,100 달러\n2× Military 군용 플래시 드라이브\n구매 해금: AR-15 Magpul PRS GEN3 개머리판 (블랙) (피스키퍼 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7498": {
+      "objectivesKo": [
+        "헬스 리조트의 폐쇄된 건물의 열쇠 획득하기",
+        "열쇠 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n피스키퍼 평판 +0.1\n550 달러\n3× CPU \bfan 쿨러\n구매 해금: HK MP5 9x19 기관단총 (해군 3점사 형식) (피스키퍼 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7526": {
+      "objectivesKo": [
+        "삼림의 검문소 주변 광신도 서클에 MS2000 마커 설치하기",
+        "삼림의 늪지대 마을 광신도 서클에 MS2000 마커 설치하기",
+        "해안선의 헬스리조트 E321 광신도 서클에 MS2000 마커 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n피스키퍼 평판 +0.25\n1,100 달러\n2× Military 군용 플래시 드라이브\n구매 해금: HK 416A5 5.56x45 돌격소총 (피스키퍼 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7595": {
+      "objectivesKo": [
+        "세관 인텔방 의료 실험실에"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n피스키퍼 평판 +0.1\n550 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7723": {
+      "objectivesKo": [
+        "M4A1, M16, ADAR 또는 TX-15를 사용하여 스캐브 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1,100 달러\n1× FN Five-seveN MK2 5.7x28 권총 (FDE)\n1× 5.7x28mm L191 ammo pack (50 pcs)\n구매 해금: FN Five-seveN MK2 5.7x28 권총 (FDE) (피스키퍼 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7781": {
+      "objectivesKo": [
+        "해안선 Health Resort 동쪽 날개 컴퓨터 방에서 데이터 획득하기(E306 or E308)",
+        "데이터 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n피스키퍼 평판 +0.75\n1,900 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7817": {
+      "objectivesKo": [
+        "해안선의 헬스 리조트에서 수통 있는 방 찾기",
+        "화물 운송의 두 번째 부분에 대한 모든 정보 획득하기",
+        "정보 건네기",
+        "테라그룹의 헬스 리조트에서 숨겨진 쇼어라인 화물 찾기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n피스키퍼 평판 +0.75\n1900 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7822": {
+      "objectivesKo": [
+        "해안선에 어업자의 거주지 찾기",
+        "낚시 테이블에 MS2000 마커 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1,100 달러\n1× FN SCAR-L 5.56x45 돌격소총 (FDE)\n1× Eberlestock F5 Switchblade 배낭 (Dry Earth)\n1× 5.56x45mm M855 ammo pack (100 pcs)\n구매 해금: FN SCAR-L 5.56x45 돌격소총 (FDE) (피스키퍼 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7825": {
+      "objectivesKo": [
+        "아티옴의 차 쇼어라인 찾기",
+        "아티오름의 차에 MS2000 마커 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n1,900 달러\n해금: craft for .300 Blackout M62 Tracer at Workbench level 2\n1× NcSTAR ADO P4 Sniper 3-9x42 라이플스코프\n2× .300 Blackout M62 Tracer ammo pack (50 pcs)\n제작 해금: .300 Blackout M62 예광탄 (작업대 Lv2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7826": {
+      "objectivesKo": [
+        "리조트 투숙객 목록 획득하기",
+        "투숙객 목록 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n1,900 달러\n5× 7.62x51mm M80A1 ammo pack (20 pcs)\n5× M67 수류탄\n제작 해금: 7.62x51mm M80A1 (작업대 Lv3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "7827": {
+      "objectivesKo": [
+        "아티옴의 작업에 대한 모든 정보 획득하기",
+        "정보 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n1× HighCom Trooper TFO 방탄복 (MultiCam)\n1× Remington R11 RSASS 7.62x51 지정사수 소총\n구매 해금: Remington R11 RSASS 7.62x51 지정사수 소총 (피스키퍼 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "8057": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n80,000 루블 \n2× Car 차량용 응급 치료 키트\n구매 해금: Car 차량용 응급 치료 키트 (테라피스트 LL1)\n교환 해금: OLOLO 종합 비타민 약통 (테라피스트 LL1)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "8064": {
+      "objectivesKo": [
+        "밤 시간 팩토리의 설치장소 찾기 (3층 중앙 방)",
+        "Gunpowder \"Kite\" 화약 3개를 지정된 곳에 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "혈액은 좋은 정보원입니다. 제대로 된 서류 작업만큼은 아니지만 아직 충분히 좋습니다. 저는 지난 연구를 한 지 얼마 되지 않았습니다. 저는 인턴 바이러스학자에게 논문으로 도움을 주고 있었습니다. 그것은 어제와 같은 시간에 아주 오래 전이었습니다. 인터넷이 발명되었을 때, 다른 나라 동료들과도 정보를 교환하는 것이 훨씬 쉬웠습니다. 이제 스코푸스 데이터베이스를 검색할 기회를 놓치고 있습니다. 혈액 샘플 조사 후 내 질문에 대한 답이 나온 것으로 거의 확신합니다. 이제 웹에 액세스 할 수있는 곳을 어디서 찾을 수 있습니까?\n그는 어떤 이유로든 총기 형태로 그의 서비스에 대해 작은 수수료를 요구했습니다. 그는 누군가에게 탄약이나 그 같은 것을 공급하고 있는 것처럼 보입니다. 하지만 저는 그것에 대해 정말로 관심이 없습니다. 가장 중요한 것은 그가 우리에게 필요한 정보를 제공 할 것입니다. 그가 원하는 것을 찾아서 팩토리의 지정된 장소에 남겨두고 있습니다. 장소는 낮에는 스캐브로 가득 차 있으므로 밤에하는 것이 좋습니다.",
+          "translationSource": "사용자 편집"
+        },
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n275,000 루블\n3× IFAK 개인용 응급 치료 키트\n구매 해금: IFAK 개인용 응급 치료 키트 (테라피스트 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "8065": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n275,000 루블\n3× Aluminum splint 알루미늄 부목\n구매 해금: Aluminum splint 알루미늄 부목 (테라피스트 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "8067": {
+      "objectivesKo": [
+        "우드에서 헬스 리조트 의료 서비스 책임자의 밴 찾기",
+        "혈액 샘플을 획득하기",
+        "혈액 샘플 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n165,000 루블\n2× Grizzly 응급 치료 키트\n교환 해금: Grizzly 응급 치료 키트 (테라피스트 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "8079": {
+      "objectivesKo": [
+        "테라그룹의 연구에 대한 모든 정보 찾아 확보하기 (W306)",
+        "검색된 정보 건네기",
+        "위치에서 생존 후 탈출하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n165,000 루블\n2× 프로피탈 재생 자극제 주사기 (Propital regenerative stimulant injector)\n교환 해금: 프로피탈 재생 자극제 주사기 (Propital regenerative stimulant injector) (테라피스트 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "9592": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n메카닉 평판 +0.1 \n80,000 루블 \n정보 센터 레벨 1 84,000 루블\n정보 센터 레벨 2 92,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "9598": {
+      "objectivesKo": [
+        "Toolset 공구세트로 첫 번째 제어판을 수리하기",
+        "Toolset 공구세트로 두 번째 제어판을 수리하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n메카닉 평판 +0.25\n165,000 루블\n2× Metal spare parts 금속 예비 부품\n구매 해금: 탄약 보관함 (메카닉 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "9600": {
+      "titleKo": "채굴",
+      "objectivesKo": [
+        "세관에 있는 압수수색 물품의 창고 찾기",
+        "그래픽 카드 패키지 획득하기",
+        "그래픽 카드 패키지 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n메카닉 평판 +0.1\n80,000 루블\n2× 전선 묶음 (Bundle of wires)\n구매 해금: PP-19-01 Vityaz 9x19 기관단총 Zenit (레프 LL1)\n교환 해금: PP-19-01 Vityaz 9x19 기관단총 Zenit (메카닉 LL1)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "9601": {
+      "objectivesKo": [
+        "GPU 그래픽 카드 인레이드 건네기",
+        "CPU fan 쿨러 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n메카닉 평판 +0.75\n275,000 루블\n1× Tech manual 기술 매뉴얼\n교환 해금: 칼라시니코프 AK-104 7.62x39 돌격소총 T-SAW (메카닉 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "9602": {
+      "objectivesKo": [
+        "첫 번째 신호 소스는 찾기",
+        "첫 번째 신호 소스에 Signal Jammer 전파 교란기 설치하기",
+        "두 번째 신호 소스는 찾기",
+        "두 번째 신호 소스에 Signal Jammer 전파 교란기 설치하기"
+      ]
+    },
+    "9603": {
+      "objectivesKo": [
+        "CPU 인레이드 건네기",
+        "충전지 (Rechargable battery) 인레이드 건네기",
+        "인쇄 회로 기판 (Printed circuit board) 인레이드 건네기"
+      ]
+    },
+    "9606": {
+      "objectivesKo": [
+        "말보로, 윌스턴, 스트라이크 담배 인레이드 획득하기",
+        "말보로, 윌스턴, 스트라이크 담배 인레이드 건네기"
+      ]
+    },
+    "9607": {
+      "objectivesKo": [
+        "첫 번째 팩토리 탈출구 확인하기 (차고 지하)",
+        "두 번째 팩토리 탈출구 확인하기 (0번 게이트)",
+        "세 번째 팩토리 탈출구 확인하기 (3번 게이트)",
+        "네 번째 팩토리 탈출구 확인하기 (4번 게이트(의료텐트))",
+        "생존 후 탈출하기"
+      ]
+    },
+    "10249": {
+      "objectivesKo": [
+        "인터체인지에 아무 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n레그맨 평판 +0.1  \n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "10256": {
+      "objectivesKo": [
+        "AK-105를 요구 사항에 맞게 개조하기",
+        "AK-74 5.45x39 6L31 60-round magazine",
+        "SilencerCo Hybrid 46 Direct Thread Mount adapter",
+        "SilencerCo Hybrid 46 multi-caliber sound suppressor",
+        "AK AKademia Bastion dust cover",
+        "SIG Sauer ROMEO7 1x30 reflex sight (Prototype)"
+      ]
+    },
+    "10259": {
+      "objectivesKo": [
+        "AVOKADO 매장 방문하기",
+        "KOSTIN 매장 방문하기",
+        "TREND 매장 방문하기",
+        "DINO CLOTHES 매장 방문하기",
+        "TOP BRAND 매장 방문하기"
+      ]
+    },
+    "10260": {
+      "objectivesKo": [
+        "전력 발전소 근처의 아무 연료 탱크에 MS2000 마커 설치하기 (동부 울트라물 뒷편 중앙 또는 발전소)",
+        "북부 지역 아무 연료 탱크를 MS2000 마커 설치하기 (밀수업자 캠프 또는 남부 외곽)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n레그맨 평판 +0.1\n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "10261": {
+      "objectivesKo": [
+        "카우보이 모자 (Kinda cowboy hat) 인레이드 건네기",
+        "아무 우샤카 모자 인레이드 건네기"
+      ]
+    },
+    "10262": {
+      "objectivesKo": [
+        "고샨 화물 적하목록 획득하기",
+        "고샨 화물 적하목록 건네기",
+        "OLI 화물 적하목록 획득하기",
+        "OLI 화물 적하목록 건네기",
+        "IDEA 화물 적하목록 획득하기",
+        "IDEA 화물 적하목록 건네기"
+      ]
+    },
+    "10263": {
+      "objectivesKo": [
+        "인터체인지에서 OLI 화물 운송 경로 서류 획득하기",
+        "서류를 건네기"
+      ]
+    },
+    "10264": {
+      "objectivesKo": [
+        "눈구멍이 있는 스키 모자 (Ski hat with holes for eyes) 인레이드 건네기",
+        "Pilgrim 투어리스트 배낭 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n165,000 루블\n1× Hazard 4 Takedown 슬링백 (MultiCam)\n구매 해금: Hazard 4 Takedown 슬링백 (MultiCam) (래그맨 LL2)\n구매 해금: 6B13 강습 방탄복 (Flora) (래그맨 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "10265": {
+      "objectivesKo": [
+        "HighCom Trooper TFO 방탄복 (MultiCam) 건네기",
+        "BNTI \"Gzhel-K\" 방탄복 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n165,000 루블\n1× Oakley Mechanism heavy duty 배낭 (검은색)\n제작 해금: Ars Arma A18 Skanda 플레이트 캐리어 (MultiCam) (화장실 Lv2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "10266": {
+      "objectivesKo": [
+        "6B43 Zabralo-Sh 방탄복 (Digital Flora) 건네기",
+        "5클래스 또는 6클래스 방탄판 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n165,000 루블\n제작 해금: 5.11 Tactical TacTec plate carrier (Storm) (화장실 Lv3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "10267": {
+      "objectivesKo": [
+        "WARTECH TV-109 + TV-106 체스트 리그 (A-TACS FG) 인레이드 건네기",
+        "BlackRock 체스트 리그 (Gray) 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n165,000 루블\n1× 6B5-15 Zh-86 Uley 방탄 리그 (Flora)\n제작 해금: 6B23-2 방탄복 (Mountain Flora) (화장실 Lv1)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "10268": {
+      "objectivesKo": [
+        "의류 디자인 설명서 1부 획득하기",
+        "의류 디자인 설명서 1부 건네기",
+        "의류 디자인 설명서 2부 획득하기",
+        "의류 디자인 설명서 2부 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n레그맨 평판 +0.25\n165,000 루블\n2× Relay 위상 제어 계전기\n1× MSA Sordin Supreme PRO-X/L 헤드셋\n1× Walker's XCEL 500BT 디지털 헤드셋",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "10271": {
+      "objectivesKo": [
+        "제재소 부두에 Shemagh 쉬마그 (초록색) 설치하기",
+        "제재소 부두에 RayBench 레이벤치 힙스터 리저브 선글라스 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n레그맨 평판 +0.1\n80,000 루블\n3× ES Lamp 에너지 절약 램프",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "10272": {
+      "objectivesKo": [
+        "Railway Exfil 출구 방문하기",
+        "Emercom Checkpoint 출구 방문하기",
+        "Power Station V-Ex  출구 방문하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n레그맨 평판 +0.1 \n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "10273": {
+      "objectivesKo": [
+        "인터체인지의 BIZARRO 매장 탈의실에 Goshan cash register key를 숨기시오.",
+        "- (선택 ) Goshan cash register key를 확보하시오.",
+        "인터체인지의 IDEA 9번 계산대에 IDEA cash register key를 숨기시오.",
+        "- (선택) IDEA cash register key를 확보하시오.",
+        "인터체인지의 OLI 7~8번 계산대에 OLI cash register key를 숨기시오.",
+        "- (선택) OLI cash register key를 확보하시오."
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n레그맨 평판 +0.25\n165,000 루블\n2× Relay 위상 제어 계전기\n1× MSA Sordin Supreme PRO-X/L 헤드셋\n1× Walker's XCEL 500BT 디지털 헤드셋",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "10749": {
+      "objectivesKo": [
+        "Lion 청동 사자상 인레이드 건네주기",
+        "Horse 말 조각상 인레이드 건네주기",
+        "황금 수탉 피규어 (Golden Rooster figurine) 인레이드 건네주기",
+        "Cat 고양이 조각상 인레이드 건네주기",
+        "Roler 롤러 서브마리너 골드 손목시계 인레이드 건네주기",
+        "Golden egg 황금알 인레이드 건네주기"
+      ]
+    },
+    "10750": {
+      "objectivesKo": [
+        "인터체인지에 지정된 곳에 Peltor ComTac 2 헤드셋을 설치하기 (아보카도 매장)",
+        "인터체인지에 지정된 곳에 6B47 Ratnik-BSh 헬멧 (올리브 드랩)을 설치하기 (아보카도 매장)",
+        "인터체인지에 지정된 곳에 BNTI \"Gzhel-K\" 방탄복을 설치하기 (울트라몰 정문 앞 공연장)"
+      ]
+    },
+    "10751": {
+      "objectivesKo": [
+        "첫 번째 노란색 미니버스에 MS2000 마커 설치하기 (남쪽 주차장)",
+        "두 번째 노란색 미니버스에 MS2000 마커 설치하기 (지하 깨진 바닥 주변)",
+        "세 번째 노란색 미니버스에 MS2000 마커 설치하기 (지하 깨진 바닥 주변)",
+        "도구 카테고리에 속하는 아이템 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n레그맨 평판 +0.25\n165,000 루블\n2× Relay 위상 제어 계전기\n1× MSA Sordin Supreme PRO-X/L 헤드셋\n1× Walker's XCEL 500BT 디지털 헤드셋\n1× ANA Tactical Beta 2 전투 배낭 (Olive Drab)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "10752": {
+      "objectivesKo": [
+        "공장에서 화학 용기 획득하기",
+        "화학 용기 건네기",
+        "레이드에서 방진 마스크 (Respirator) 획득하기 (2-M 방독면)",
+        "방진 마스크 (Respirator) 인레이드 건네기",
+        "레이드에서 의료용 채혈키트 (Medical bloodset) 획득하기",
+        "의료용 채혈키트 (Medical bloodset) 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n스키어 평판 +0.25\n1,000 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "10753": {
+      "objectivesKo": [
+        "세관에 있는 화학 컨테이너 획득하기",
+        "컨테이너 건네기",
+        "레이드에서 방진 마스크 (Respirator) 획득하기 (2-M 방독면)",
+        "방진 마스크 (Respirator) 인레이드 제출하기",
+        "레이드에서 의료용 채혈키트 (Medical bloodset) 획득하기",
+        "의료용 채혈키트 (Medical bloodset) 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n스키어 평판 +0.25\n1,000 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "10754": {
+      "objectivesKo": [
+        "삼림 제재소 남쪽 호숫가 판자 더미에 WI-FI 카메라 설치하기",
+        "인터체인지 Brutal Shop 목재 파레트에 WI-FI 카메라 설치하기 (Kiba 건너편)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n스키어 평판 +0.1\n450 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "10755": {
+      "objectivesKo": [
+        "Golden neck chain 금목걸이를 세관 3층짜리 기숙사 3층 전자레인지에 설치하기",
+        "Golden neck chain 금목걸이를 삼림 제재소 3집 중앙 건물 침대에 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n스키어 평판 +0.25\n1,000 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "10756": {
+      "objectivesKo": [
+        "모터 컨트롤러 획득하기",
+        "모터 컨트롤러 건네기",
+        "단일축 광섬유 지이로스코프 획득하기",
+        "단일축 광섬유 지이로스코프 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n피스키퍼 평판 +0.1\n550 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "11793": {
+      "objectivesKo": [
+        "볼트 엑션 소총 아이언 사이트로 40m이상 거리의 스캐브 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n80,000 루블\n2× Mosin 소총 AIM Sports MNG 레일 마운트\n2× Mosin 소총 AIM Sports 반동 패드\n구매 해금: Mosin 소총 AIM Sports MNG 레일 마운트 (예거 LL1)\n구매 해금: Mosin 소총 AIM Sports 반동 패드 (예거 LL1)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "11795": {
+      "objectivesKo": [
+        "40m 이상 거리의 아무 적의 다리를 볼트엑션 소총으로 맞추기",
+        "40m 이상 거리의 아무 적의 머리를 볼트엑션 소총으로 맞추기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n165,000 루블\n2× Mosin 소총 Tacfire Tanker 스타일 7.62x54R 제퇴기\n2× Mosin 소총 AIM Sports 트리플 레일 마운트\n구매 해금: Mosin 소총 Tacfire Tanker 스타일 7.62x54R 제퇴기 (예거 LL2)\n구매 해금: Mosin 소총 AIM Sports 트리플 레일 마운트 (예거 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "11798": {
+      "objectivesKo": [
+        "볼트 액션 총으로 25m 미만 거리의 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n165,000 루블\n1× Mosin 소총 Tacfire 권총 손잡이\n구매 해금: Mosin 소총 Tacfire 권총 손잡이 (예거 LL2)\n제작 해금: .366 TKM AP-M (작업대 Lv1)\n은신처 해금: 컬러 과녁지 스타일",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "11800": {
+      "objectivesKo": [
+        "볼트엑션 소총으로 아무 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n275,000 루블\n2× Mosin 소총 ATI Monte Carlo 개머리판\n구매 해금: Mosin 소총 ATI Monte Carlo 개머리판 (예거 LL3)\n제작 해금: 7.62x54mm R BT gzh (작업대 Lv3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "11802": {
+      "objectivesKo": [
+        "볼트엑션 소총으로 저격 스캐브 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n275,000 루블\n2× Mosin 소총 ProMag Archangel OPFOR PRS 개머리판\n구매 해금: Mosin 소총 ProMag Archangel OPFOR PRS 개머리판 (예거 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "11803": {
+      "objectivesKo": [
+        "소음기가 장착된 볼트엑션 소총으로 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n400,000 루블\n1× Vortex Razor HD Gen.2 1-6x24 라이플스코프\n1× Remington Model 700 7.62x51 볼트액션 저격소총\n구매 해금: Remington Model 700 7.62x51 볼트액션 저격소총  PRO (예거 LL4)\n교환 해금: Vortex Razor HD Gen.2 1-6x24 라이플스코프 (예거 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "11804": {
+      "objectivesKo": [
+        "죽지 않고 볼트 엑션 소총을 이용하여 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n1× SWORD International Mk-18 .338 LM 지정사수 소총\n1× 10발, Mk-18 .338 LM 탄창\n1× .338 Lapua Magnum FMJ ammo pack (20 pcs)\n구매 해금: SWORD International Mk-18 .338 LM 지정사수 소총 (예거 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "12237": {
+      "objectivesKo": [
+        "AXMC 저격총을 상부 로그캠프의 테니스장에 설치하기",
+        "Roler 롤러 서브마리너 골드 손목시계를 상부 로그캠프의 테니스장에 설치하기",
+        "Military 군용 플래시 드라이브를 상부 로그캠프의 테니스장에 설치하기",
+        "임무 중 로그과 군즈를 사살하지 않기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 스트레스 저항\n+4 검색\n스키어 평판 +1.5\n2,400 유로\n1× Saiga-12K 12ga automatic shotgun\n2× 12/70 flechette ammo pack (25 pcs)\n교환 해금: Saiga-12K 12ga automatic shotgun (스키어 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "12238": {
+      "objectivesKo": [
+        "리저브, 등대, 그라운드 제로, 또는 연구소에 12 게이지 샷건에 소음기를 장착하여 아무 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 산탄총\n+4 주의력\n스키어 평판 +1.5\n2,400 유로\n구매 해금: AK Custom Arms AGS-74 PRO + Sniper Kit 권총 손잡이 (스키어 LL4)\n교환 해금: Miller Bros. Blades M-2 전술 검 (스키어 LL4)\n교환 해금: Kiba Arms Titan ballistic plate (스키어 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "12239": {
+      "objectivesKo": [
+        "21:00~6:00 시간 내에 타르코프 시내, 등대, 리저브, 그라운드 제로, 해안선에서 아무 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+2 조준훈현\n+4 기관단총\n프스키퍼 평판 +1.5\n2,750 달러\n4× AFAK 개인 전술 응급 처치 키트\n1× CENS ProFlex DX5 tactical earplug\n구매 해금: AFAK 개인 전술 응급 처치 키트 (피스키퍼 LL4)\n구매 해금: CENS ProFlex DX5 tactical earplug (피스키퍼 LL4)\n교환 해금: SAPI level III+ ballistic plate (피스키퍼 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "12240": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n프라퍼 우호도 +0.75\n275,000 루블\n1× Military power filter 군용 전력 필터\n제작 해금: 9x39mm PAB-9 gs (작업대 Lv2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "12243": {
+      "objectivesKo": [
+        "세관 또는 등대에서 볼트엑션 소총을 이용하여 헤드샷으로 PMC 사살하기",
+        "해안선 또는 타르코프 시내에서 볼트엑션 소총을 이용하여 헤드샷으로 PMC 사살하기",
+        "인터체인지 또는 그라운드 제로에서 볼트엑션 소총을 이용하여 헤드샷으로 PMC 사살하기",
+        "삼림 또는 리저브에서 볼트엑션 소총을 이용하여 헤드샷으로 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 볼트엑션 소총\n+4 지능\n메카닉 평판 +1.5\n400,000 루블\n1× 무기 보관함 (Weapon case)\n교환 해금: T H I C C 무기 보관함 (메카닉 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "12244": {
+      "objectivesKo": [
+        "한번도 죽지 않고 볼트 엑션 소총을 사용하여 아무 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 볼트엑션 소총\n+4 문제해결\n메카닉 평판 +1.5\n400,000 루블\n3× 4.6x30mm FMJ SX ammo pack (40 pcs)\n구매 해금: 4.6x30mm FMJ SX (메카닉 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "12251": {
+      "titleKo": "손에서 손으로",
+      "objectivesKo": [
+        "등대 기차역 약방에 Virtex 프로그래밍 가능한 프로세서 설치하기",
+        "등대 기차역 약방에 COFDM 군용 무선 신호 송신기  설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n스키어 평판 +0.75\n1,650 유로\n1× TDI KRISS Vector Gen.2 9x19 기관단총\n2× 33발, Glock 9x19 \"Big Stick\" 탄창\n2× 9x19mm PBP ammo pack (50 pcs)\n구매 해금: TDI KRISS Vector Gen.2 9x19 기관단총 (스키어 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "12252": {
+      "titleKo": "작은 일들은 큰 도움이 된다",
+      "objectivesKo": [
+        "삼림의 첫 번째 연료 저장장치에 MS2000 마커 설치하기 (검문소 서쪽 바위)",
+        "삼림의 두 번째 연료 저장장치에 MS2000 마커 설치하기 (ZB-016 서쪽)",
+        "삼림의 세 번째 연료 저장장치에 MS2000 마커 설치하기 (중앙 바위산 남쪽)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n레그맨 평판 +0.1\n80,000 루블\n3× ES Lamp 에너지 절약 램프",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "12253": {
+      "objectivesKo": [
+        "전선 묶음 (Bundle of wires) 인레이드 건네기",
+        "Capacitors 축전기 인레이드 건네기"
+      ]
+    },
+    "12254": {
+      "objectivesKo": [
+        "얼굴 덮개 카테고리 아이템 인레이드 건네기",
+        "모자 카테고리 아이템 인레이드 건네기",
+        "헤드셋 카테고리 아이템 인레이드 건네기",
+        "안경 카테고리 아이템 인레이드 건네기",
+        "방탄복 카테고리 아이템 인레이드 건네기"
+      ]
+    },
+    "12371": {
+      "objectivesKo": [
+        "골동품 찻주전자 (Antique teapot) 인레이드 건네기",
+        "골동품 꽃병 (Antique vase) 인레이드 건네기",
+        "Axel 앵무새 피규어 인레이드 건네기",
+        "Raven figurine 까마귀 동상 인레이드 건네기",
+        "황금 해골 반지 (Gold skull ring) 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,00 EXP\n+4 카리스마\n레그맨 평판 +1.5\n400,000 루블\n구매 해금: Diamond Age NovaSteel 접이식 방탄 맨디블 (올리브 드랩) (래그맨 LL4)\n교환 해금: Granit Br4 ballistic plate (래그맨 LL4)\n은신처 해금: 벽돌 벽 & White ceiling 스타일",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "12373": {
+      "objectivesKo": [
+        "지정된 장비와 스캐브 무기로 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n스키어 평판 +0.25\n1,000 유로\n3× Xenomorph 제노모프 실링 폼",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "12376": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP \n프라퍼 평판 +0.25 \n165,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "12378": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+2 지구력\n+4 면역력\n테라피스트 평판 +1.5\n400,000 루블\n제작 해금: M.U.L.E. 자극제 주사기 (의료실 Lv2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "12379": {
+      "objectivesKo": [
+        "UNTAR 헬멧과 갑옷, 5.56x45 UN 무기를 사용하면서 삼림 또는 리저브에서 스캐브 사살하기",
+        "UNTAR 헬멧과 갑옷, 5.56x45 UN 무기를 사용하면서 세관 또는 등대에서 스캐브 사살하기",
+        "UNTAR 헬멧과 갑옷, 5.56x45 UN 무기를 사용하면서 해안선 또는 타르코프 시내에서 스캐브 사살하기",
+        "UNTAR 헬멧과 갑옷, 5.56x45 UN 무기를 사용하면서 그라운드 제로 또는 인터체인지에서 스캐브 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+2 조준 훈련\n프리스퍼 평판 +1.5\n2,750 달러\n1× Desert Tech MDR 7.62x51 돌격소총\n1× 완장 (UNTAR)\n구매 해금: Desert Tech MDR 7.62x51 돌격소총 (피스키퍼 LL4)\n교환 해금: Cult Locust ballistic plate (스키어 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "12382": {
+      "objectivesKo": [
+        "삼림 또는 인터체인지에서 생존 및 탈출하기",
+        "공장 또는 세관에서 생존 및 탈출하기",
+        "해안선 또는 리저브에서 생존 및 탈출하기",
+        "연구소 또는 등대에서 생존 및 탈출하기",
+        "그라운드 제로또는 타르코프 시내에서 생존 및 탈출하기",
+        "아무 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+2 스트레스 정항\n+4 저정 사수 소총\n피스키퍼 평판 +1.5\n2,750 달러\n1× Velocity Systems SLAPP 헬멧용 방탄판 (탄)\n구매 해금: Velocity Systems SLAPP 헬멧용 방탄판 (탄) (피스키퍼 LL4)\n구매 해금: AR-15 Vltor MUR-1S 5.56x45 상부 총몸 (피스키퍼 LL4)\n제작 해금: 4.6x30mm AP SX (작업대 Lv3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "12383": {
+      "objectivesKo": [
+        "UHF RFID 리더기 인레이드 건네기",
+        "VPX 플래시 메모리 모듈 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n메카닉 평판 +0.75\n275,000 루블\n1× Tech manual 기술 매뉴얼\n구매 해금: 탄창 보관함 (메카닉 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "13469": {
+      "objectivesKo": [
+        "42 시그니처 블렌드 잉글리시 티 인레이드 건네기",
+        "골동품 도끼 인레이드 건네기",
+        "Axel 앵무새 피규어 인레이드 건네기",
+        "BEAR Buddy 인형 인레이드 건네기",
+        "Baddie의 붉은 수염 인레이드 건네기",
+        "BakeEzy 요리책 인레이드 건네기",
+        "낡은 골동품 서적 인레이드 건네기",
+        "YMXC 물병 인레이드 건네기",
+        "Dr.Lupo의 커피 원두 인레이드 건네기",
+        "GigaBeef 고기 통조림 건네기",
+        "RatCola 탄산음료 인레이드 건네기",
+        "Deadlyslob의 수염 기름 인레이드 건네기",
+        "Desmondpilak CD 인레이드 건네기",
+        "Domontovich 우샨카 모자 인레이드 건네기",
+        "DRD 방탄복 인레이드 건네기",
+        "Dunduk 플로피 디스크 인레이드 건네기",
+        "Fake mustache 가짜 콧수염 인레이드 건네기",
+        "#FireKlean 총기 윤활유 인레이드 건네기",
+        "프랑스 베이커리 바게트 (French bakery baguette) 인레이드 건네기",
+        "Gingy 열쇠고리 인레이드 건네기",
+        "Glorious E 마스크 인레이드 건네기",
+        "Golden 1GPhone 스마트폰 인레이드 건네기",
+        "Golden egg 황금알 인레이드 건네기",
+        "Inseq gas pipe wrench 인레이드 건네기",
+        "JohnB \"Liquid DNB\" 안경 인레이드 건네기",
+        "LM KC-130 비행기 모델 인레이드 건네기",
+        "Loot Lord 인형 인레이드 건네기",
+        "LVNDMARK의 쥐약 인레이드 건네기",
+        "Mazoni golden dumbbell 인레이드 건네기",
+        "Missam 밋산 지게차 열쇠 인레이드 건네기",
+        "Nut Sack balaclava 인레이드 건네기",
+        "Pestily 역병 마스크 인레이드 건네기",
+        "기자 출입증 (NoiceGuy에게 발급됨) 인레이드 건네기",
+        "Raven figurine 까마귀 동상 인레이드 건네기",
+        "SheefGG 저금통 인레이드 건네기",
+        "Shroud 하프 마스크 인레이드 건네기",
+        "Smoke 발라클라바 인레이드 건네기",
+        "Tamatthi kunai knife replica 인레이드 건네기",
+        "Tigzresq 부목 인레이드 건네기",
+        "Veritas 기타 피크 인레이드 건네기",
+        "Cyborg Killer 사이보그 킬러 영화가 든 비디오카세트 인레이드 건네기",
+        "Viibiin sneaker 인레이드 건네기",
+        "WZ 지갑 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "1× 보안 컨테이너 카파\n1× 완장 (DEADSKUL)\n업적 해금: achievement Dawn of a New Era",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14927": {
+      "objectivesKo": [
+        "식품 카테고리의 아이템 건네기"
+      ]
+    },
+    "14928": {
+      "objectivesKo": [
+        "아무 방탄복이나 방탄리그를 입지 않고 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1× 완장 (Train Hard)\n1× 칼라시니코프 AKMSN 7.62x39 돌격소총\n10× 7.62x39mm FMJ ammo pack (20 pcs)\n교환 해금: Surv12 야전 수술 키트 (예거 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14929": {
+      "objectivesKo": [
+        "Iskra 전투식량 ZB-016 벙커에 설치하기",
+        "물병 Bottle of water (0.6L) ZB-016 벙커에 설치하기",
+        "Iskra 전투식량 ZB-014 벙커에 설치하기",
+        "물병 Bottle of water (0.6L) ZB-014 벙커에 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n3× Iskra ration pack\n1× Metal fuel tank\n구매 해금: Iskra 전투식량 (예거 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14931": {
+      "objectivesKo": [
+        "탈수 상테로 5분동안 생존하기(펙토리 제외)",
+        "생존 후 탈출하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n2× Aquamari 아쿠아마리 필터 달린 물병\n2× Water filter 정수 필터\n교환 해금: SOG Voodoo Hawk tactical tomahawk (예거 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14932": {
+      "objectivesKo": [
+        "고통 료과가 있는 동안 스캐브 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1× Benelli M3 Super 90 12ga dual-mode shotgun\n1× 12/70 flechette ammo pack (25 pcs)\n구매 해금: Benelli M3 Super 90 12ga dual-mode shotgun (예거 LL2)\n은신처 해금: 곰 과녁지 스타일",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14933": {
+      "objectivesKo": [
+        "삼림에서 아무 의료품도 사용하지 않고 스캐브 3명 사살하기 (한 레이드)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n3× CMS 휴대용 수술 키트\n3× Pile of meds 약더미\n구매 해금: Surv12 야전 수술 키트 (예거 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14934": {
+      "objectivesKo": [
+        "고통 효과를 받는 상태에서 헤드샷으로 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n2× 12/70 AP-20 ammo pack (25 pcs)\n2× Saiga-12K 12ga automatic shotgun\n제작 해금: 12/70 AP-20 Slug (작업대 Lv3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14936": {
+      "objectivesKo": [
+        "21:00-04:00 동안 야간 투시경 또는 열화상 조준경을 사용하지 않고 스캐브 사살하기(공장 제외)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n3× Armasight Vulcan MG 3.5x Bravo 야간 투시 조준경\n1× VSS Vintorez 9x39 특수 저격소총\n4× 9x39mm SPP gs ammo pack (20 pcs)\n구매 해금: VSS/VAL TOZ 6P29M 마운트 (예거 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14938": {
+      "objectivesKo": [
+        "공장에서 PMC 사살하기"
+      ]
+    },
+    "14940": {
+      "objectivesKo": [
+        "르샬라 사살하기",
+        "르걀라의 골든 TT-33 권총 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n예거 평판 +0.1\n80,000 루블\n2× Corrugated hose 주름진 호스",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14941": {
+      "objectivesKo": [
+        "타르코프 시내, 리저브, 등대, 해안선에서 스캐브 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n예거 평판 +0.75\n275,000 루블\n1× Shustrilo 슈스트릴로 실링 폼",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14942": {
+      "objectivesKo": [
+        "섬광 효과에 걸린 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n1× NcSTAR ADO P4 Sniper 3-9x42 라이플스코프\n1× 7.62x51mm M80 ammo pack (20 pcs)\n구매 해금: Remington Model 700 7.62x51 볼트액션 저격소총  AICS (예거 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14943": {
+      "objectivesKo": [
+        "킬라 사살하기",
+        "Maska-1SCh 방탄 헬멧 (킬라 에디션) 인레이드 건네기"
+      ]
+    },
+    "14944": {
+      "objectivesKo": [
+        "슈투르만 사살하기",
+        "슈트르만 상자 열쇠 인레이드 건네기"
+      ]
+    },
+    "14945": {
+      "objectivesKo": [
+        "르샬라 경호원 사살하기",
+        "르샬라 경호원의 방탄 리그 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n예거 평판 +0.1\n80,000 루블\n2× Corrugated hose 주름진 호스",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14946": {
+      "objectivesKo": [
+        "세관 기숙사 영역에서 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n예거 평판 +0.1\n80,000 루블\n2× Corrugated hose 주름진 호스",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14947": {
+      "titleKo": "The Huntsman Path - Eraser",
+      "objectivesKo": [
+        "글루하 사살하기",
+        "글루하 경호원의 방탄모 인레이드 건네기",
+        "(선택) 4클래스 이상의 글루하 경호원의 방탄모 찾기"
+      ]
+    },
+    "14948": {
+      "objectivesKo": [
+        "레이더 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n예거 평판 +0.75\n275,000 루블\n2× Shustrilo 슈스트릴로 실링 폼",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14949": {
+      "objectivesKo": [
+        "메드킷 카테고리 아이템 인레이드 건네기",
+        "부상 치료 카테고리 아이템 인레이드 건네기"
+      ]
+    },
+    "14951": {
+      "objectivesKo": [
+        "해안선 헬스 리조트 예거 방을 찾기",
+        "예거의 사진 앨범 획득하기",
+        "사진 앨범 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n예거 평판 +0.25\n165,000 루블\n3× KEKTAPE 덕트 테이프",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14953": {
+      "objectivesKo": [
+        "테라그룹 연구소 출입 키카드 (TerraGroup Labs access keycard) 인레이드 건네기"
+      ]
+    },
+    "14955": {
+      "objectivesKo": [
+        "해안선의 버려진 마을의 이장 집 찾기",
+        "해안선의 버려진 마을의 어부집 찾기",
+        "해안선의 버려진 마을의 사제집 찾기",
+        "생존 후 탈출하기"
+      ]
+    },
+    "14957": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP \n+2 카리스마 기술 수준 \n프라퍼 평판 +1.5 \n400,000 루블 \n제작 해금: Tank battery 6-STEN-140-M 탱크 배터리 (작업대 Lv1)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14965": {
+      "objectivesKo": [
+        "볼트 엑션 소총을 이용하여 아무 보스 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 볼트엑션 소총\n예거 평판 +1.5\n400,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "14968": {
+      "titleKo": "리저브",
+      "objectivesKo": [
+        "리저브에서 식품 저장 장소 찾기",
+        "생존 후 탈출하기"
+      ]
+    },
+    "17448": {
+      "objectivesKo": [
+        "Aramid 아라미드 원단 인레이드 건네기",
+        "Ripstop 립스톱 원단 인레이드 건네기",
+        "Paracord 낙하산 줄 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n1× Mystery Ranch Blackjack 50 배낭 (멀티캠)\n1× Peltor ComTac IV Hybrid headset (Coyote Brown)\n교환 해금: Mystery Ranch Blackjack 50 배낭 (멀티캠) (래그맨 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "17482": {
+      "objectivesKo": [
+        "Fleece 플리스 원단 인레이드 건네기",
+        "Cordura 코듀라 폴리아미드 원단 인레이드 건네기",
+        "KEKTAPE 덕트 테이프 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n1× 6Sh118 급습 배낭 (Digital Flora)\n1× Safariland Liberator HP 2.0 청력 보호 헤드셋 (FDE)\n교환 해금: 6Sh118 급습 배낭 (Digital Flora) (프라퍼 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "18570": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n프라퍼 평판 +0.75 \n275,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "18891": {
+      "objectivesKo": [
+        "쇼어라인에 있는 헬스 리조트에 보내진 그룹 찾기 (한 레이드)",
+        "쇼어라인에 있는 항구로 보내진 그룹 찾기 (한 레이드)",
+        "쇼어라인의 집집으로 보내진 그룹 찾기 (한 레이드)",
+        "위치에서 생존 후 탈출하기 (한 레이드)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n테라피스트 평판 +0.75\n275,000 루블\n2× SJ1 TGLabs 전투 자극제 주사기\n2× SJ6 TGLabs 전투 자극제 주사기",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "18904": {
+      "objectivesKo": [
+        "쇼어라인에 있는 세니타의 수술 장비 획득하기 (부두 사무실2층)",
+        "테라피스트에게 세니타의 수술 장비 건네기",
+        "쇼어라인에 있는 세니타의 검안경 획득하기 (부잣집 2층)",
+        "테라피스트에게 세니타의 검안경 건네기"
+      ]
+    },
+    "18974": {
+      "objectivesKo": [
+        "해안선의 헬스리조트에서 세니타의 사무실 찾기 (Health Resort office key with a blue tape)"
+      ]
+    },
+    "18975": {
+      "objectivesKo": [
+        "해안선 헬스 리조트의 의료 컨테이너에 MS2000 마커를 설치하기",
+        "해안선 헬스 부잣집 앞의 의료 컨테이너에 MS2000 마커를 설치하기",
+        "해안선 헬스 부둣가 사무실 앞의 의료 컨테이너에 MS2000 마커를 설치하기"
+      ]
+    },
+    "19166": {
+      "objectivesKo": [
+        "세니타을 처치하지 않기",
+        "레이드에서 테라그룹 연구소 출입 카드 10개 찾기",
+        "출입 카드 건네기",
+        "레이드에서 AHF1-M 자극제 주사기 찾기",
+        "주사기 건네기",
+        "레이드에서 3-(b-TG) 자극제 주사기 찾기",
+        "주사기 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n1× T H I C C 물품 보관함",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "19173": {
+      "objectivesKo": [
+        "M.U.L.E. 자극제 주사기 인레이드 획득하기 및 건네기",
+        "\"Obdolbos\" 칵테일 주사기 인레이드 획득하기 및 건네기",
+        "Meldonin 멜도닌 주사기 인레이드 획득하기 및 건네기",
+        "AHF1-M 자극제 주사기 인레이드 획득하기 및 건네기",
+        "P22 자극제 주사기 인레이드 획득하기 및 건네기",
+        "L1 (노르에피네프린) 주사기 인레이드 획득하기 및 건네기",
+        "3-(b-TG) 자극제 주사기 인레이드 획득하기 및 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n피스키퍼 평판 +1.5\n2,750 달러\n1× Ops-Core FAST MT Super High Cut 헬멧 (어번 탄)\n1× Ops-Core FAST MT Super High Cut 헬멧 (검은색)\n구매 해금: Ops-Core FAST MT Super High Cut 헬멧 (어번 탄) (피스키퍼 LL4)\n구매 해금: Ops-Core FAST MT Super High Cut 헬멧 (검은색) (피스키퍼 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "19176": {
+      "objectivesKo": [
+        "세니타 사살하기",
+        "세니타의 가발 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 은밀한 움직임\n400,000 루블\n100 GP 코인\n1× Trijicon REAP-IR 열화상 조준경",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "19198": {
+      "objectivesKo": [
+        "연구소에서 세니타의 작업장 찾기(Keycard with a blue marking)",
+        "산타르의 작업에 대한 정보 획득하기",
+        "정보 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 기관총\n+2 스트레스 저항\n피스키퍼 평판 +1.5\n2,750 달러\n1× Mesa Tactical Crosshair 유압 완충 튜브\n1× AR-15 Magpul ACS 카빈 개머리판 (블랙)\n1× AR-15 Magpul ACS 카빈 개머리판 (FDE)\n구매 해금: Mesa Tactical Crosshair 유압 완충 튜브 (피스키퍼 LL4)\n구매 해금: AR-15 Magpul ACS 카빈 개머리판 (블랙) (피스키퍼 LL4)\n구매 해금: AR-15 Magpul ACS 카빈 개머리판 (FDE) (피스키퍼 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "19941": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n프라퍼 평판 +0.1 \n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "20434": {
+      "objectivesKo": [
+        "인터체인지, 그라운드 제로, 삼림 또는 세관에서 스캐브 사살하기"
+      ]
+    },
+    "21246": {
+      "objectivesKo": [
+        "리저브의 의료 기록 # 1 찾아 확보하기",
+        "리저브의 의료 기록 #2 찾아 확보하기",
+        "테라피스트에게 의료 기록 # 1  건네기",
+        "테라피스트에게 의료 기록 # 2 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n테라피스트 평판 +0.75\n275,000 루블\n1× Ophthalmoscope 검안경",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21248": {
+      "objectivesKo": [
+        "리저브에서 첫 번째 연료 탱크 무리에 MS2000 마커 설치하기 (화이트 킹 남쪽)",
+        "리저브에서 두 번째 연료 탱크 무리에 MS2000 마커 설치하기 (기차역 남쪽)"
+      ]
+    },
+    "21346": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28000 EXP \n프라퍼 평판 +0.75 \n275,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21348": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28000 EXP \n프라퍼 평판 +0.75 \n275,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21372": {
+      "objectivesKo": [
+        "리저브에서 첫 번째 BMP-2 찾기",
+        "첫 번째 BMP-2에 MS2000 마커 설치하기",
+        "리저브에서 두 번째 BMP-2 찾기",
+        "두 번째 BMP-2에 MS2000 마커 설치하기",
+        "리저브에서 세 번째 BMP-2 찾기",
+        "세 번째 BMP-2에 MS2000 마커 설치하기",
+        "리저브에서 네 번째 BMP-2 찾기",
+        "네 번째 BMP-2에 MS2000 마커 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n피스키퍼 평판 +0.75\n1,900 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21400": {
+      "objectivesKo": [
+        "리저브에 T-90M 지휘관 제어판을 탑재한 패키지 획득하기",
+        "패키지 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n스키어 평판 +0.75\n1,650 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21404": {
+      "objectivesKo": [
+        "리저브의 MBT 통합 내비게이션 시스템 획득하기 (RB-ST key)",
+        "항해 시스템 건네기"
+      ]
+    },
+    "21409": {
+      "objectivesKo": [
+        "리저브의 지하 창고에서 스캐브 사살하기",
+        "지하 저장소 (RB-PSP 및 RB-PSV) 열쇠 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n스키어 평판 +0.75\n1,650 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21419": {
+      "objectivesKo": [
+        "리저브의 비밀 지하 벙커 출구 찾기",
+        "(선택) 출구를 활성화하는 스위치 찾기",
+        "비밀 출구로 생존 후 탈출하기"
+      ]
+    },
+    "21465": {
+      "objectivesKo": [
+        "리저브 주둔지에서 스캐브 사살하기(머리동, 날개동, 꼬리동(블랙 비숍, 블랙 폰, 화이트 폰))"
+      ]
+    },
+    "21467": {
+      "objectivesKo": [
+        "타길라 사살하기",
+        "BOSS 모자 인레이드 건네기"
+      ]
+    },
+    "21753": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+433,333 EXP\n+2 은신처 관리\n펜스 평판 +1.1\n1,000,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21754": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP \n+2 장전 훈련 \n+4 기관단총  \n프라퍼 평판 +1.5 \n400,000 루블 \n5× 7.62x39mm BP gzh ammo pack (20 pcs)\n제작 해금: 7.62x39mm BP gzh (작업대 Lv3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21755": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP \n프라퍼 평판 +0.25\n160,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21756": {
+      "objectivesKo": [
+        "인터체인지에서 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n레그맨 평판 +0.1\n80,000 루블\n3× ES Lamp 에너지 절약 램프",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21757": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP \n+4 수류탄 발사기\n+4 하부 유탄 발사기\n+4 장전 훈련\n프라퍼 평판 +1.5 \n400,000 루블 \n1× SR-2M Veresk 9x21 submachine gun FSB\n1× Rys-T 강습 헬멧 (블랙)\n1× \"Rys-T\" 안면 보호대\n교환 해금: SR-2M Veresk 9x21 submachine gun (프라퍼 LL4)\n제작 해금: Rys-T 강습 헬멧 (블랙) (화장실 Lv3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21758": {
+      "objectivesKo": [
+        "삼림에서 아무 방탄 장비를 사용하지 않고 아무 적 사살하기"
+      ]
+    },
+    "21759": {
+      "objectivesKo": [
+        "레이드에서 3 휴대용 제세동기 찾기",
+        "레이드에서 3 검안경 찾기",
+        "레이드에서 2 LEDX 피부 트랜시루미네터 찾기",
+        "레이드에서 20 약의 무더기 찾기",
+        "레이드에서 10 병 OLOLO 멀티비타민 찾기",
+        "3개의 안경 건네기",
+        "3개의 휴대용 제세동기 건네기",
+        "2 LEDX 건네기",
+        "20개의 약 건네기",
+        "10개의 멀티비타민 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n테라피스트 평판 +1.5\n400,000 루블\n+4 면역력\n+4 수술\n은신처 Red paint 벽스타일 해금",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21760": {
+      "objectivesKo": [
+        "리저브나 연구소에서 레이더 또는 블랙 디비전 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n피스키퍼 평판 +0.75\n1,900 유로\n4× PSU 전원공급장치\n구매 해금: 7.62x51mm M80 (피스키퍼 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21761": {
+      "objectivesKo": [
+        "관신도 칼 획득하기",
+        "광신도 칼 건네기",
+        "광신도 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 검색\n+4 스트레스 저항\n스키어 평판 +1.5\n2,400 유로\n1× CMMG Mk47 Mutant 7.62x39 돌격소총\n5× 7.62x39mm PP gzh ammo pack (20 pcs)\n구매 해금: CMMG Mk47 Mutant 7.62x39 돌격소총 (스키어 LL4)\n구매 해금: Magpul MOE 카빈 개머리판 고무패드 (스키어 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21762": {
+      "objectivesKo": [
+        "100m 이상 떨어진 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 무기 유지관리\n+2 지능\n400,000 루블\n1× 완장 (Kiba Arms)\n1× 5.45x39mm 7N40 ammo pack (120 pcs)\n구매 해금: 5.45x39mm 7N40 (프라퍼 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21763": {
+      "objectivesKo": [
+        "타길라 사살하기",
+        "킬라 사살하기",
+        "르샬하 사살하기",
+        "슈투르만 사살하기",
+        "글루하 사살하기",
+        "세니타 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 산탄총\n+4 투척 무기\n예거 평판+1.5\n400,000 루블\n100 GP코인\n1× FLIR RS-32 2.25-9x 35mm 60Hz 열화상 라이플스코프\n교환 해금: Armasight Zeus-Pro 640 2-8x50 30Hz thermal scope (예거 LL4)\n은신처 해금: 멧돼지 과녁지 스타일",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21765": {
+      "objectivesKo": [
+        "Vodka 타르코프스카야 보드카 인레이드 건네기",
+        "Whiskey 댄 잭키엘 위스키 인레이드 건네기",
+        "Purified water 정제수 인레이드 건네기",
+        "Pevko Light 병맥주 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+20,000 EXP\n레그맨 평판 +0.75\n275,000 루블\n은신처 해금: Bottle shooting range target style",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21768": {
+      "objectivesKo": [
+        "세관의 구 주유소 뒤편의 쓰레기통 뒤에 [Trijicon REAP-IR 열화상 조준경] 숨겨두기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n메카닉 평판 +0.1\n80,000 루블\n2× 전선 묶음 (Bundle of wires)\n교환 해금: 탄약 보관함 (메카닉 LL1)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21803": {
+      "objectivesKo": [
+        "VPX 플래시 메모리 모듈 인레이드 회득 및 건네기",
+        "UHF RFID 리더기 인레이드 회득 및 건네기",
+        "Virtex 프로그래밍 가능한 프로세서 인레이드 회득 및 건네기",
+        "COFDM 군용 무선 신호 송신기 인레이드 회득 및 건네기",
+        "군용 플래 인레이드 회득 및 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 권총\n+4 리볼버\n피스키퍼 평판 +15\n2,750 달러\n교환 해금: T H I C C 물품 보관함 (피스키퍼 LL4)\n제작 해금: 5.56x45mm M855A1 (작업대 Lv3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "21888": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP \n165,000 루블 \n1× LOBAEV Arms DVL-10 Saboteur 7.62x51 볼트액션 저격소총  Urbana\n제작 해금: 5.45x39mm PP gs (작업대 Lv2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "23852": {
+      "objectivesKo": [
+        "등대에서 서류 가방 획득하기 (선착장 건물 남쪽건물)",
+        "서류 가방 건네기"
+      ]
+    },
+    "23870": {
+      "objectivesKo": [
+        "등대에 물 펌프 작동에 대한 데이터 찾아 확보하기 (2창 2층 북쪽 사무실)",
+        "데이터 건네기",
+        "등대에 펌프 스테이션 운영에 대한 데이터 찾아 확보하기 (1창 2층 서쪽 사무실)",
+        "데이터 건네기"
+      ]
+    },
+    "23880": {
+      "objectivesKo": [
+        "상부 로그캠프 테니스장의 실종자 그룹 찾기",
+        "생존 후 탈출하기"
+      ]
+    },
+    "23898": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "28,000 EXP \n프라퍼 평판 +0.75 \n275,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "23914": {
+      "objectivesKo": [
+        "등대에서 추락한 헬리콥터 찾기",
+        "정보주체의 정보 폴더 획득하기(상부 로그캠프 노트북 책상)",
+        "스키어에게 폴더 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n스키어 평판 +0.75\n1,650 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "23921": {
+      "objectivesKo": [
+        "등대 또는 해안선 메인 도로에서 스캐브 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n스키어 평판 +0.75\n1,650 유로\n구매 해금: LOBAEV Arms DVL-10 Saboteur 7.62x51 볼트액션 저격소총  Urbana (스키어 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "23922": {
+      "objectivesKo": [
+        "로그 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n예거 평판 +0.75\n275,000 루블\n2× Shustrilo 슈스트릴로 실링 폼",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "23923": {
+      "objectivesKo": [
+        "해안가 테라그룹 컨테이너에 MS2000 마커 설치하기",
+        "등대 또는 리저브에서 M203 40mm 하부 유탄 미사지 발사기 아무 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n피스키퍼 평판 +0.75\n1,900 달러\n4× PSU 전원공급장치",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "23936": {
+      "objectivesKo": [
+        "등대 연료 탱크 그룹에 MS2000 마커 설치하기 (기차역 북동쪽)",
+        "등대 첫 번째 탱커 트럭에 MS2000 마커 설치하기 (기차역 동쪽)",
+        "등대 두 번째 탱커 트럭에 MS2000 마커 설치하기 (3창 남서쪽)",
+        "등대 세 번째 탱커 트럭에 MS2000 마커 설치하기 (구 로그캠프 정문 3거리)"
+      ]
+    },
+    "23938": {
+      "objectivesKo": [
+        "등대 상부 로그캠프 주변 아무 적 사살하기",
+        "Topographic survey maps, Intelligence 정보 파일 또는 테라그룹 '블루 폴더' 자료 (TerraGroup \"Blue Folders\" materials) 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n피스키퍼 평판 +0.75\n1,900 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "23939": {
+      "objectivesKo": [
+        "BRDM 자동차 중 어느 하나에 MS2000 마커 설치하기",
+        "스트라이커 차량 중 어느 하나에 MS2000 마커 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n피스키퍼 평판 +0.75\n1,900 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "23940": {
+      "objectivesKo": [
+        "등대, 그라운드 제로, 리저브, 해안선, 타르코프 시내에서 BEAR PMC 사살하기",
+        "BEAR PMC 독택 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+2 조준 훈련\n+4 경기관총\n피스키퍼 평판 +1.5\n2,750 달러\n4× AFAK 개인 전술 응급 처치 키트\n1× CENS ProFlex DX5 tactical earplug\n구매 해금: CENS ProFlex DX5 tactical earplug (피스키퍼 LL4)\n구매 해금: AFAK 개인 전술 응급 처치 키트 (피스키퍼 LL4)\n교환 해금: SAPI level III+ ballistic plate (피스키퍼 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "23964": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP \n프라퍼 평판 +0.75 \n275,000 루블 \n1× Military power filter 군용 전력 필터\n구매 해금: Korund-VM ballistic plates (Front) (프라퍼 LL3)\n구매 해금: 23x75mm Zvezda flashbang round (프라퍼 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "24660": {
+      "objectivesKo": [
+        "BEAR PMC Lv.20+의 독택 건네기",
+        "USEC PMC Lv.20+의 독택 건네기",
+        "PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 권총\n+4 리볼버\n피스키퍼 평판 +1.5\n2,750 달러\n1× Crye Precision AirFrame 헬멧 (사막색)\n구매 해금: Crye Precision AirFrame 헬멧 (사막색) (피스키퍼 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "24686": {
+      "objectivesKo": [
+        "자극적 효과가 있는 동안 스캐브 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n1× 문양이 새겨진 기숙사 314호실 열쇠 (Dorm room 314 marked key)\n5× 12/70 RIP 탄약 박스 (5발)\n4× 5.56x45mm Warmageddon 탄약 팩 (20발)\n4× 5.45x39mm BT gs 탄약 팩 (120발)\n교환 해금: 문양이 새겨진 기숙사 314호실 열쇠 (Dorm room 314 marked key) (예거 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "24717": {
+      "objectivesKo": [
+        "AK 시리즈를 사용하여 PMC 요원 사살하기"
+      ]
+    },
+    "24718": {
+      "objectivesKo": [
+        "BEAR PMC 독택 인레이드 건네기",
+        "USEC PMC 독택 인레이드 건네기"
+      ]
+    },
+    "24719": {
+      "objectivesKo": [
+        "Colt M4A1 5.56x45 돌격소총 인레이드 건네기"
+      ]
+    },
+    "24720": {
+      "objectivesKo": [
+        "백만 루브 건네기"
+      ]
+    },
+    "24721": {
+      "objectivesKo": [
+        "Whiskey 댄 잭키엘 위스키 인레이드 건네기",
+        "TarCola 타르콜라 인레이드 건네기"
+      ]
+    },
+    "25692": {
+      "objectivesKo": [
+        "등대에서 숨겨진 녹음 스튜디오 찾기(Operating room key)",
+        "스튜디오 안에 Signal Jammer 전파 교란기 설치하기",
+        "참고: ‘설치’ 목표는 ‘찾기’ 목표를 완료한 뒤 표시됩니다."
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1× Ammunition case\n1× 탄약 보관함",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "25693": {
+      "objectivesKo": [
+        "등대의 레이더 기지 지휘관의 사무실 찾기 (등대 섬 Radar station commandant room key)",
+        "비행 경로가 기록된 군용 HDD 획득하기",
+        "HDD 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n스키어 평판 +0.75\n1,650 유로\n2× Golden neck chain 금목걸이\n1× Lone Star TX-15 DML 5.56x45 카빈\n1× 5.56x45mm M856A1 ammo pack (50 pcs)\n구매 해금: Lone Star TX-15 DML 5.56x45 카빈 (스키어 LL3)\n구매 해금: AR-15 Magpul MOE 카빈 개머리판 (Black) (스키어 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "25767": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,500 EXP\n테라피스트 평판 +0.75\n275,000 루블\n1× Ophthalmoscope 검안경",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "25800": {
+      "objectivesKo": [
+        "나이트 사살하기 (한 레이드)",
+        "빅 파이프 사살하기 (한 레이드)",
+        "버드아이 사살하기 (한 레이드)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 은밀한 움직임\n예거 평판 +1.5\n400,000 루블\n1× S I C C 다용도 파우치",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "25802": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+ 28,000 EXP \n프라퍼 평판 + 0.75 \n275,000 루블 \n1× Military power filter 군용 전력 필터\n교환 해금: 토카레프 AVT-40 7.62x54R 자동소총 (프라퍼 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "27667": {
+      "objectivesKo": [
+        "타르코프 시내에 대한 주민정보를 포함하는 저널 찾아 확보하기",
+        "저널 건네기"
+      ]
+    },
+    "27694": {
+      "objectivesKo": [
+        "니키츠카야 거리의 셰스티오로차카 가게를 탐험해 보세요 (SEWER RIVER 탈출구 북쪽)",
+        "프라이모르스키 아베에 있는 스파르자 가게를 찾아보세요 (렉소스 서쪽)",
+        "파인우드 호텔의 스파르자 가게를 탐험해 보세요 (파인우드 호텔 남쪽)",
+        "콘코르디아에 있는 고샨 매장을 탐험해 보세요 (콘코르디아 아파트 서쪽 건물 내부)",
+        "Salty Dog beef sausage 인레이드 건네기"
+      ]
+    },
+    "27695": {
+      "objectivesKo": [
+        "타르코프 시내의 재무 기록 획득하기 (SEWER RIVER 탈출구 노란색 건물)",
+        "재무 기록 건네기"
+      ]
+    },
+    "27696": {
+      "objectivesKo": [
+        "첫 번째 LAV III에 MS2000 마커 설치하기 (영화관 남쪽)",
+        "Stryker에 MS2000 마커 설치하기 (렉소스 남서쪽)",
+        "두 번째 LAV III에 MS2000 마커 설치하기 (북쪽 사거리)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n피스키퍼 평판 +0.25\n1,100 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "27840": {
+      "objectivesKo": [
+        "타르코프 시내에 있는 화학 실험실 찾기 (렉소스 내부 의료방)",
+        "약물 샘플을 담은 컨테이너 획득하기",
+        "컨테이너 건네기"
+      ]
+    },
+    "27842": {
+      "objectivesKo": [
+        "Klimov Street를 통해 타르코프 시내에서 생존 후 탈출하기(RSP-30 반응형 신호탄 (녹색))"
+      ]
+    },
+    "27931": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP \n프라퍼 평판 +0.25 \n165,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "27946": {
+      "objectivesKo": [
+        "타르코프 시내에서 발레 메이스터의 아파트 찾기(Primorsky 46-48 skybridge key)",
+        "위치에서 생존 후 탈출하기"
+      ]
+    },
+    "28056": {
+      "objectivesKo": [
+        "타르코프 시내에 식료품 가게 안의 유혈 방송 장소 찾기",
+        "생존 후 탈출하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n165,000 루블\n1× Steyr AUG A1 5.56x45 돌격소총\n2× 30발, Steyr AUG 5.56x45 탄창\n1× 5.56x45mm M855A1 ammo pack (100 pcs)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28062": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP \n+4 장전 훈련  \n프라퍼 평판 +1.5\n400,000 루블 \n1× 완장 (BEAR)\n1× АSh-12 12.7x55 돌격소총\n10× 12.7x55mm PS12B (10 pcs)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28066": {
+      "titleKo": "자동차는 서비스를 필요로 한다",
+      "objectivesKo": [
+        "타르코프 시내에서 자동차 딜러 관리자의 사무실에서 디지털 저장 장치 획득하기",
+        "저장 장치 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n피스키퍼 평판 +0.25\n1,100 달러\n2× Military 군용 플래시 드라이브\n구매 해금: M67 수류탄 (피스키퍼 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28067": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n프라퍼 평판 +0.1 \n80,000 루블 \n1× Electric motor 전동 모터\n은신처의 오리 과녁지 해금",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28073": {
+      "objectivesKo": [
+        "타르코프 시내에서 음악가들의 모임 장소 찾기(\tPrimorsky 46-48 skybridge key)",
+        "그라브된 기타 피크 획득하기",
+        "기타 피크 건네기"
+      ]
+    },
+    "28077": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP \n프라퍼 평판 +0.25 \n165,000 루블 \n1× Toolset 공구세트\n1× SV-98 7.62x54R 볼트액션 저격소총\n구매 해금: SV-98 7.62x54R 볼트액션 저격소총(프라퍼 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28117": {
+      "titleKo": "가택 연금",
+      "objectivesKo": [
+        "타르코프 시내에서 실종된 그룹의 수감 장소 발견하기 (Iron gate key)",
+        "타르코프 시내에서 채무자 발견하기 (Chekannaya 15 apartment key)",
+        "체칸나야 15 아파트 열쇠 아이템 건네주기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "이리 와봐, 우리 꼬봉 일동아. 도시 꼴은 어째 좀 돌아갈 만 하냐? 내 밑에서 일하던 새끼들 중 몇 팀이 사라졌어. 처음에는 어떤 강심장 새끼가 내 사업을 엎으려고 이 지랄로 기어오르나 싶었지. 나한테 좆질하려는 게 아니고서야 말이야. 처음에는 등대에 처박혀 있는 그 좆밥 새끼 짓인줄 알았거든?\n근데 세바 슈케트라는 놈한테서 메세지 한 통이 온 거 있지. 지들이 어떤 사설 감옥에 갇혀 있다고 하대, 들어본 적 있냐? 허름한 옛날 아파트 구석탱이 어딘가에 숨겨져 있다던데. 대가리 무거운 화이트 칼라 새끼들이 지들 경쟁자나, 가만 놔두기엔 골치아픈 놈팽이들을 거기다 처넣곤 했다나. 솔직히 말해서, 나 같으면 그렇게 골칫거리인 놈들은 마빡에 환풍구 하나 뚫어줬을 텐데 말이지. 근데 어떤 배짱 두둑한 인간은 지 눈에 거슬리는 년놈들을 쏴 죽이는 것보다 감옥에 처박아두는 게 더 취향이라시네.\n\n문제는 이거야. 그 무리 중에서 탈출한 건 슈케트 그 녀석 뿐인데, 지금은 도망치는 중이라 그 메세지를 보낸 후로 연락이 두절됐어. 다라이도 쥐새끼처럼 생긴 녀석이 우리 애들이 어디 있는지도 안 알려줬다고. 병신같이 잡혀 들어간 녀석들도 지들 잘못이니까, 원래 같으면 그런 등신같은 짓거리 한 대가로 어떻게 되든 말든 신경 꺼버렸을 거야. 근데 어떤 놈이 감히 이 몸을 엿맥이려고 머리를 굴린다는 게 나를 좆나 빡치게 한다는 거야. 그래, 쓸데없는 소리는 이쯤 해두자고. 내 부하 놈들을 어디에 가둬놨는지 알아내 와.",
+          "translationSource": "사용자 편집"
+        },
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n스키어 평판 +0.25\n1,000 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28124": {
+      "objectivesKo": [
+        "공장(낮)에서 근접 무기를 이용하여 스캐브 사살하기",
+        "타르코프 시내에서 근접 무기를 이용하여 스캐브 사살하기",
+        "등대에서 근접 무기를 이용하여 스캐브 사살하기",
+        "해안선에서 근접 무기를 이용하여 스캐브 사살하기",
+        "리저브에서 근접 무기를 이용하여 스캐브 사살하기",
+        "그라운드 제로에서 근접 무기를 이용하여 스캐브 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+2 산탄총\n+4 근접 무기\n예거 평판 +1.5\n400,000 루블\n구매 해금: HK G28 7.62x51 지정사수 소총 (예거 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28125": {
+      "objectivesKo": [
+        "리저브, 등대, 해안선, 또는 그라운드 제로에서 100m 이상 적을 AR-15 무기로 아무 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 지정 사수 소총\n+2 조준 훈련\n피스키퍼 평판 +1.5\n2,750 달러\n1× 완장 (USEC)\n구매 해금: 40x46mm M386 (HE) grenade (피스키퍼 LL3)\n구매 해금: Team Wendy EXFIL 발리스틱 헬멧 (블랙) (피스키퍼 LL4)\n구매 해금: Team Wendy EXFIL 발리스틱 맨디블 (블랙) (피스키퍼 LL4)\n교환 해금: M203 40mm underbarrel grenade launcher (피스키퍼 LL3)\n제작 해금: .300 Blackout AP (작업대 Lv3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28127": {
+      "objectivesKo": [
+        "타르코프 시내에 대한 채무자 찾기",
+        "사립 교도소 관리자의 아파트는 타르코프 시내 찾기",
+        "Iron gate key 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n스키어 평판 +0.25\n1,000 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28131": {
+      "objectivesKo": [
+        "타르코프 시내 화물 운송대 찾기",
+        "함정이 있는 곳 확인하기",
+        "생존 후 탈출하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n피스키퍼 평판 +0.25\n1,100 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28135": {
+      "objectivesKo": [
+        "BEAR 진영:",
+        "리저브 기차역에서 노란색 신호탄 발사하기",
+        "기차역 주변에서 아무 적 사살하기",
+        "USEC 진영:",
+        "리저브 기차역에서 노란색 신호탄 발사하기",
+        "기차역 주변에서 아무 적 사살하기",
+        "노트: \"사살\" 목표는  \"발사\" 목표 완료 후 진행 가능"
+      ]
+    },
+    "28147": {
+      "objectivesKo": [
+        "타르코프 시내의 콘코르디아 아파트 주차장의 차량 이동에 대한 데이터는 획득하기(Concordia security room key)",
+        "데이터 건네기"
+      ]
+    },
+    "28149": {
+      "objectivesKo": [
+        "타르코프 시내의 감시 장소 찾기(Pinewood hotel room 215 key)",
+        "관찰 결과 획득하기",
+        "데이터 건네기"
+      ]
+    },
+    "28159": {
+      "objectivesKo": [
+        "타르코프 시내에서 오래된 집 안의 유혈 방송 장소 찾기",
+        "생존 후 탈출하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n275,000 루블\n1× MP-155 12게이지 반자동 산탄총\n1× 12/70 flechette ammo pack (25 pcs)\n교환 해금: MP-155 Ultima 열화상 카메라 (예거 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28165": {
+      "objectivesKo": [
+        "타르코프 시내의 광신도의 회담 장소 찾기(Abandoned factory marked key)",
+        "생존 후 탈출하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n275,000 루블\n2× Expeditionary fuel tank 여행용 연료통",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28200": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP \n프라퍼 평판 +0.25 \n165,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28274": {
+      "titleKo": "빛을 향하여  - 친숙 하게 되는 것",
+      "objectivesKo": [
+        "등대에서 V3 플래시 드라이브 획득하기",
+        "V3 플래시 드라이브를 사용하여 라디오 송신기 리플래시하기",
+        "플래시 드라이브 건네기",
+        "등대 건물을 방문하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "축하합니다. 라이트키퍼는 라이트하우스에 당신을 데려갈 준비가되어 있으며 방문에 대한 지침을 제공했습니다. 라이트하우스의 다리는 많이 채굴되어 있으며, 모든 접근은 라이트키퍼의 개인 경비자가 모니터링합니다. 특정 방식으로 암호화 된 트랜스포더를 가지고 있지 않으면 당신을 안으로 내보내지 않습니다. 전기는 이미 집착했으며, 라이트하우스에서 액세스 코드를 얻었습니다. 그러나 현재 상태에서, 트랜스포더는 약하고 불안정한 신호를 전송합니다. 암호화가 좋지 않습니다. 너무 위험합니다. 그것을 개선하는 방법을 알고, 당신은 그것을 스스로 할 수 있습니다. 당신은 ZXTERM0XVX 코드를 포함하는 플래시 디스크를 필요로합니다. \"ZXTERM0XVX\"는 집 근처에 있는 레이디오에 표시되어있는 것을 확인해야합니다. 그러나, 당신은 ZXTERM0XVX와 함께 라디오에 대해 검색 할 수 있습니다.\n일단 트랜스폰더를 재프로그램하면 모든 것이 완벽하게 작동해야 합니다. 하지만 다리로 가기 전에 송신기를 검사하고 지표 빛이 녹색인지 확인하세요. 그리고 기억하세요, 라이트키퍼는 개인적인 만남만을 승인했습니다.",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28275": {
+      "objectivesKo": [
+        "삼림 Bridge V-Ex로 탈출하기",
+        "세관 Dorms V-Ex로 탈출하기",
+        "인터체인지 Power Station V-EX로 탈출하기",
+        "타르코프 시내 Primorsky Ave Taxi V-Ex로 탈출하기",
+        "그라운드 제로 Police Cordon V-Ex로 탈출하기",
+        "등대 Road to Military Base V-Ex로 탈출하기",
+        "등대 Road to North V-Ex로 탈출하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "등대지기 평판 +0.01\n1× Advanced Electronic Materials textbook\n1× 등대 섬 창고 열쇠 (Lighthouse island stash key)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28368": {
+      "objectivesKo": [
+        "타르코프 시내에서 정보원의 은신처 방문하기",
+        "선택) 두 번째 숨기실 열쇠 찾아 확보하기 (Backup hideout key)",
+        "정보원의 백업 은신처 찾기",
+        "정보원의 일기 획득하기",
+        "라이트키퍼에게 정보 건네주기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "등대지기 평판 +0.01\n1× Microcontroller board\n교환 해금: Microcontroller board (메카닉 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28398": {
+      "titleKo": "Snatch",
+      "objectivesKo": [
+        "등대에서 탈출하기",
+        "등대 하수처리시설 1창쪽 정문 켄테이너에서 가짜 정보 획득하기",
+        "리저브 탱크차고에서 원본 정보 획득하기(RB-ST key)",
+        "가짜 정보들을 BMP-2 밑에 숨겨서 원래의 정보 대신 설치하기",
+        "원본 정보을 등대지기에게 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "등대지기 평판 +0.01\n3× VPX 플래시 메모리 모듈\n1× 문양이 새겨진 변전소 열쇠 (Substation marked key)\n구매 해금: Atomic Defense CQCM 발리스틱 마스크 (블랙) (래그맨 LL4)\n제작 해금: UHF RFID 리더기 (정보 센터 Lv2)\n기능 해금: the Lightkeeper service \"Sacred Amulet\"",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28502": {
+      "objectivesKo": [
+        "삼림에서 PMC 사살하기",
+        "검은색 SUV 안에 테라그룹 '블루 폴더' 자료 (TerraGroup \"Blue Folders\" materials) 설치하기",
+        "USEC캠프 상자 주변 안테나에 테라그룹 '블루 폴더' 자료 (TerraGroup \"Blue Folders\" materials) 설치하기",
+        "참고: \"숨기\" 목표는 \"사살\" 목표는 완료되면 나타납니다."
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "등대지기 평판 +0.03\n1× Silicon Optoelectronic Integrated Circuits textbook\n1× 등대 섬 창고 열쇠 (Lighthouse island stash key)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28530": {
+      "objectivesKo": [
+        "리저브에서 글루하 또는  그의 경호원을 사살하시오(리저브 아니어도 상관없음) (한 레이드)",
+        "(선택) 노란색 신호 발사 발사",
+        "리저브 레이더 스테이션(화이트 퀸)에서 노란색 신호 플레어 발사하기 (한 레이드)",
+        "Cliff Descent를 통해 리저브에서 탈출하기 (한 레이드)",
+        "참고: \"플레어\" 목표는 \"사살\" 목표는 완료되면 나타납니다."
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "등대지기 평판 +0.03\n1× Microcontroller board\n1× LEDX 피부 투과조명기\n1× 문양이 새겨진 변전소 열쇠 (Substation marked key)\n구매 해금: DevTac Ronin Respirator (래그맨 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28534": {
+      "objectivesKo": [
+        "인터체인지의 울트라 몰 안에서 ASH-12 돌격소총을 이용하여 아무 적 사살하기",
+        "키바 암 매장 안에 Salty Dog beef sausage 설치하기",
+        "Saferoom Exfil 안에 맹렬한 도끼런 밀주 병 (Bottle of Fierce Hatchling moonshine) 설치하기",
+        "비밀 컨테이너 창고(#21WS) 안에 Toilet paper 화장지 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "등대지기 평판 +0.03\n2× Virtex 프로그래밍 가능한 프로세서\n1× 등대 섬 창고 열쇠 (Lighthouse island stash key)\n제작 해금: FLIR RS-32 2.25-9x 35mm 60Hz 열화상 라이플스코프 (작업대 Lv3)\n기능 해금: the Lightkeeper service \"Rogue support\"",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28548": {
+      "titleKo": "속죄 - 장비",
+      "objectivesKo": [
+        "SVDS 7.62x54R 저격소총 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "등대지기 평판 +0.01",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28549": {
+      "titleKo": "속죄 - 구매",
+      "objectivesKo": [
+        "정비사에게 1백만 루브 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "등대지기 평판 +0.01",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28557": {
+      "titleKo": "속죄 - 더 잘 해",
+      "objectivesKo": [
+        "리저브에서 레이더 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "등대지기 평판 +0.01",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28558": {
+      "objectivesKo": [
+        "연구소에서 아무 적 사살하기",
+        "연구소의 무기 시험 구역 방문하기",
+        "연구소의 인간 실험실 방문하기",
+        "연구소에 있는 관리자의 사무실 내부에 있는 보안 테이프 획득하기",
+        "테이프를 라이트키퍼에게 건네기",
+        "참고: \"방문\" 목표는 \"사살\" 목표가 완료된 후에 나타난다."
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "등대지기 평판 +0.04\n1× Far-forward GPS Signal Amplifier Unit\n1× 문양이 새겨진 변전소 열쇠 (Substation marked key)\n교환 해금: Far-forward GPS Signal Amplifier Unit (메카닉 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28570": {
+      "titleKo": "속죄",
+      "objectivesKo": [
+        "라이트하우스에 V3 플래시 드라이브 찾아 확보하기",
+        "라디오 송신기를 리프레쉬하기",
+        "플래시 드라이브 건네기",
+        "등대 건물을 방문하세요"
+      ]
+    },
+    "28572": {
+      "objectivesKo": [
+        "콘코르디아 아파트 1번 입구 3층에서 좋은 사격 위치 찾기",
+        "빨간 테이블 근처에 AI .338 LM Tactical Sound Moderator 설치하기",
+        "영화관의 전망이 내려다 보이는 프리모르스키에서 좋은 사격 위치 찾기 (Primorsky 46-48 skybridge key)",
+        "마코르의 침대 아래에 Trijicon REAP-IR 열화상 조준경 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "등대지기 평판 +0.04\n1× Microcontroller board\n1× 문양이 새겨진 변전소 열쇠 (Substation marked key)\n제작 해금: Microcontroller board (작업대 Lv3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28591": {
+      "objectivesKo": [
+        "볼트 액션 소총 기술 레벨 10 달성",
+        "거리 200m 이상에서 10개의 저격 스캐브 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "등대지기 평판 +0.04\n1× AESA 위상 배열 부품\n1× 문양이 새겨진 변전소 열쇠 (Substation marked key)\n1× 등대 섬 창고 열쇠 (Lighthouse island stash key)\n기능 해금: the Lightkeeper service \"Zryachiy support\"",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "28597": {
+      "objectivesKo": [
+        "타르코프 시내에서 화물을 실은 장갑차 호송대찾기",
+        "(선택) MS2000 마커 보유하기",
+        "(선택) 노란색 신호 플레어 보유하기",
+        "타르코프 시내에서 PMC 사살하기",
+        "타르코프 시내에서 보스와 경호원 사살하기",
+        "MS2000 마커를 화물 구역에 설치하기",
+        "장갑차 호송대 근처에서 노란색 신호 플레어 발사하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "등대지기 평판 +0.05\n1× Advanced current converter\n1× 문양이 새겨진 변전소 열쇠 (Substation marked key)\n구매 해금: SIG MCX-SPEAR 6.8x51 돌격소총 (피스키퍼 LL4)\n구매 해금: 25발, AR-10 7.62x51 Lancer L7AWM 탄창 (피스키퍼 LL4)\n구매 해금: 6.8x51mm SIG Hybrid (피스키퍼 LL4)\n교환 해금: Advanced current converter (메카닉 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "30492": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,00 EXP \n프라퍼 평판 +0.25 \n165,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "30497": {
+      "objectivesKo": [
+        "타르코프 시내에 있는 Beluga 레스토랑에서 요리 비밀에 대한 정보 획득하기",
+        "정보 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n스키어 평판 +0.25\n1,000 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "30498": {
+      "objectivesKo": [
+        "그리고 타르코프 시내의 수의병원을  방문",
+        "그리고 타르코프 시내에서 X-ray 방을 방문",
+        "첫 번째 약국 방문 (Pinewood hotel)",
+        "첫 번째 약국 방문 (LexOs 건너편)",
+        "첫 번째 약국 방문 (cardinal apartment 북쪽)",
+        "의료 카테고리 아이템 인레이드 5개 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n테라피스트 평판 +0.25\n165,000 루블\n2× Surv12 야전 수술 키트",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "30499": {
+      "objectivesKo": [
+        "타르코프 시내에 있는 구급차 주변에서 스마트폰 획득하기",
+        "Primorsky Ave Taxi V-Ex로 탈출하기 (획득한 스마트폰을 소지한 상태로)",
+        "스마트폰 건네기"
+      ]
+    },
+    "30502": {
+      "objectivesKo": [
+        "타르코프 시내의 테라그룹 사무실에서 비밀 성분 획득하기 (확률적으로 TerraGroup meeting room key 필요)",
+        "비밀 성분 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n스키어 평판 +0.25\n1,000 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "30510": {
+      "objectivesKo": [
+        "카반 사살하기"
+      ]
+    },
+    "30511": {
+      "objectivesKo": [
+        "광신도 사제 사살하기",
+        "타르코프 시네의 Chekannaya 길에서 의식 장소 찾기(Mysterious room marked key)",
+        "광신도 칼을 의식 장소에 설치하기",
+        "참고: \"찾기\" 및 \"설치\"의 목표는 \"사살\" 목표가 완료된 후에 나타난다."
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n1× Armasight Zeus-Pro 640 2-8x50 30Hz thermal scope\n교환 해금: Armasight Zeus-Pro 640 2-8x50 30Hz thermal scope (예거 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "30527": {
+      "objectivesKo": [
+        "타르코프 시내에 신호 간섭의 원인은 찾기 (Rusted bloody key)",
+        "와이파이 카메라를 설치하여 문을 감시하기",
+        "와이파이 카메라를 설치하여 계단을 감시하기",
+        "참고: \"설치\" 목표는 \"찾기\" 목표가 완료된 후에 나타난다."
+      ]
+    },
+    "30655": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP \n프라퍼 평판 +0.25 \n165,000 루블 \n1× Toolset 공구세트\n3× VOG-25 카턉카 급조 수류탄\n제작 해금: VOG-25 카턉카 급조 수류탄 (작업대 Lv2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "30682": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP \n프라퍼 평판 +0.25\n160,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "31679": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n프라퍼 평판 +0.1 \n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "31680": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n테라피스트 평판 +0.1 \n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "31681": {
+      "objectivesKo": [
+        "그라운드 제로(Ground Zero)에서 택시 탈출구 이용하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n스키어 평판 +0.1 \n450 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "31682": {
+      "objectivesKo": [
+        "그라운드 제로의 연구소의 과학자 사무실에 접속하세요(TerraGroup science office key)",
+        "(선택) USEC 복합의 주차장에서 테라그룹 그룹 찾기",
+        "(선택) 연구소의 과학자 찾기",
+        "과학자의 하드 드라이브 획득하기",
+        "하드 드라이브 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n메카닉 평판 +0.1 \n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "31737": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n프라퍼 평판 +0.1 \n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "32092": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP \n프라퍼 평판 +0.25 \n165,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "32096": {
+      "objectivesKo": [
+        "해안선 또는 인터체인지의 밀수자 기지에서 아무 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n스키어 평판 +0.1\n450 유로\n2× Screws 나사 한 봉지",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "32119": {
+      "objectivesKo": [
+        "해안선에서 레그맨의 SUV 찾기",
+        "생존 후 탈출하기"
+      ]
+    },
+    "32145": {
+      "titleKo": "Dandies",
+      "objectivesKo": [
+        "Bomber beanie 봄버 비니와 RayBench 레이벤치 힙스터 리저브 선글라스를 착용고 아무 적 사살하기",
+        "타르코프 시내에서 셰이퍼 가게 안에 Bomber beanie 봄버 비니를 숨기기",
+        "타르코프 시내에서 셰이퍼 가게 안에 RayBench 레이벤치 힙스터 리저브 선글라스 숨기기",
+        "참고: \"숨기기\"의 목표는 \"사살\"의 목표가 완료된 후에 나타난다."
+      ]
+    },
+    "32178": {
+      "objectivesKo": [
+        "타르코프 시내에 IT 회사 직원들의 높은 도덕성의 비밀을 밝혀내기",
+        "생존 후 탈출하기"
+      ]
+    },
+    "32179": {
+      "objectivesKo": [
+        "타르코프 시내에 IT 회사 사무실 찾기",
+        "회사의 성공의 비밀을 밝혀내십시오(\"Negotiation\" room key)",
+        "생존 후 탈출하기"
+      ]
+    },
+    "32182": {
+      "objectivesKo": [
+        "삼림의 아무 기상 관측소에 MS2000 마커 설치하기"
+      ]
+    },
+    "32250": {
+      "objectivesKo": [
+        "클리모프 스트리트의 ATM에 MS2000 마커 설치하기",
+        "(선택) 제트레어 008XZ의 클리모프 쇼핑몰 내 첫 ATM 찾기",
+        "(선택) 제2 ATM Klimov 쇼핑몰 내 타르코프 시내 찾기",
+        "(선택) 제3 ATM Klimov 쇼핑몰 내 타르코프 시내 찾기",
+        "(선택) Klimov 거리에서 타르코프 시내에서 첫 번째 ATM 그룹 찾기",
+        "(선택) 제2단 ATM는 타르코프 시내의 Klimov 쇼핑몰 내부에 있습니다 찾기",
+        "(선택) 제3차 그룹 ATM는 타르코프 시내의 Klimov 쇼핑몰 내부에 있습니다 찾기",
+        "(선택) Klimov 거리에서 타르코프 시내에서 첫 번째 ATM 그룹 찾기",
+        "(선택) Klimov 거리의 첫 ATM 찾기",
+        "(선택) 제2 ATM Klimov 거리에서 타르코프 시내 찾기",
+        "(선택) 제3 ATM Klimov 거리에서 타르코프 시내 찾기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n스키어 평판 +0.75\n1,650 유로\n2× Golden neck chain 금목걸이\n2× 30발, Glock .45 ACP KRISS G30 MagEx 탄창\n2× .45 ACP RIP ammo pack (50 pcs)\n구매 해금: TDI KRISS Vector Gen.2 .45 ACP 기관단총 (스키어 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "32442": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n프라퍼 평판 +1.5\n400,000 루블\n+4 경기관총 레벨\n+4 중기관총 레벨\n1× 완장 (RFARMY)\n2× 75발, AK 7.62x39 Molot Arms 드럼 탄창\n6× 7.62x39mm BP gzh ammo pack (20 pcs)\n구매 해금: 75발, AK 7.62x39 Molot Arms 드럼 탄창 (프라퍼 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "32542": {
+      "objectivesKo": [
+        "콜론타이 사살하기",
+        "콘톤타이의 경찰 바톤 인레이드 건네기"
+      ]
+    },
+    "33710": {
+      "titleKo": "Drip-Out - Part 1",
+      "objectivesKo": [
+        "레이더 사살하기",
+        "WARTECH 브랜드 장비 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n275,000 루블\n제작 해금: FirstSpear \"Strandhogg\" 플레이트 캐리어 리그 (Ranger Green) (화장실 Lv2)\nBEAR 진영 :  의상 해금 :BEAR Classic & BEAR Reitar (레그맨 LL2)\nUSEC 진영 :  의상 해금 :USEC AC Ranger Green upper & USEC AC Ranger Green lower  (레그맨 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "33711": {
+      "titleKo": "Drip-Out - Part 2",
+      "objectivesKo": [
+        "로그 사살하기",
+        "LBT 브랜드 장비 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n1× LBT-6094A Slick 플레이트 캐리어 (코요테 탄)\nBEAR 진영 : 구매 해금: FORT Redut-M 방탄복 (래그맨 LL4) 의상 해금: BEAR OPS MGS Black &BEAR URON Coyote (래그맨 LL3)\nUSEC 진영 :  교환 해금: IOTV Gen4 방탄복 (고기동형 키트, MultiCam) (래그맨 LL4) 의상 해금 :USEC BOSS Delta MC  & USEC Defender WG (래그맨 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "33984": {
+      "objectivesKo": [
+        "세관 신골조 주거실에 Arena advertisement poster 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "친구, 너한테 일 있어요. 내 오래된 친구 한 사람이 네 사업에 적합한 사람들을 찾고 있어요. 난 입문과 출구를 몰라요. 예컨대, 채용의 첫 단계만. 네 관심도 있군요. 아레나에 대해 들어보셨나요? 타르코프 주변에 플라이어를 올려야 해요. \"와서 확인해 보세요\". 같은 거요. 예, 진지한 사람들은 항상 작은 것을 시작하죠.",
+          "translationSource": "사용자 편집"
+        },
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n450 유로\n상인 해금: 레프",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "33996": {
+      "objectivesKo": [
+        "음료 카테고리 아이템 인레이드 건네기",
+        "음식 카테고리 아이템 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+2,900 EXP\n레프 평판 +0.02\n52 GP 코인",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34006": {
+      "objectivesKo": [
+        "Steyr AUG를 사용하여 스캐브 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+5,100 EXP\n레프 평판 +0.03\n45 GP 코인\n1× Steyr AUG A1 5.56x45 돌격소총\n3× 30발, Steyr AUG 5.56x45 탄창\n3× 5.56x45mm M856 ammo pack (50 pcs)\n1× Death Shadow mask\n1× Escape from Tarkov: Arena 3-day 체험판 Note: Activates upon quest completion.",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34008": {
+      "objectivesKo": [
+        "PACA 방탄복를 착용하고 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+7,000 EXP\n레프 평판 +0.03\n45 GP 코인\n2× Death Shadow mask",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34016": {
+      "objectivesKo": [
+        "4클래스 이상 방탄판 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,600 EXP\n레프 평판 +0.04\n55 GP 코인\n1× Maska-1SCh 방탄 헬멧 (킬라 에디션)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34027": {
+      "objectivesKo": [
+        "그라운드 제로 카페 2층에 TP-200 TNT 블록 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+5,000 EXP\n레프 평판 +0.05\n28 GP 코인\n3× 20발, AR-15 5.56x45 Magpul PMAG 20 GEN M3 STANAG 탄창\n1× 5.56x45mm M856 ammo pack (100 pcs)\n1× Desert Tech MDR 5.56x45 돌격소총",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34039": {
+      "objectivesKo": [
+        "타르코프 시내에서 보스 경호원을 사살하기",
+        "카반이나 콜론타이를 해치지 마세요"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n레프 평판 +0.07\n1× 덱탸료프 RPDN 기관총\n1× RPD 7.62x39 Buben 100발들이 탄통\n10× 7.62x39mm FMJ ammo pack (20 pcs)\n1× Lega Medal",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34040": {
+      "titleKo": "위대한 고위에! - 1부",
+      "objectivesKo": [
+        "CheckPoint 또는 LastHero 모드에서 승리"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+2,800 EXP\n레프 평판 +0.02\n55 GP 코인",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34041": {
+      "titleKo": "위대한 고위에! - 2부",
+      "objectivesKo": [
+        "TeamFight, BlastGang, 또는 CheckPoint  모드에서 승리하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,500 EXP\n레프 평판 +0.02\n32 GP 동전\n1× Weapon crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34070": {
+      "titleKo": "위대한 고위에! - 3부",
+      "objectivesKo": [
+        "TeamFight, BlastGang 또는 CheckPoint  모드에서 최소 3위인 상태에서 승리하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+4,500 EXP\n레프 평판 +0.03\n28 GP 코인\n1× Valuables crate (Rare)\n기능 해금: the Arena item transfer service on Ref for main characters(레프의 아레나 아이템 이동시키기)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34073": {
+      "titleKo": "위대한 고위에! - 4부",
+      "objectivesKo": [
+        "1,000,000 루블 건네기",
+        "TeamFight, BlastGang  또는 CheckPoint 모드에서 6 경기 중 3 경기에서 승리",
+        "실패 조건: 4경기 패"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+5,600 EXP\n레프 평판 +0.05\n35 GP 코인\n2,500,000 루블\n1× Supply crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34077": {
+      "titleKo": "위대한 고위에! - 5부",
+      "objectivesKo": [
+        "TeamFight, BlastGang 또는 CheckPoint  모드에서 팀에서 2위 이상 승리하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+6,900 EXP\n레프 평판 +0.04\n40 GP 코인",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34081": {
+      "objectivesKo": [
+        "커스텀의 오래된 챔피언의 방 찾기(Dorm overseer key)",
+        "(선택) 쇼어라인에 있는 밀수자 기지의 열쇠 찾아 확보하기",
+        "챔피언에게 무슨 일이 일어났는지 알아내 찾기",
+        "위치에서 생존 후 탈출하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+11,700 EXP\n50,000 루블\n1× CQC Osprey MK4A 플레이트 캐리어 (Assault, MTP)\n1× HK 416A5 5.56x45 돌격소총\n3× 30발, 5.56x45 HK Steel Maritime STANAG 탄창\n3× 5.56x45mm MK 318 Mod 0 (SOST) ammo pack (50 pcs)\n1× Armband (ARENA)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34097": {
+      "titleKo": "양심에 반해 - 2부",
+      "objectivesKo": [
+        "아레나에서 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+23,000 EXP\n레프 평판 +0.04\n100 GP 코인",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34100": {
+      "objectivesKo": [
+        "세관 옛 챔피언의 은신처 방문하기 (Dorm overseer key\t)",
+        "레프에 대한 위약적인 정보 획득하기",
+        "정보 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+18,500 EXP\n레프 평판 +0.15\n펜스 평판 -0.15\n72 GP 코인\n1× Secure container Theta\n은신처 해금: Parquet floor style",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34105": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+18,500 EXP\n펜스 평판 +0.2\n165,000 루블\n해금: Parquet Hideout floor style\n1× Secure container Theta",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34228": {
+      "titleKo": "속죄 - 소프트웨어",
+      "objectivesKo": [
+        "USB 보안 플래시 드라이브 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "등대지기 평판 +0.01",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34229": {
+      "titleKo": "속죄 - 격리",
+      "objectivesKo": [
+        "연구소 격리구역에 WI-FI 카메라 설치하기 (블랙방)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "등대지기 평판 +0.01",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34255": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n275,000 루블 \n1× Springfield Armory M1A 7.62x51 소총  2k18 NY\n2× 20발, M1A 7.62x51 탄창\n3× 7.62x51mm M62 Tracer ammo pack (20 pcs)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34257": {
+      "objectivesKo": [
+        "연구소에 있는 LEDX 피부 트랜시루미네터의 특수 버전 획득하기",
+        "LEDX 피부 트랜시루미네터의 특수 버전 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n275,000 루블\n5× 프로피탈 재생 자극제 주사기 (Propital regenerative stimulant injector)\n5× eTG-change 재생 자극제 주사기",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34258": {
+      "objectivesKo": [
+        "20탄 이상의 가방을 사용하는 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+12,800 EXP\n86,000 루블\n1× 황금 해골 반지 (Gold skull ring)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34259": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34261": {
+      "objectivesKo": [
+        "삼림 엣 제재소에서 빨간 신호 플레어 발사하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n165,000 루블\n2× NcSTAR 전술 청색 레이저 LAM 모듈\n2× Zenit Klesch-2IKS 손전등 + 레이저 지시기",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34265": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP \n275,000 루블 \n2× 탄약 보관함",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34266": {
+      "objectivesKo": [
+        "인터체인지에서 게임 잡지의 특별판 획득하기",
+        "게임 잡지의 특별판 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n1,600 유로\n2× AWC Thor PSR XL multi-caliber sound suppressor\n2× AWC PSR 7.62x51 제퇴기\n2× SIG Sauer SRD762Ti 7.62x51 소음기\n은신처 해금: Dirty ceiling style",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34271": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP \n400,000 루블 \n5× Pevko Light 병맥주\n5× Vodka 타르코프스카야 보드카",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34274": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP 27만  \n275,000 루블\n3× VOG-25 카턉카 급조 수류탄\n3× RGN 수류탄\n3× RGO 수류탄",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34275": {
+      "objectivesKo": [
+        "해안선의 오래된 집에서 하드 드라이브 획득하기",
+        "하드 드라이브 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n1,650 유로\n1× L3Harris AN/PVS-14 단안식 야간 투시경\n1× AN/PVS-14 Norotos 듀얼 도브테일 마운트\n1× Norotos 티타늄 고급 전술 마운트",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34277": {
+      "objectivesKo": [
+        "SSD 드라이브 인레이드 건네기",
+        "USB-A 어댑터 인레이드 건네기",
+        "휴대형 보조배터리 (Portable Powerbank) 인레이드 건네기",
+        "충전지 (Rechargable battery) 인레이드 건네기",
+        "CPU 인레이드 건네기",
+        "전자기기 부품 (Electronic components) 인레이드 건네기",
+        "전선 묶음 (Bundle of wires) 인레이드 건네기",
+        "Capacitors 축전기 인레이드 건네기",
+        "NIXXOR 닉콘 렌즈 인레이드 건네기",
+        "RAM 스틱 인레이드 건네기",
+        "멀쩡한 LCD 인레이드 건네기",
+        "Light bulb 전구 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n275,000 루블\n3× 테라그룹 연구소 출입 키카드 (TerraGroup Labs access keycard)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34280": {
+      "objectivesKo": [
+        "삼림 돌산에 황금 수탉 조각 설치하기",
+        "해안선 부둣가 탑에 황금 수탉 조각 설치하기",
+        "공장 사무실 3층 구름다리 문앞 의자에 황금 수탉 조각 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n2,400 유로\n2× Golden egg 황금알\n2× Tetriz 테트리즈 휴대용 게임기",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34283": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+8,800 EXP\n펜스 평판 +0.02\n600 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34284": {
+      "objectivesKo": [
+        "PMC 사살하기 단 스캐브, 레이더, 로그, 보스를 죽이지 않고"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+25,600 EXP\n펜스 평판 +0.04\n1,200 유로\n2× Military 군용 플래시 드라이브",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34285": {
+      "titleKo": "도시의 열쇠",
+      "objectivesKo": [
+        "타르코프 시내에 Tarkov City souvenir key 획득하기",
+        "Tarkov City souvenir key 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n275,000 루블\n3× 맹렬한 도끼런 밀주 병 (Bottle of Fierce Hatchling moonshine)\n1× 물품 보관함 (Item case)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34286": {
+      "titleKo": "면역력",
+      "objectivesKo": [
+        "\"알지 않은 독성\" 상태 이상 효과가 있는 상태로 탈출하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n펜스 평판 +0.02\n1,150 유로\n5× xTG-12 해독제 주사기",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34298": {
+      "objectivesKo": [
+        "정치인 무트케비치의 피규어 인레이드 획득하기",
+        "정치인 무트케비치의 피규어 인레이드 건네기",
+        "킬라 피규어 인레이드 획득하기",
+        "킬라 피규어 인레이드 건네기",
+        "르샬라 피규어 인레이드 획득하기",
+        "르샬라 피규어 인레이드 건네기",
+        "리지 피규어 인레이드 획득하기",
+        "리지 피규어 인레이드 건네기",
+        "스캐브 피규어 인레이드 획득하기",
+        "스캐브 피규어 인레이드 건네기",
+        "타길라 피규어 인레이드 획득하기",
+        "타길라 피규어 인레이드 건네기",
+        "광신도 피규어 인레이드 획득하기",
+        "관신도 피규어 인레이드 건네기",
+        "덴 피규어 인레이드 획득하기",
+        "덴 피규어 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+22,800 EXP\n펜스 평판 +0.02\n1,800 유로\n3× Virtex 프로그래밍 가능한 프로세서",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34301": {
+      "objectivesKo": [
+        "가방이나 리그 레그맨에게 판매하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+32,000 EXP\n264,000 루블\n2× 맹렬한 도끼런 밀주 병 (Bottle of Fierce Hatchling moonshine)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34306": {
+      "objectivesKo": [
+        "세니타의 가방 (Sanitar's Bag) 인레이드 건네기",
+        "Crye Precision AVS 플레이트 캐리어 (타길라 에디션) 인레이드 건네기",
+        "LBT-1961A 로드 베어링 체스트 리그 (군즈 에디션) 인레이드 건네기",
+        "Mystery Ranch NICE COMM 3 BVS 프레임 시스템 (코요테) 인레이드 건네기",
+        "Crye Precision CPC 플레이트 캐리어 (군즈 에디션) 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+85,500 EXP\n328,000 루블\n2× Walker's XCEL 500BT 디지털 헤드셋\n2× Diamond Age Bastion 헬멧 (블랙)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34339": {
+      "objectivesKo": [
+        "The Goons, The Wedge, Partisan을 제외한 보스를 Goons Edition의 리그를 입은 상태에서 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+92,000 EXP\n340,000 루블\n1× NPP KlASS Bagariy plate carrier (EMR)\n은신처 해금: Laminate floor style",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34350": {
+      "objectivesKo": [
+        "현물 비트코인 (Physical Bitcoin) 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+2 주머니 사이즈",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34379": {
+      "objectivesKo": [
+        "보스를 죽이지 않고 경호원 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+36,800 EXP\n펜스 평판 +0.04\n2,200 유로\n2× 현물 비트코인 (Physical Bitcoin)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34381": {
+      "objectivesKo": [
+        "해안선 침몰된 마을 교회에 광신도 칼 설치하기",
+        "해안선 헬스 리조트 E321호에 광신도 칼 설치하기",
+        "삼림 북쪽 늪지대 마을 광일단신도 서클에 광신도 칼 설치하기",
+        "삼림 검문소 주변 광신도 서클에 광신도 칼 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+30,000 EXP\n펜스 평판 +0.03\n2,000 유로 (6,000 with Unheard)\n1× Mark of The Unheard (PVE모드에서만 지급되며 \"The Unheard\" 에디션 유저는 지급되지 않습니다. )",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34458": {
+      "objectivesKo": [
+        "22:00-7:00 동안 스캐브를 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n6× 12/70 RIP 탄약 박스 (5발)\n2× SOK-12 12ga MD Arms 20-round drum magazine\n1× Saiga-12K 12ga automatic shotgun",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34459": {
+      "objectivesKo": [
+        "레이드에서 프로판 탱크 (5L) 획득하기",
+        "프로판 탱크 (5L) 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1,000 유로\n1× Expeditionary fuel tank 여행용 연료통",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34461": {
+      "objectivesKo": [
+        "쇼어라인에 갈증에 대한 모든 정보가 있는 장소 방문하기",
+        "정보 획득하기",
+        "정보 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n165,000 루블\n4× Aquamari 아쿠아마리 필터 달린 물병\n2× M.U.L.E. 자극제 주사기",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34462": {
+      "objectivesKo": [
+        "삼림에 지정된 저장 장소 찾기 (스캐브 벙커)",
+        "세관에 지정된 저장 장소 찾기 (다리 앞 편의점)",
+        "첫 번째 프로판 탱크 (5L) 를 보관하라",
+        "두 번째 프로판 탱크 (5L) 를 보관하라"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1× 무기 보관함 (Weapon case)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34481": {
+      "objectivesKo": [
+        "Adrenaline 아드레날린 주사기 인레이드 건네기",
+        "OLOLO 종합 비타민 약통 인레이드 건네기",
+        "생리식염수 병 (Bottle of saline solution) 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n6× 2A2-(b-TG) 자극제 주사기  (\"Edge of Darkness\"에디션 구매자 한정)\n1× 주사기 보관함\n제작 해금: 2A2-(b-TG) 자극제 주사기 (의료실 Lv2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34615": {
+      "objectivesKo": [
+        "공장에서 연구소 저널 획득하기",
+        "삼림의 옛 제재소에 저널 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n피스키퍼 평판 +0.1\n550 달러\n3× CPU \bfan 쿨러\n구매 해금: SIG MPX 9x19 기관단총 Silenced (피스키퍼 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34618": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n1× Lucky Scav Junk box 럭키 스캐브의 고물상자",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34619": {
+      "objectivesKo": [
+        "삼림에서 많이 매설된 지역 찾기",
+        "그라운드 제로 클레이모어 매설된 지역 찾기"
+      ]
+    },
+    "34620": {
+      "objectivesKo": [
+        "세관 인텔방 실험실에서 정밀 도구 패키지 획득하기",
+        "세관에서 공자으로 이동하기 (하나의 습격)",
+        "공장 실험실 저장실에 패키지 설치하기(의료동 1층)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n메카닉 평판 +0.25\n165,000 루블\n2× Metal spare parts 금속 예비 부품\n구매 해금: 5.7x28mm R37.F (메카닉 LL3)\n구매 해금: AK GP-25 액세서리 키트 반동 패드 (프라퍼 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34621": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP \n프라퍼 평판 +0.25 \n165,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34626": {
+      "titleKo": "의료 개인 정보 보호 - 파트 6",
+      "objectivesKo": [
+        "죽은 노동자와 팩토리에 혈액 샘플을 찾기",
+        "레이드에서 획득한: LEDX 피부 트랜시루미네터 건네기",
+        "혈액 샘플을 연구소에 있는 Sanitar 사무실에 보관하세요 (Keycard with a blue marking)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n400,000 루블\n1× 의약품 보관함 (Medicine case)\n3× Morphine 모르핀 주사기\n3× Adrenaline 아드레날린 주사기\n구매 해금: Morphine 모르핀 주사기 (테라피스트 LL4)\n구매 해금: Adrenaline 아드레날린 주사기 (테라피스트 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34790": {
+      "objectivesKo": [
+        "공장 지하 터널에서 아무 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n예거 평판 +0.25\n165,000 루블\n3× KEKTAPE 덕트 테이프",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34799": {
+      "objectivesKo": [
+        "팩토리에 있는 손상된 탱크에서 화학 물질의 샘플을 가져오십시오.",
+        "수집한 샘플 건네기"
+      ]
+    },
+    "34801": {
+      "objectivesKo": [
+        "공장 아무 열교환기에 MS2000 마커 설치하기"
+      ]
+    },
+    "34873": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP \n프라퍼 평판 +0.75 \n275,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34972": {
+      "objectivesKo": [
+        "공장에 트립 와이어 설치하기 좋은 장소 찾기",
+        "세관에 트립 와이어 설치하기 좋은  장소 찾기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+5,800 EXP\n예거 평판 +0.01\n32,000 루블\n구매 해금: Tripwire installation kit (예거 LL1)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "34982": {
+      "objectivesKo": [
+        "공장의 테라그룹 창고에서 화학 용기 획득하기 (TerraGroup storage room keycard)",
+        "화학 용기 건네기"
+      ]
+    },
+    "35201": {
+      "objectivesKo": [
+        "공장 Courtyard Gate로 생존 후 탈출하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n스키어 평판 +0.25\n1,000 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "35205": {
+      "titleKo": "벽에도 눈이 있다",
+      "objectivesKo": [
+        "공장 크레인 조정석에 WI-FI 카메라 설치하기  (3번 게이트)",
+        "공장 크레인 조정석에 WI-FI 카메라 설치하기  (의료텐트 옆)",
+        "공장 크레인 조정석에 WI-FI 카메라 설치하기  (0번 게이트)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n스키어 평판 +0.25\n1,000 유로\n1× Xenomorph 제노모프 실링 폼\n교환 해금: 12/70 RIP 탄약 박스 (5발) (스키어 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "35302": {
+      "objectivesKo": [
+        "타르코프 시내에서 연구소로 이동하는 통로를 사용하십시오 (한 레이드)",
+        "(선택) 연구소로 이어지는 통로를 타르코프 시내에서 찾아보세요 (한 레이드)",
+        "(선택) 타르코프 시내로 이어지는 통로를 연구소에서 찾아보세요 (한 레이드)",
+        "연구소에서 서버실 방문 (한 레이드)",
+        "연구소에서 돔 방문 (한 레이드)",
+        "연구소에서 해어 방문 (한 레이드)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+2 체력\n+4 수술\n테라피스트 평판 +1.5\n400,000 루블\n제작 해금: eTG-change 재생 자극제 주사기 (의료시설 Lv2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "35360": {
+      "objectivesKo": [
+        "미라 애브와 그라운드 제로의 교차로 방문하기 (한 레이드)",
+        "그라운드 제로에서 타르코프 시내 트랜짓 방소 방문하기 (한 레이드)",
+        "그라운드 제로에서 타르코프 시내로 이동하기 (한 레이드)",
+        "타르코프 시내에서 생존하여 탈출하기 (한 레이드)",
+        "(선택) 타르코프 시내 로디나 영화관 방문하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n피스키퍼 평판 +0.1\n550 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "35385": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP \n프라퍼 평판 +0.75\n275,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "35408": {
+      "objectivesKo": [
+        "등대에서 스캐브 사살하기 (한 레이드)",
+        "등대에서 해안선으로 이동하기 (한 레이드)",
+        "해안선에서 스캐브 사살하기 (한 레이드)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n예거 평판 +0.75\n275,000 루블\n2× Shustrilo 슈스트릴로 실링 폼",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "35409": {
+      "titleKo": "당신의 위치를 알아라!",
+      "objectivesKo": [
+        "타르코프 시내에서 아무 적 사살하기 (한 레이드)",
+        "타르코프 시내에서 인터체인지로 이동하기 (한 레이드)",
+        "인터체인지에서 아무 적 사살하기 (한 레이드)"
+      ]
+    },
+    "35661": {
+      "objectivesKo": [
+        "타르코프 시내에 있는 양서류 피자 애호가들의 은신처곳에 WI-FI 카메라 설치 (Sewer River 탈출구)",
+        "타르코프 시내에 있는 Chekannaya st. 13 건물 화장실 깨진 타일에 WI-FI 카메라 설치 (Mysterious room marked key 건물)",
+        "타르코프 시내에 있는 Chekannaya st. 13 건물 깊숙히 있는 검은 비닐 시체에 WI-FI 카메라 설치(Mysterious room marked key 건물)",
+        "타르코프 시내에 있는 화상을 입은 소녀의 병실에 WI-FI 카메라 설치 (x-ray룸 건물 2층 계단 좌측 후 바로 오른쪽방)",
+        "그라운드 제로에 nakatani 건물 1층 안내데스크에 WI-FI 카메라 설치(Nakatani Basement Stairs 탈출구 건물)",
+        "그라운드 제로에 Golden World 건물 1층 켜진 모니터에 WI-FI 카메라 설치(차량 샵 바로 북쪽 건물)",
+        "그라운드 제로에 Empire 건물 3층 중앙에 흰색 의자에 WI-FI 카메라 설치(Empire 건물 카메라 있는 방)",
+        "등대에 부둣가에 있는 윌슨 배구공에 WI-FI 카메라 설치(부둣가 건물 2개 사이쯤)",
+        "등대에 부둣가에 있는 홧톳불에 WI-FI 카메라 설치(부둣가 건물 2개 사이쯤)",
+        "등대에 부둣가에 있는 ominous 방문 표지판에 WI-FI 카메라 설치(공사장 옆 주차장 가는 입구)",
+        "등대에 해안가 산의 바다뷰 좌변기에 WI-FI 카메라 설치(상부 로그캠프 테니스장 맞은 편)",
+        "리저브에 헬기장 남서쪽 녹색 페인트 구역에 WI-FI 카메라 설치",
+        "리저브에 기차역(룩)과 가장 가까운 초소 서쪽 의자 2개 위치에 WI-FI 카메라 설치",
+        "리저브에 의료건물(흰색 비숍) 남쪽 외벽 포탄자국에 WI-FI 카메라 설치",
+        "세관에 샤워실 마네킹에 WI-FI 카메라 설치 (웨어하우스 6)",
+        "세관에 그린 크로마키에 WI-FI 카메라 설치 (웨어하우스 6)",
+        "세관에 3층짜리 기숙사 212호 모니터에 WI-FI 카메라 설치",
+        "공장에 사무실 1층 45적힌 케비닛에 WI-FI 카메라 설치",
+        "공장에 사무실 앞 개방된 지하 북쪽 벨브와 빠루에 WI-FI 카메라 설치",
+        "공장에 0번 게이트 서쪽방 아기 그림에 WI-FI 카메라 설치",
+        "공장에 사무실 3층 잠긴 방 내부 외쪽 벽에 WI-FI 카메라 설치",
+        "공장에 2번 게이트 서쪽 가까운 기둥에 WI-FI 카메라 설치",
+        "공장에 의료동 2층 지뢰찾기에 WI-FI 카메라 설치",
+        "공장에 3번게이트 사다리에 WI-FI 카메라 설치",
+        "삼림에 늪지대 마을 남쪽 타버린 차량에 WI-FI 카메라 설치",
+        "해안선에 마을 뒤집힌 방에 WI-FI 카메라 설치",
+        "해안선에 부둣가 사무실 마주보는 좌변기에 WI-FI 카메라 설치"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "안녕, 용병.\n\n타르코프의 특정 장소들이 어디선가 본 적 있는 장소와 이상할 정도로 닮았다고 생각해 본 적 있나?\n\n외부 연락책 중 한 명이 그런 우연의 일치를 무척 좋아하는 사람이더군. 그래서 이번에는 목록에 적힌 장소들에 감시 장비를 설치해 줄 사람이 필요하네.\n\n아, 그리고 한 가지 더 있군. 의뢰인이 이 일을 맡는 사람에게 **\"최대한의 노력(Maximum Effort)\"**을 기울이라고 전해 달라더군. 그리고 **\"인체에는 207개의 뼈가 있다\"**는 말도 했는데, 대체 무슨 뜻인지 모르겠군.\n\n이 광대 같은 녀석은 어지간히도 심심해서 뭘 해야 할지 모르는 모양이야.",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "35987": {
+      "objectivesKo": [
+        "인터체인지에서 잃어버린 무기 상자 획득하기 (Object #21WS keycard)",
+        "무기 상자 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n1,650 유로\n1× MPS Auto Assault-12 Gen 1 12ga automatic shotgun\n2× 12/70 flechette ammo pack (25 pcs)\n구매 해금: MPS Auto Assault-12 Gen 1 12ga automatic shotgun (스키어 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "36005": {
+      "objectivesKo": [
+        "AA-12 산탄총으로 아무 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n130,000 루블\n1× MPS Auto Assault-12 Gen 2 12ga automatic shotgun\n2× 12/70 AP-20 ammo pack (25 pcs)\n교환 해금: MPS Auto Assault-12 Gen 2 12ga automatic shotgun (스키어 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "36643": {
+      "objectivesKo": [
+        "세관에서 특수 테라그룹 화물 상자 아무 곳에나 MS2000 마커 설치하기",
+        "(선택) 세관에서 첫 번째 특수 테라그룹 화물 찾기",
+        "(선택) 세관에서 두 번째 특수 테라그룹 화물 찾기",
+        "(선택) 세관에서 세 번째 특수 테라그룹 화물 찾기",
+        "(선택) 세관에서 네 번째 특수 테라그룹 화물 찾기",
+        "(선택) 세관에서 다섯 번째 특수 테라그룹 화물 찾기",
+        "(선택) 세관에서 여섯 번째 특수 테라그룹 화물 찾기",
+        "(선택) 세관에서 일곱 번째 특수 테라그룹 화물 찾기"
+      ]
+    },
+    "36647": {
+      "titleKo": "관객을 보도록 하라",
+      "objectivesKo": [
+        "세관 공장 내부에 첫 번째 WI-FI 카메라 설치하기 (3층 파란색 드럼통)",
+        "세관 공장 내부에 두 번째 WI-FI 카메라 설치하기 (1층 깊숙한 곳 벽돌 파레트)",
+        "세관 공장 내부에 세 번째 WI-FI 카메라 설치하기 (2층 기계 모여있는 곳)",
+        "세관 공장 내부에 네 번째 WI-FI 카메라 설치하기 (1층 트럭 앞 드럼통)",
+        "세관 공장에서 적 사살하기",
+        "참고: \"사살\" 목표는 \"설치\" 목표가 완료된 후에 나타난다."
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+32,000 EXP\n레프 평판 +0.02\n45 GP 코인\n1× Lone Star TX-15 DML 5.56x45 카빈\n3× 30발, 5.56x45 HK 30 STANAG 폴리머 탄창\n3× 5.56x45mm M855A1 ammo pack (50 pcs)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "36667": {
+      "objectivesKo": [
+        "물류창고에서 맞춤형 도구 세트 획득하기",
+        "맞춤형 도구 세트 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n정비사 평판 +0.1 \n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "36678": {
+      "objectivesKo": [
+        "세관 지정된 장소에서 LOBAEV Arms DVL-10 Saboteur 7.62x51 볼트액션 저격소총 설치하기",
+        "세관 지정된 장소에서 10발, DVL-10 7.62x51 탄창 설치하기",
+        "세관 지정된 장소에서 ELCAN SpecterDR 1x/4x 망원 조준경 설치하기",
+        "세관 지정된 장소에서  7.62x51 탄약 상자 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "이봐, 잘 해? 지금 내가 너에게 말할 걸 절대 믿지 않을거야. 내가 너에게 일을 해 줄거야! 농담을 빼면, 레샤라 남자가 먼저 새로운 사업에 뛰어들고 싶어한다. 그리고 믿어줘, 난 이 망할 놈을 안고 싶어. 이 망할 놈은 내 파트너 중 한 명과 큰 땅과 연관이 있는 회의를 계획하고 있다는 걸 알아냈어요. 문제는 우리가 회의 장소를만 알고 있지만, 그들이 그 일을 언제 해결할지 모릅니다. 그래서 나는 회의가 일어날 때 신뢰받는狙击기를 고용했습니다. 그러나 그는 지금 그의 위치에 항상 밖으로 뛰어들고, piss 할 수 없습니다. 더 나아가, 내가 그를 위해 배경에 세운 스탠드",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "36679": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP \n프라퍼 평판 +0.1 \n80,000 루블",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "36682": {
+      "objectivesKo": [
+        "세관 스키어의 지갑 회득하기",
+        "스키어의 지갑 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n스키어 평판 +0.1\n450 유로",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "36687": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 경기관총\n+4 중기관총\n프라퍼 우호도 +1.5\n400,000 루블\n1× 칼라시니코프 AK-12 5.45x39 돌격소총\n1× 5.45x39mm BP gs 탄약 팩 (120발)\n구매 해금: 칼라시니코프 AK-12 5.45x39 돌격소총 (프라퍼 LL4)\n제작 해금: 5.45x39mm BP gs (작업대 Lv3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "36715": {
+      "objectivesKo": [
+        "테라그룹에 대한 운송 목록 커스텀에서 획득하기 (Company director's room key)",
+        "운송 목록 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n테라피스트 평판 +0.1\n80,000 루블\n2× Pile of meds 약더미",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "36775": {
+      "objectivesKo": [
+        "커스텀에서 비밀 탈축구 찾기",
+        "(선택) 비밀 출입을 통해 추출하는 특수 항목 획득하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n예거 평판 +0.1\n80,000 루블\n2× Corrugated hose 주름진 호스",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "36871": {
+      "objectivesKo": [
+        "야간 투시 또는 열화상 스코프가 장착된 볼트엑션소층을 이용하여 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 주의력\n+4 은밀한 움직임\n스키어 평판 +1.5\n2,400 유로\n1× Sako TRG M10 .338 LM bolt-action sniper rifle\n2× Sako TRG M10 .338 LM 8-round magazine\n1× .338 Lapua Magnum FMJ ammo pack (20 pcs)\n구매 해금: Sako TRG M10 .338 LM bolt-action sniper rifle (스키어 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37391": {
+      "titleKo": "새로운 시작 (Prestige 1)",
+      "objectivesKo": [
+        "스캐브 사살하기",
+        "연구소에서 생존 후 탈출하기",
+        "아무 PMC 조각상 건네기",
+        "아무 스캐브 조각상 건네기",
+        "아무 보스 조각상 건네기",
+        "아무 트레이더 조각상 건네기"
+      ]
+    },
+    "37667": {
+      "objectivesKo": [
+        "삼림에서 프라퍼의 화물 획득하기",
+        "생존 후 탈출하기",
+        "‘배송 지연 - 파트 1’ 퀘스트 완료하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n165,000 루블\n1× \"The Eye\" mortar strike signaling device",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37680": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n165,000 루블 \n3× 7.62x54mm R PS gzh ammo pack (20 pcs)\n3× 5.45x39mm 7N40 ammo pack (30 pcs)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37688": {
+      "objectivesKo": [
+        "기차 차고에서 창고 방문하기",
+        "기차 차고에서 사무실 방문하기",
+        "기차 차고에서 차고 방문하기",
+        "‘도움의 손길’ 퀘스트 완료하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+11,500 EXP\n84,000 루블\n1× RSP-30 반응형 신호탄 (청색)\n1× Tetriz 테트리즈 휴대용 게임기",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37689": {
+      "objectivesKo": [
+        "BTR 예비 바퀴에 MS2000 마커 설치하기 (리저브 차고)",
+        "(선택) ‘the main objective as soon as possible’ 퀘스트 완료하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+24,300 EXP\nBTR 운전사 평판 +0.03\n116,000 루블\n1× Military power filter 군용 전력 필터",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37690": {
+      "objectivesKo": [
+        "BTR 예비 바퀴에 MS2000 마커 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+13,500 EXP\nBTR 운전사 평판 +0.02\n84,000 루블\n3× NIXXOR 닉콘 렌즈",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37691": {
+      "objectivesKo": [
+        "세관에서 해안선으로 이동하기",
+        "해안선에서 생존 후 탈출하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n피스키퍼 평판 +0.1\n550 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37707": {
+      "objectivesKo": [
+        "삼림 스캐브 사살하기",
+        "우즈에서 리저브로 이동하기",
+        "리저브 스캐브 사살하기"
+      ]
+    },
+    "37709": {
+      "objectivesKo": [
+        "레그맨에게 아무 아이템 판매하기",
+        "프라퍼에게 아무 아이템 판매하기",
+        "피스키퍼에게 아무 아이템 판매하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+14,500 EXP\nBTR 운전사 평판 +0.01\n126,000 루블\n1× 맹렬한 도끼런 밀주 병 (Bottle of Fierce Hatchling moonshine)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37712": {
+      "objectivesKo": [
+        "밀수자 기지 남쪽 창고 금속 연료 탱크 설치하기",
+        "밀수자 기지 북쪽 창고 금속 연료 탱크 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+26,800 EXP\nBTR 운전사 평판 +0.03\n96,000 루블\n1× GPU 그래픽 카드",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37718": {
+      "objectivesKo": [
+        "삼림에서 스캐브 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+16,000 EXP\nBTR 운전사 평판 +0.03\n85,000 루블\n1× 오래된 집 방 열쇠 (Old house room key)\n1× 오래된 집 화장실 열쇠 (Old house toilet key)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37719": {
+      "objectivesKo": [
+        "삼림에서 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1,000 유로\n1× 탄약 보관함",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37720": {
+      "objectivesKo": [
+        "타르코프 시내의 붕괴된 크레인 BTR 정류장에 MS2000 마커를 설치하기",
+        "타르코프 시내의 옛 스캐블 체크포인트 BTR 정류장에 MS2000 마커를 설치하기",
+        "타르코프 시내의 파인우드 호텔 BTR 정류장에 MS2000 마커를 설치하기",
+        "타르코프 시내의 시내 센터 BTR 정류장에 MS2000 마커를 설치하기",
+        "타르코프 시내의 트램 BTR 정류장에 MS2000 마커를 설치하기",
+        "타르코프 시내의 로디나 시네마 BTR 정류장에 MS2000 마커를 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1,000 유로\n1× Desert Tech MDR 5.56x45 돌격소총\n3× 40발, AR-15 5.56x45 Magpul PMAG 40 GEN M3 STANAG 탄창\n3× 5.56x45mm M855A1 ammo pack (50 pcs)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37725": {
+      "objectivesKo": [
+        "삼림 벙커 방문하기",
+        "첫 번째 러시아제 방탄 뚫는 탄약 상자을 벙커 안에 설치하기",
+        "두 번째 러시아제 방탄 뚫는 탄약 상자을 벙커 안에 설치하기",
+        "두 번째 러시아제 방탄 뚫는 탄약 상자을 벙커 안에 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n1,650 유로\n2× Peltor ComTac VI 헤드셋 (코요테 브라운)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37726": {
+      "objectivesKo": [
+        "피스키퍼에게 아무 아이템 판매하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n1,650 유로\n2× Intelligence 정보 파일",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37727": {
+      "titleKo": "살인자의 주장",
+      "objectivesKo": [
+        "삼림에서 RPG 탄약 패키지 획득하기",
+        "패키지 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n1,650 유로\n1× SIG MCX-SPEAR 6.8x51 돌격소총\n80× 6.8x51mm SIG FMJ\n3× 20발, AR-10 7.62x51 Lancer L7AWM 탄창",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37730": {
+      "objectivesKo": [
+        "삼림의 실종된 택배인 찾기 (제재소 북쪽 검은 SUV)",
+        "생존 후 탈출하기"
+      ]
+    },
+    "37737": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP \n165,000 루블 \n1× 칼라시니코프 AK-12 5.45x39 돌격소총\n3× 45발, AK-74 5.45x39 6L26 탄창\n2× 5.45x39mm BP gs 탄약 팩 (120발)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37738": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP \n165,000 루블 \n2× Altyn 강습 헬멧 (올리브 드랩)\n2× Altyn 헬멧 안면 보호대",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37739": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP \n1× AS VAL 9x39 특수 돌격소총\n3× 6L25 VSS/VAL용 9x39mm 20발 들이 탄창 (플럼)\n4× 9x39mm PAB-9 gs ammo pack (20 pcs)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37745": {
+      "objectivesKo": [
+        "MS2000 마커를 라이트하우스로 절벽 경로의 첫 번째 부분에 설치하기",
+        "MS2000 마커를 라이트하우스로 절벽 경로의 두 번째 부분에 설치하기",
+        "MS2000 마커를 라이트하우스로 절벽 경로의 세 번째 부분에 설치하기",
+        "MS2000 마커를 라이트하우스로 절벽 경로의 네 번째 부분에 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+13,200 EXP\nBTR 운전사 평판 +0.02\n85,000 루블\n2× GreenBat battery 리튬 배터리",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37746": {
+      "titleKo": "사업을 안정 시키",
+      "objectivesKo": [
+        "그라운드 제로에서 한 레이드 동안 스캐브 7명 사살하기",
+        "생존 후 탈출하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+24,100 EXP\n레그맨 평판 +0.03\n124,000 루블\n1× IOTV Gen4 방탄복 (돌격형 키트, MultiCam)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37747": {
+      "objectivesKo": [
+        "6-STEN-140-M 군사 배터리 획득하기",
+        "6-STEN-140-M 군사 배터리 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+58,700 EXP\nBTR 운전사 평판 +0.03\n284,000 루블\n1× Body armor repair kit 방탄복 수리 키트",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37757": {
+      "titleKo": "하늘을 보호 하라",
+      "objectivesKo": [
+        "삼림 지정된 장소에서 패키지 획득하기",
+        "패키지 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+25,400 EXP\nBTR 운전사 평판 +0.02\n96,000 루블\n4× .300 Blackout CBJ ammo pack (50 pcs)\n구매 해금: Aklys Defense Velociraptor .300 Blackout 돌격소총 (메카닉 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37759": {
+      "objectivesKo": [
+        "VOG-25 카턉카 급조 수류탄을 RPG탄 상자에 설치하시오 (제재소 한평집 앞)",
+        "VOG-25 카턉카 급조 수류탄을 RPG탄 상자에 설치하시오 (검문소)",
+        "VOG-25 카턉카 급조 수류탄을 RPG탄 상자에 설치하시오 (junction)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+23,400 EXP\nBTR 운전사 평판 +0.03\n175,000 루블\n3× Military 군용 플래시 드라이브",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37763": {
+      "objectivesKo": [
+        "리저브 의료 건물(화이트 비숍)에서 등대지기의 화물 상자 획득하기",
+        "삼림 스캐브 하우스에 화물 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+56,700 EXP\n등대지기 평판 +0.02\n4,000 달러\n1× COFDM 군용 무선 신호 송신기\n1× UHF RFID 리더기\n1× Virtex 프로그래밍 가능한 프로세서",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37764": {
+      "titleKo": "친구를 현명하게 선택 하십시오",
+      "objectivesKo": [
+        "세관에서 리저브로 이동하기",
+        "리저브에서 삼림로 이동하기",
+        "삼림에서 등대로 이동하기",
+        "등대에서 생존 후 탈출하기",
+        "다른 목표를 달성하면서 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n5,000 유로\n1× T H I C C 무기 보관함\n업적 해금: achievement All-Wheel Drive",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37768": {
+      "objectivesKo": [
+        "세관에서 비난의 편지 획득하기",
+        "세관에서 리저브로 이동하기",
+        "리저브 머리동(블랙 비숍) 3층에 편지 설치하기",
+        "리저브에서 삼림으로 이동하기",
+        "삼림에서 아무 적 사살하기",
+        "삼림에서 등대로 이동하기",
+        "등대 기차역에서 노랑색 신호 플에어 발사하기",
+        "등대 부둣가에서 노랑색 신호 플에어 발사하기",
+        "등대에서 살아서 탈출하기",
+        "다른 목표 달성하는 동안 스캐브 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "우리는 스키어의 계획을 좌절시켰고, 이것을 말씀드리겠습니다. 우리는 이 기회를 놓칠 수 없습니다. 그가 회복되면, 그는 결코 나를 그의 시선에서 놓지 않을 것입니다. 그래서 우리는 지금 방어 계획을 생각해봐야 합니다. 왜냐하면 당신과 나는 모두 못 박혀질 것입니다! 그래서 들어, 나는 모든 계획을 수립했습니다. 그러나 나는 다른 누구도 믿지 않을 것입니다. 이런 복잡한 일을 할 수 있습니다. 나는 스키어에 대한 몇 가지 배경 정보를 파헤치는데 성공했습니다. 그것이 올바른 손에 떨어지면 그를 정말로 심각하게 손상시킬 수 있는 정보의 종류. 그것은 모든 이 편지, 그리고 그것은 우리의 보증입니다. 당신은 커스텀 지역에서 그것을 가져야합니다. 편지 건설 현장 근처에 있는 위층에있을 것입니다. 당신은 그것을 볼 수 있습니다. 당신은 철도 건설 플랫폼, 희망합니다.\n거기서 바로 리저브 기지에 가서 창문으로 장벽된 3층의 본부에서 남겨주세요. 열쇠는 스키어의 사람들이 편지를 가로막지 않도록 하는 것입니다. 그래서 편지를 숨은 후 프리오저스크로 달려가서 소음을 좀 더 들립니다. 스캐브의 한 쌍을 죽인 후 라이트하우스 반도에 가서 화재를 쏘아 올립니다. 노란색이 필요해요, 섞지 마세요! 그것을하는 가장 좋은 곳은 휴양집의 항구에 있고 기차역의 플랫폼에 있습니다. 그것은 스키어의 가장 가까운 기지를 가진 사람들을 방해합니다. 그 후에, 당신은 모든 것을 실행합니다! 당신은 그것을 한 번 안하고 있는지 확인하기 위해 종이 조각에 모든 지침을 써 있습니다. 당신은 그것을 이해해야합니다.",
+          "translationSource": "사용자 편집"
+        },
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+85,400 EXP\nBTR 운전사 평판 +0.5\n300,000 루블\n구매 해금: RSP-30 반응형 신호탄 (청색) (메카닉 LL2)\n구매 해금: GPU 그래픽 카드 (메카닉 LL3)\n업적 해금: All-Wheel Drive",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37785": {
+      "titleKo": "새로운 시작 (Prestige 2)",
+      "objectivesKo": [
+        "PMC 사살하기",
+        "연구소에서 생존 후 탈출하기",
+        "아무 PMC 조각상 인레이드 건네기",
+        "아무 스캐브 조각상 인레이드 건네기",
+        "아무 부장 조각상 인레이드 건네기",
+        "아무 트레이더 조각상 인레이드 건네기"
+      ]
+    },
+    "37823": {
+      "objectivesKo": [
+        "리저브 화이트 킹에서 전자 방해기 획득하기",
+        "기기를 삼림에 지정된 위치에 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+46,700 EXP\n등대지기 평판 +0.02\n4,000 달러\n1× COFDM 군용 무선 신호 송신기\n1× UHF RFID 리더기\n1× Virtex 프로그래밍 가능한 프로세서",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37911": {
+      "objectivesKo": [
+        "그라운드 제로에서 Knossos LLC의 상위 관리자의 자동차 찾기",
+        "관리자의 일기 획득하기",
+        "일기 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n165,000 루블\n2× Steiner LAS/TAC 2 전술 조명",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37923": {
+      "objectivesKo": [
+        "그라운드 제로의 테라그룹 본부 앞 정원 공원 조사하기",
+        "인터체인지의 카트 트랙을 조사하기",
+        "인터체인지의 실내 어린이 놀이터 조사하기",
+        "타르코프 시내의 콘코르디아 어린이 놀이터 조사하기",
+        "해안선의 해안 건설 현장을 조사하기",
+        "해안선의 헬스 리조트 어린이 놀이터 조사하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1× 탄약 보관함",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37946": {
+      "objectivesKo": [
+        "Knossos LLC와 관련된 유력한 단서 찾기",
+        "Knossos LLC 시설 내부의 찾기",
+        "(선택) Knossos LLC 시설 키 찾아 확보하기 (Knossos LLC facility key)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1× FN SCAR-H 7.62x51 돌격소총 (FDE)\n3× 20발, FN SCAR-H 7.62x51 탄창\n4× 7.62x51mm M80 ammo pack (20 pcs)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "37955": {
+      "objectivesKo": [
+        "맹렬한 도끼런 밀주 병 (Bottle of Fierce Hatchling moonshine) 획득하기",
+        "삼림, 등대 또는 타르코프 시내로 이동하기",
+        "맹렬한 도끼런 밀주 병 (Bottle of Fierce Hatchling moonshine)을 BTR운전자에게 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "안녕하세요, 제 형제! 좋아요, 그렇게 소리치세요, 난 똥처럼 걸려있어요. 어제 밤 이후 BTR의 남자가 어떻게 운전하는지 모르겠어요. 엔진은 확실히 발전기보다 더 큰 소리를 질러요! 그건 그렇고, 정말 좋은 시간에 왔어요. 거의 당신이 도움이 필요할 것이라는 것을 알고 있었습니다. 그래서 어제 회의에 대해. 나는 한 달빛 공급자가 있습니다. 그는 합법적인 좋은 물건을 만듭니다. 우리는 지금 6 개월 동안 함께 일하고 있습니다, 모든 것이 괜찮았습니다. 그리고 이제 고객은 내가 그들에게 가짜 물건을 판매하고 있다고 불평하기 시작했습니다. 그래서, 나는 제품의 품질을 확인해야했습니다. 그리고 우리 지역에서 아무도 BTR 운전기사만큼 술을 알고 있습니다. 그래서 나는 그를 초청했습니다. 그래서 샘플링을 할 것입니다. 그리고 그는, 그는, 한 번은 타자를 때려서 다른 것을 때려서, 그는 다른 것을 따뜻하게 할 필요가 있습니다.\n그래서 그 모든 것 이후, 아침에 달빛을 확인했는데, 우리는 그것을 열지도 못했습니다. 긴 이야기로, 운전자는 일을 끝내지 않았습니다. 저는 이런 샘플링 파티를 두 번째도 겪지 않을 것입니다. 그래서 저는 그에게 모든 것을 직접 맛볼게 할 것입니다. 당신은 그에게 이 병을 보낼 수 있습니까? 그것을 잃지 마십시오, 알았어요?",
+          "translationSource": "사용자 편집"
+        },
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n275,000 루블\n2× Safariland Liberator HP 2.0 청력 보호 헤드셋 (FDE)\n2× ECLiPSE RBAV-AF plate carrier (Ranger Green)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "38046": {
+      "objectivesKo": [
+        "맹렬한 도끼런 밀주 병 (Bottle of Fierce Hatchling moonshine) 획득하기",
+        "맹렬한 도끼런 밀주 병 (Bottle of Fierce Hatchling moonshine) 건네기"
+      ]
+    },
+    "38054": {
+      "objectivesKo": [
+        "그라운드 제로에 있는 화학 용기 찾아 확보하기 (지하 통로)",
+        "타르코프 시내의 경찰서에 화학 용기를 설치하세요"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n테라피스트 평판 +0.25\n165,000 루블\n2× Surv12 야전 수술 키트",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "38118": {
+      "objectivesKo": [
+        "헬스 리조트 벙커 문 뒤에 있는 것을 찾아내 찾기(크노소스 LLC 열쇠)",
+        "(선택) 미궁 출입 키카드 (Labrys access keycard) 찾아 확보하기"
+      ]
+    },
+    "38146": {
+      "objectivesKo": [
+        "미궁에서 PMC 사살하기",
+        "참고: PvE에서는 아무 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n275,000 루블\n3× Atomic Defense CQCM 발리스틱 마스크 (블랙)\n1× Last Breath poster",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "38148": {
+      "objectivesKo": [
+        "미궁의 연구 구역 찾기",
+        "연구 자료 인레이드 건네기"
+      ]
+    },
+    "38171": {
+      "titleKo": "등대지기의 말씀",
+      "objectivesKo": [
+        "광신도 칼을 미궁 내부의 첫 번째 특별한 장소에 설치하기",
+        "광신도 칼을 미궁 내부의 두 번째 특별한 장소에 설치하기",
+        "광신도 칼을 미궁 내부의 세 번째 특별한 장소에 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+56,800 EXP\n등대지기 평판 +0.03\n4,200 달러\n1× Virtex 프로그래밍 가능한 프로세서\n1× S I C C 다용도 파우치\n1× Sacred Amulet",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "38172": {
+      "objectivesKo": [
+        "미궁 내부의 고문실 찾기",
+        "고문된 증거 획득하기",
+        "고문된 증거 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n275,000 루블\n2× SJ12 TGLabs 전투 자극제 주사기\n2× Meldonin 멜도닌 주사기\n2× 3-(b-TG) 자극제 주사기\n1× Taurus poster",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "38173": {
+      "objectivesKo": [
+        "미궁 내부에서 \"미노타우루\"를 사살하기 (미궁 타길라)",
+        "미궁 내부에서 6명의 미노타우르 경호원 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n1,650 유로\n1× Tark Souls poster\n3× AK CSS knurled 장전 손잡이\n3× Zenit B-25U 마운트 장착형 RK-1 전방 손잡이\n구매 해금: AK CSS knurled 장전 손잡이 (스키어 LL3)\n구매 해금: Zenit B-25U 마운트 장착형 RK-1 전방 손잡이 (스키어 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "38174": {
+      "objectivesKo": [
+        "미궁 특수 저장 모듈 획득하기",
+        "미궁  작업장에 수류탄 설치하기",
+        "특수 저장 모듈 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n1,900 달러\n2× 60발, AR-15 5.56x45 Magpul PMAG D-60 탄창\n1× Final Moment poster\n교환 해금: 60발, AR-15 5.56x45 Magpul PMAG D-60 탄창 (피스키퍼 LL1)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "38313": {
+      "objectivesKo": [
+        "세관에서 옛 챔피언의 은신처로 돌아가기",
+        "레프에 대한 위약적인 정보 획득하기",
+        "발견된 정보 건네기"
+      ]
+    },
+    "38316": {
+      "objectivesKo": [
+        "Lega Medal을 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "레프 평판 +0.01\n1× Secure container Theta\n은신처 해금: Parquet floor style",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "38888": {
+      "objectivesKo": [
+        "Trijicon REAP-IR 열화상 조준경 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+1 스트레스 저항\n+1 인지 능력\n+1 주의력 \n+1 조준 훈련\n+1 경장갑\n+1 중장갑 \n+1 무기 유지관리\n+1 문제 해결",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "38903": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 로켓 발사기 \n+4 총열 하부 발사기 \n프라퍼 우호도 +1.5\n400,000 루블\n1× RShG-2 72.5mm rocket launcher\n1× Granit 4 ballistic plate (Front)\n구매 해금: RShG-2 72.5mm rocket launcher (프라퍼 LL4)\n구매 해금: Granit 4 ballistic plate (Front) (프라퍼 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "38931": {
+      "objectivesKo": [
+        "BNTI Zhuk 방탄복 (Digital Flora) 건네기",
+        "Vulkan-5 LShZ-5 방탄 헬멧 (Black) 건네기",
+        "Maska-1SCh 안면 보호대 (킬라 에디션) 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+1 스트레스 저항\n+1 인지능력\n+1 주의력\n+1 조준 훈현\n+1 경장갑\n+1 중장갑\n+1 무기 유지관리\n+1 문제 해결",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "38939": {
+      "objectivesKo": [
+        "HK 416A5 5.56x45 돌격소총 건네기",
+        "5.56x45mm MK 318 Mod 0 (SOST) 건네기",
+        "UVSR Taiga-1 서바이벌 마체테 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+1 문제 해결\n+1 탄창 훈련\n+1 제작\n+1 지구력\n+1 힘\n+1 신진대사\n+1 카리스마\n+1 지능",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "38940": {
+      "titleKo": "Get a Foothold",
+      "objectivesKo": [
+        "SJ6 TGLabs 전투 자극제 주사기 건네기",
+        "Obdolbos 2 cocktail injector 건네기",
+        "프로피탈 재생 자극제 주사기 (Propital regenerative stimulant injector) 건네기",
+        "M.U.L.E. 자극제 주사기 건네기",
+        "eTG-change 재생 자극제 주사기 건네기",
+        "SJ9 TGLabs 전투 자극제 주사기 건네기",
+        "SJ12 TGLabs 전투 자극제 주사기 건네기",
+        "Meldonin 멜도닌 주사기 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+1 스트레스 저항\n+1 지구력\n+1 수술\n+1 체력\n+1 면역력\n+1 제작\n+1 은신처 관리\n+1 인지능력\n+1 주의력\n+1 검색",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "38948": {
+      "objectivesKo": [
+        "GPU 그래픽 카드 건네기",
+        "현물 비트코인 (Physical Bitcoin) 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+1 제작\n+1 은신처 관리\n+1 인지 능력\n+1 주의력\n+1 검색\n+1 면역력\n+1 체력\n+1 수술\n+1 지구력\n+1 스트레스 저항",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "38949": {
+      "objectivesKo": [
+        "Vodka 타르코프스카야 보드카 건네기",
+        "Whiskey 댄 잭키엘 위스키 건네기",
+        "맹렬한 도끼런 밀주 병 (Bottle of Fierce Hatchling moonshine) 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+1 지구력 \n+1 힘 \n+1 신진대사 \n+1 카리스마 \n+1 지능 \n+1 은신처 관리 \n+1 제작 \n+1 탄창 훈련 \n+1 문제 해결",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "38950": {
+      "objectivesKo": [
+        "연구소에서 생존 후 탈출하기",
+        "연구소에서 아무 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+1 조준 훈련\n+1 돌격 소총\n+1 저격술 (미구현)\n+1 무기 유지 관리\n+1 문제 해결 \n+1 지정 사수 소총 \n+1 중기관총 \n+1 경기관총 \n+1 근접무기 \n+1 권총\n+1 리볼버 \n+1 수류탄 발사기 \n+1 산탄총 \n+1 기관단총\n+1 투척 무기\n+1 하부 발사기\n업적 해금: All on Red\nLv.61 이상 유저에게 스킬 레벨을 올릴 수 있는 주간 퀘스트 추가",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "39230": {
+      "objectivesKo": [
+        "50,000 유로 건네기"
+      ]
+    },
+    "39231": {
+      "objectivesKo": [
+        "‘Hobby Club’ 퀘스트 완료하기",
+        "(선택) 저장소 찾기",
+        "(선택) AK-50 핸드가드를 삼림 옛 제재소에서 획득하기"
+      ]
+    },
+    "39232": {
+      "objectivesKo": [
+        "AK-50 배럴 리저브 획득하기",
+        "(선택) 글루하의 리저브 워크숍 찾기",
+        "타르코프의 보안 점검소 중 하나에서 AK-50 먼지 덮개 획득하기",
+        "(선택) 압수된 화물을 가진 체크포인트 찾기",
+        "AK-50 기체를 커스텀에 지정된 장소에 설치하기",
+        "(선택) AK-50 기체를 만들기",
+        "AK-50 핸드가드를 커스텀에 지정된 장소에 설치하기",
+        "AK-50 배럴을 커스텀에 지정된 장소에 설치하기",
+        "AK-50 먼지 덮개를 커스텀에 지정된 장소에 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "훌륭합니다. 저는 여러분을 기다리고 있습니다. 미국에서 친구가 있습니다. 매우 숙련된 무기 전문가가 있습니다. 그는 러시아의 총기들에 집착하고 있습니다. 그리고 몇 년 동안 그는 자신의 프로젝트를 진행하고 있습니다. AK-50라고합니다. 나는 당신이 .50 칼로리를 발사하는 AK를 본 적이 없다고 생각합니다. NATO를 의미합니다. 그래서 프로젝트는 마침내 완료되었습니다. 그는 나에게 테스트 샘플을 보냈습니다. 그러한 무거운 전문적인 총기는 한 조각으로 수입되기에는 너무 위험합니다. 그래서 우리는 패키지를 여러 부분으로 나눴습니다. 잘 알고 있습니다. 타르코프에서 모든 것이 계획대로 진행되지 않았습니다. 충격적이죠. 나는 알고 있습니다. 주요 몸은 한 부분으로 제공됩니다. 그리고 대서양 물에서 압수되었습니다. 그러나 나는 플루프트를 가지고 있습니다. 그래서 당신은 그것을 사용하여 새로운 하나를 만들 필요가 있습니다. 그것은 확실히 나에게 새로운 경우에 사용할 수 없습니다. 그것은 확실히 쉬운 일이 아닙니다. 그러나 나중에 우리의 플루프트를 사용 할 것입니다. 하지만 당신은 적어도 우리의 플루프트를 사용할 것입니다.\n손보호는 가스 파이프와 함께 제공되며 스키어의 강도들에 의해 어떻게든 차단되었습니다. 이 부분은 2 년 동안 조립, 적합 및 테스트를 수행했으며 개발 및 프로토타입 비용은 이미 2 백만 달러를 넘었습니다. 먼지 덮개는 이미 타르코프의 한 점 점 점검장에서 차단되었습니다. 어느 쪽인지 모르겠습니다. 당신은 그들 모두를 검색해야합니다. 그러나 배럴은 확실히 군사 기지에 있습니다. 글루카르는 개인적으로 내 운항에 대한 배격을 조직했습니다. 그리고 분명히 이 운송에 대해 알고있었습니다. 당신은 그것을 위해 싸워야 할 것입니다. 또는 어떤 신성한 개입을 희망합니다. 당신은 모든 부분을 수집하면, ZXTERM45XZ에 있는 가스 역 근처의 전송 탑 셰이크에 떨어집니다. 나는 확실히 당신의 부대에서 그 부분을 요청할 것입니다. 그리고 나는 그것을 만들 수 없습니다. 그리고 나는 물론, 당신의 직원을 도울 수 없습니다.",
+          "translationSource": "사용자 편집"
+        },
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n1× TheAKGuy AK-50 .50 BMG 대물 저격소총\n2× M82A1 .50 BMG 10-round magazine\n50× .50 BMG M33\n교환 해금: AK-50 .50 BMG 총구 제퇴기 (메카닉 LL4)\n교환 해금: AK-50 M-LOK 총열덮개 및 가스 튜브 뭉치 (메카닉 LL4)\n교환 해금: AK-50 먼지덮개 (메카닉 LL4)\n교환 해금: 24인치, AK-50 .50 BMG 총열 (메카닉 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "39289": {
+      "titleKo": "새로운 시작 (Prestige 3)",
+      "objectivesKo": [
+        "PMC 사살하기",
+        "레이더 사살하기",
+        "연구소에서 생존 후 탈출하기",
+        "타르코프 시내에서 생존 후 탈출하기",
+        "아무 PMC 조각상 인레이드 건네기",
+        "아무 스캐브 조각상 인레이드 건네기",
+        "아무 부장 조각상 인레이드 건네기",
+        "아무 트레이더 조각상 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+11,000 EXP\n레그맨 평판 +0.1\n2,000,000 루블\n2× 현물 비트코인 (Physical Bitcoin)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "39399": {
+      "titleKo": "새로운 시작 (Prestige 4)",
+      "objectivesKo": [
+        "PMC 사살하기",
+        "로그 사살하기",
+        "연구소에서 생존 후 탈출하기",
+        "타르코프 시내에서 인터체인지로 이동하기",
+        "인터체인지에서 생존 후 탈출하기",
+        "아무 PMC 조각상 인레이드 건네기",
+        "아무 스캐브 조각상 인레이드 건네기",
+        "아무 부장 조각상 인레이드 건네기",
+        "아무 트레이더 조각상 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+11,000 EXP\n레그맨 평판 +0.1\n3,000,000 루블\n3× 현물 비트코인 (Physical Bitcoin)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "40207": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP \n+2 카리스마 \n프라퍼 평판 +1.5\n400,000 루블 \n1× TKPD 9.3x64 carbine Assault\n2× 9.3x64mm FMJ ammo pack (20 pcs)\n교환 해금: TKPD 9.3x64 carbine Assault (프라퍼 LL4)\n구매 해금: 9.3x64mm FMJ(프라퍼 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "40208": {
+      "objectivesKo": [
+        "9x39탄을 사용하는 무기로 50m 이상 떨어진 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+무기 유지관리\n+문제 해결\n메카닉 평판 +1.5\n400,000루블\n1× AS VAL MOD.4 9x39 special assault rifle\n교환 해금: AS VAL MOD.4 9x39 special assault rifle (메카닉 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "40704": {
+      "titleKo": "새로운 시작 (Prestige 5)",
+      "objectivesKo": [
+        "PMC 사살하기",
+        "로그 사살하기",
+        "아무 보스 사살하기",
+        "연구소에서 생존 후 탈출하기",
+        "타르코프 시내에서 인터체인지로 이동하기",
+        "인터체인지에서 세관으로 이동하기",
+        "세관에서 생존 후 탈출하기",
+        "BEAR 대원 피규어 인레이드 건네기",
+        "무트케비치 정치인 피규어 (Politician Mutkevich figurine) 인레이드 건네기",
+        "Killa figurine 인레이드 건네기",
+        "Reshala figurine 인레이드 건네기",
+        "Ryzhy 피규어 인레이드 건네기",
+        "Scav 스캐브 피규어 인레이드 건네기",
+        "Tagilla figurine 인레이드 건네기",
+        "USEC 대원 피규어 인레이드 건네기",
+        "Cultist figurine 인레이드 건네기",
+        "Den figurine 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+11,000 EXP\n레그맨 평판 +0.1\n3,000,000 루블\n3× 현물 비트코인 (Physical Bitcoin)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "41221": {
+      "objectivesKo": [
+        "PMC 사살하기",
+        "로그 사살하기",
+        "아무 보스 헤드샷으로 사살하기",
+        "광신도 사살하기",
+        "연구소에서 생존 후 탈출하기",
+        "타르코프 시내에서 인터체인지로 이동하기",
+        "인터체인지에서 세관으로 이동하기",
+        "세관에서 리저브로 이동하기",
+        "리저브에서 생존 후 탈출하기",
+        "BEAR 대원 피규어 인레이드 건네기",
+        "무트케비치 정치인 피규어 (Politician Mutkevich figurine) 인레이드 건네기",
+        "Killa figurine 인레이드 건네기",
+        "Reshala figurine 인레이드 건네기",
+        "Ryzhy 피규어 인레이드 건네기",
+        "Scav 스캐브 피규어 인레이드 건네기",
+        "Tagilla figurine 인레이드 건네기",
+        "USEC 대원 피규어 인레이드 건네기",
+        "Cultist figurine 인레이드 건네기",
+        "Den figurine 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+11,000 EXP\n레그맨 평판 +0.1\n3,000,000 루블\n3× 현물 비트코인 (Physical Bitcoin)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "41497": {
+      "objectivesKo": [
+        "엑티브 헤드셋만 착용하고 아무런 방탄장비를 착용하지 않고 PMC 사살하기(버그로 일부 아레나 장비는 인식이 되지 않습니다)",
+        "TSh-4M-L 전차 승무원 헬멧을 착용하고 엑티브 헤드셋을 착용하지 않고 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 지능\n메카닉 평판 +1.5\n400,000 루블\n1× Ballistic plate case\n구매 해금: Ballistic plate case (메카닉 LL2)\n구매 해금: DevTac Ronin 강화형 크라운 플레이트 (메카닉 LL4)\n구매 해금: DevTac Ronin 맨디블 (메카닉 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43240": {
+      "titleKo": "위대한 고위에! - 6부",
+      "objectivesKo": [
+        "TeamFight, BlastGang  또는 체크포인트 모드에서 2경기 연속 승리"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+7,700 EXP\n레프 평판 +0.04\n55 GP 코인\n교환 해금: APOK Tactical Wasteland Gladius (예거 LL2)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43241": {
+      "titleKo": "전문적인 체력 - 1부",
+      "objectivesKo": [
+        "CheckPoint 또는 Last Hero 모드에서 승리하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+1,800 EXP\n레프 평판 +0.01\n10 GP 코인",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43242": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+19,500 EXP\n250 GP 코인\n1× Lega Medal\n1× Weapon crate (Rare)\n1× Supply crate (Rare)\n2× Valuables crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43243": {
+      "titleKo": "전문적인 체력 - 2부",
+      "objectivesKo": [
+        "아레나에서 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+2,400 EXP\n레프 평판 +0.01\n15 GP 동전\n1× Lega Medal",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43244": {
+      "objectivesKo": [
+        "아레나에서 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+9,100 EXP\n레프 평판 +0.05\n75 GP 코인",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43559": {
+      "objectivesKo": [
+        "Last Hero 또는 CheckPoint 모드 플레이하기"
+      ]
+    },
+    "43560": {
+      "objectivesKo": [
+        "Last Hero 모드에서 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+2,100 EXP\n22,000 루블\n9 GP 코인\n아레나 해금: Diamond Age NeoSteel High Cut helmet (Black)\n아레나 해금: Kalashnikov AKMSN 7.62x39 assault rifle\n아레나 해금: ANA Tactical M2 plate carrier (OD Green)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43569": {
+      "objectivesKo": [
+        "CheckPoint 모드에서 점령하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+2,200 EXP\n29,000 루블\n5 GP 코인\n아레나 해금: RPK-16 5.45x39 light machine gun",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43570": {
+      "titleKo": "글래디아터 생활 - 3부",
+      "objectivesKo": [
+        "CheckPoint 모드에서 인포서나 어썰트로 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+2,400 EXP\n33,500 루블\n10 GP 코인\n아레나 해금: SV-98 7.62x54R bolt-action sniper rifle",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43571": {
+      "objectivesKo": [
+        "체크포인트 모드에서 승리"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+2,800 EXP\n37,500 루블\n10 GP 코인\n아레나 해금: SIG MPX 9x19 submachine gun\n아레나 해금: FDE weapon camouflage",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43572": {
+      "objectivesKo": [
+        "헤드샷으로 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n40,000 루블\n10 GP 코인\n아레나 해금: Magnum Research Desert Eagle L6 .50 AE pistol",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43574": {
+      "objectivesKo": [
+        "막스맨이나 스카웃으로 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n10 GP 동전\n44,000 루블\n아레나 해금: MSA Sordin Supreme PRO-X/L headset\n아레나 해금: Solid Tan weapon camouflage",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43575": {
+      "objectivesKo": [
+        "아무 자극제나 진통제 효과 동안 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,500 EXP\n48,000 루블\n10 GP 코인\n아레나 해금: AFAK tactical individual first aid kit",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43576": {
+      "objectivesKo": [
+        "TeamFight, BlastGang  또는 ShootOut 모드에서 라운드 승리"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,700 EXP\n52,000 루블\n10 GP 코인\n아레나 해금: SOG Voodoo Hawk tactical tomahawk",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43577": {
+      "objectivesKo": [
+        "Last Hero 모드에서 5위 이상으로 종료하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+4,000 EXP\n55,000 루블\n10 GP 코인\n아레나 해금: Beret (Olive Drab)\n아레나 해금: German Flecktarn weapon camouflage",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43578": {
+      "titleKo": "글래디아터 생활 - 10부",
+      "objectivesKo": [
+        "CheckPoint 모드에서 점령 포인트 획득하기",
+        "CheckPoint 모드에서 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+6,900 EXP\n59,000 루블\n20 GP 코인\n아레나 해금: Kalashnikov AK-101 5.56x45 assault rifle",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43579": {
+      "objectivesKo": [
+        "TeamFight, BlastGang 또는 ShootOut 모드에서 죽지 않고 라운드 승리"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+5,000 EXP\n레프 평판 +0.01\n150,000 루블\n45 GP 코인\n아레나 해금: Shattered mask in the Armory\n아레나 해금: Woodland Digital weapon camouflage\n업적 해금: First Blood",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43580": {
+      "objectivesKo": [
+        "통증제 효과 동안 적 사살하기"
+      ]
+    },
+    "43594": {
+      "objectivesKo": [
+        "프로피탈 재생 자극제 주사기 (Propital regenerative stimulant injector) 효과 동안 적 사살하기"
+      ]
+    },
+    "43595": {
+      "objectivesKo": [
+        "Perfotoran (블루 블러드) 자극제 주사기 효과 동안 적 사살하기"
+      ]
+    },
+    "43607": {
+      "objectivesKo": [
+        "Zagustin 자구스틴 지혈제 효과 동안 적 사살하기",
+        "프로피탈 재생 자극제 주사기 (Propital regenerative stimulant injector) 효과 동안 적 사살하기",
+        "Meldonin 멜도닌 주사기 효과 동안 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+9,999 EXP\n레프 평판 +0.01\n110,000 루블\n30 GP 코인\n아레나 해금: eTG-change regenerative stimulant injector",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43657": {
+      "objectivesKo": [
+        "Ghoul 구울 마스크를 착용하고 근접공격으로 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "레프 평판 +0.05\n222,222 루블\n99 GP 코인\n1× Lega Medal\n아레나 해금: Crash Axe\n업적 해금: Legend of the Arena",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43658": {
+      "objectivesKo": [
+        "한 목숨으로 5명의 적 사살하기",
+        "한 라운드 동안 2명 이상의 적을 헤드샷으로 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+20,000 EXP\n레프 평판 +0.05\n250,000 루블\n100 GP 코인\n아레나 해금: Splinter Stripe Yellow",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43659": {
+      "objectivesKo": [
+        "5.11 Tactical Hexgrid 플레이트 캐리어를 착용하고 아레나 체크포인트 3판 승리하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+12,000 EXP\n레프 평판 +0.01\n93,300 루블\n15 GP 코인\n아레나 해금: BlackRock chest rig (Gray)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43660": {
+      "objectivesKo": [
+        "UZI PRO 또는 MDR 7.62x51을 사용하여 헤드샷으로 적 사살하시오"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n레프 평판 +0.01\n95,000 루블\n20 GP 코인\n아레나 해금: WARTECH TV-110 plate carrier (Coyote)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43661": {
+      "objectivesKo": [
+        "WARTECH TV-110 플레이트 캐리어 (Coyote) 착용하고 아레나 승리"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+7,500 EXP\n레프 평판 +0.01\n63,000 루블\n28 GP 코인",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43662": {
+      "objectivesKo": [
+        "Shellback Tactical Banshee plate carrier (A-TACS AU) 또는 Ars Arma A18 Skanda 플레이트 캐리어 (MultiCam)를 착용하고 아레나 경기 승리"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+7,700 EXP\n레프 평판 +0.01\n75,000 루블\n30 GP 코인\n1× Lega Medal",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43663": {
+      "objectivesKo": [
+        "BlastGang 또는 TeamFight 모드에서 T-5000M 또는 RPDN를 사용하여 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+8,000 EXP\n레프 평판 +0.02\n82,500 루블\n30 GP 코인",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43664": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+8,000 EXP\n레프 평판 +0.02\n90,000 루블\n32 GP 코인",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43665": {
+      "objectivesKo": [
+        "CheckPoint 모드에서 한 경기에 12번 점령하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+36,000 EXP\n레프 평판 +0.02\n91,000 루블\n48 GP 코인\n1× Supply crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43667": {
+      "titleKo": "나는 속도 - 3부",
+      "objectivesKo": [
+        "CheckPoint, BlastGang, LastHero 또는 TeamFight에서 한 경기 내에 적 25명 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+40,000 EXP\n레프 평판 +0.02\n99,100 루블\n50 GP 코인\n1× Supply crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43668": {
+      "objectivesKo": [
+        "공중에서 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+9,900 EXP\n레프 평판 +0.01\n55,000 루블\n30 GP 코인\n아레나 해금: B&T MP9 9x19 submachine gun",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43669": {
+      "objectivesKo": [
+        "가벼운 출혈이나 과다출혈이 있는 동안 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n레프 평판 +0.01\n60,000 루블\n25 GP 코인",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43670": {
+      "objectivesKo": [
+        "Fort 맵에서 승리",
+        "Equator 맵에서 승리",
+        "Bowl맵에서 승리",
+        "Chop Shop 맵에서 승리",
+        "Bay 5 맵에서 승리"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+7,000 EXP\n레프 평판 +0.01\n56,000 루블\n50 GP 코인\n1× Lega Medal",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43671": {
+      "objectivesKo": [
+        "체크포인트 모드에서 베레모를 착용하고 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "",
+          "translationSource": "사용자 편집"
+        },
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+7,500 EXP\n레프 평판 +0.01\n60,000 루블\n50 GP 코인\n아레나 해금: MPS Auto Assault-12 Gen 2 12ga automatic shotgun",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43672": {
+      "titleKo": "모든 것은 쇼 - 우월성",
+      "objectivesKo": [
+        "AK-12를 사용하여 5명 이상의 적을 제거한 후 매치 MVP 달성하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n100 GP 코인\n1× Weapon crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43673": {
+      "objectivesKo": [
+        "10초 안에 2명의 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+32,000 EXP\n레프 평판 +0.02\n88,200 루블\n40 GP 코인\n1× Supply crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43674": {
+      "objectivesKo": [
+        "BlastGang 또는 TeamFight  모드에서 어썰트로 라운드 승리하기",
+        "BlastGang 또는 TeamFight  모드에서 임포서로 라운드 승리하기",
+        "BlastGang 또는 TeamFight  모드에서 스카웃으로 라운드 승리하기",
+        "BlastGang 또는 TeamFight  모드에서 막스맨으로 라운드 승리하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+12,000 EXP\n레프 평판 +0.01\n64,400 루블\n36 GP 코인",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43675": {
+      "objectivesKo": [
+        "어썰트로 적 사살하기",
+        "임포서로 적 사살하기",
+        "스카웃으로 적 사살하기",
+        "막스맨으로 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+12,500 EXP\n레프 평판 +0.01\n80,000 루블\n20 GP 코인\n아레나 해금: RSh-12 12.7x55 revolver\n아레나 해금: the Arena item transfer service on Ref for seasonal characters",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43676": {
+      "objectivesKo": [
+        "RSh-12 12.7x55 revolver로 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+15,000 EXP\n+1 힘\n10 GP 코인\n1× Valuables crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43677": {
+      "objectivesKo": [
+        "볼트 액션 소총을 사용하여 헤드샷으로 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+35,000 EXP\n+3 볼트엑션 소총\n30 GP 코인\n1× Valuables crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43678": {
+      "objectivesKo": [
+        "BlastGang 또는 TeamFight  모드에서 라운드 첫 킬 하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+20,000 EXP\n+2 지구력\n5 GP 코인\n1× Valuables crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43679": {
+      "objectivesKo": [
+        "돌격 소총을 사용하여 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+25,000 EXP\n+3 돌격소총\n10 GP 코인\n1× Valuables crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43680": {
+      "objectivesKo": [
+        "지정 사수 소총을 사용하여 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+26,000 EXP\n+3 지정 사수 소총\n15 GP 코인\n1× Valuables crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43681": {
+      "objectivesKo": [
+        "정조준하여 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+27,000 EXP\n+3 주의력\n20 GP 코인\n1× Valuables crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43682": {
+      "objectivesKo": [
+        "기관단총을 사용하여 15초 안에 2명의 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n+3 기관단총\n20 GP 코인\n1× Valuables crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43683": {
+      "objectivesKo": [
+        "산탄총을 사용 하여 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+30,000 EXP\n+3 산탄총\n25 GP 코인\n1× Valuables crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43684": {
+      "objectivesKo": [
+        "경기관총을 사용하여 지향사격으로 적 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+32,000 EXP\n+3 경기관총\n30 GP 코인\n1× Valuables crate (Rare)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43685": {
+      "objectivesKo": [
+        "BlastGang 모드에서 장치 설치 또는 해체하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+7,500 EXP\n66,000 루블\n10 GP 코인",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43686": {
+      "objectivesKo": [
+        "BlastGang 또는 TeamFight 모드에서 팀에서 최소 4위로 경기에서 승리"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+7,500 EXP\n71,000 루블\n15 GP 코인",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "43687": {
+      "objectivesKo": [
+        "BlastGang 또는 TeamFight 모드에서 라운드 MVP를 획득"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+15,000 EXP\n레프 평판 +0.01\n111,000 루블\n30 GP 코인\n아레나 해금: MultiCam weapon camouflage",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "44453": {
+      "objectivesKo": [
+        "로그 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+25,000 EXP\n100,000 루블\n3× Water filter 정수 필터",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "44465": {
+      "objectivesKo": [
+        "삼림의 리저브 트렌짓 장소에 MS2000 마커 설치하기",
+        "삼림에서 리저브로 이동하기",
+        "리저브의 삼림 트렌짓 장소에 MS2000 마커 설치하기"
+      ]
+    },
+    "44498": {
+      "objectivesKo": [
+        "맹렬한 도끼런 밀주 병 (Bottle of Fierce Hatchling moonshine) 건네기",
+        "(선택)맹렬한 도끼런 밀주 병 (Bottle of Fierce Hatchling moonshine) 획득하기",
+        "크루통 건네기",
+        "(선택) 크루통 획득하기",
+        "Vodka 타르코프스카야 보드카 건네기",
+        "(선택) Vodka 타르코프스카야 보드카 획득하기",
+        "Salty Dog beef sausage  건네기",
+        "(선택) Salty Dog beef sausage 획득하기",
+        "BTR 운전기사와 대화하기",
+        "생존 후 탈출하기"
+      ]
+    },
+    "44499": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+60,000 EXP\n해금: Icebreaker 직행",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "44589": {
+      "objectivesKo": [
+        "쇄빙선에서 핵발전 유닛 제어 로그 획득하기",
+        "핵발전 유닛 제어 로그 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+24,000 EXP\n3,600 달러\n1× HK G28 7.62x51 지정사수 소총\n5× 7.62x51mm M80A1 ammo pack (20 pcs)\n3× 20발, HK417/G28 7.62x51 탄창",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "44607": {
+      "objectivesKo": [
+        "쇄빙선(Icebreaker)의 기관실로 이어지는 자동화 제어실에서 장비를 수리하시오.",
+        "쇄빙선(Icebreaker)의 기관실 아래에 있는 자동화 제어실에서 장비를 수리하시오.",
+        "쇄빙선(Icebreaker)의 창고 근처에 있는 자동화 제어실에서 장비를 수리하시오.",
+        "쇄빙선(Icebreaker)의 중앙 제어실에 Local network hacking device를 설치하시오.",
+        "참고: \"설비\" 목표는 \"수리\" 목표가 완료된 후에 나타난다."
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+30,000 EXP\n5,400 달러\n교환 해금: S I C C 다용도 파우치 (피스키퍼 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "44619": {
+      "objectivesKo": [
+        "레이드에서 Aceso Xpress 반 자동 생화학적 분석기 획득하기",
+        "Aceso Xpress 반 자동 생화학적 분석기 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+32,000 EXP\n360,000 루블\n교환 해금: 돈 가방 (테라피스트 LL1)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "44620": {
+      "objectivesKo": [
+        "누비 쉴드 요오드화 칼륨 정제 (Nooby Shield pottassium iodide tablets) 인레이드 획득하기",
+        "누비 쉴드 요오드화 칼륨 정제 (Nooby Shield pottassium iodide tablets) 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+27,000 EXP\n250,000 루블\n5× Trimadol stimulant injector\n2× Surv12 야전 수술 키트",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "44649": {
+      "objectivesKo": [
+        "5 블랙 디비전 방탄리그 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+25,000 EXP\n300,000 루블\n교환 해금: Rys-T 강습 헬멧 (블랙) (래그맨 LL1)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "44650": {
+      "objectivesKo": [
+        "웨지 분대원 사살하기",
+        "웨지에게서 전리품 획득하기",
+        "전리품 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+52,000 EXP\n450,000 루블\n1× Accuracy International AXMC .338 라푸아 매그넘 볼트 액션 저격소총\n3× .338 Lapua Magnum FMJ ammo pack (20 pcs)\n3× 10발, AI AXMC .338 LM 탄창",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "44651": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+32,000 EXP 엑스포 \n330,000 루블\n교환 해금: 칼라시니코프 AK-308 7.62x51 돌격소총 (프라퍼 LL1)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "45042": {
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+3,000 EXP\n테라피스트 평판 +0.1\n80,000 루블\n2× Pile of meds 약더미",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46169": {
+      "objectivesKo": [
+        "연구소에서 아무 적 10명 사살하기 (한 레이드)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n+4 투척 무기\n예거 평판 +1.5\n400,000 루블\n교환 해금: Remington Model 700 7.62x51 볼트액션 저격소총  MRS (예거 LL4)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46170": {
+      "objectivesKo": [
+        "타르코프 시내에서 12 게이지 산탄총을 사용하여 아무 적 헤드샷으로 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n피스키퍼 평판 +0.25\n1,100 달러",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46439": {
+      "titleKo": "빛을 향하여 - 믿되 확인하라",
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+35,000 EXP\n300,000 루블\n2× 테라그룹 연구소 출입 키카드 (TerraGroup Labs access keycard)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46463": {
+      "objectivesKo": [
+        "Pipe grip wrench 파이프 그립 렌치 인레이드 건네기",
+        "Ratchet wrench 라쳇 렌치 인레이드 건네기",
+        "Electric drill 전동 드릴 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+30,000 EXP\n5× Sudak-Tudak 선박 수리 키트 (10x PVE 일 겨우)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46465": {
+      "titleKo": "빛을 향하여  - 거짓 의 부르심",
+      "objectivesKo": [
+        "21:00-06:00 동안 세관에서 스캐브 사살하기 (한 레이드)",
+        "21:00-06:00 동안 세관에서 PMC 사살하기 (한 레이드)",
+        "세관 다리 앞 3거리 편의점에 WI-FI 카메라 설치하기 (한 레이드)",
+        "세관에서 해안선으로 이동하기 위치에서 노란색 신호 플레어 발사하기 (한 레이드)"
+      ]
+    },
+    "46479": {
+      "titleKo": "빛을 향하여  - 그들의 날개를 깎아",
+      "objectivesKo": [
+        "삼림의 산의 기상 관측소에 Signal Jammer 전파 교란기 설치하기 (한 레이드)",
+        "삼림의 제재소 한평집에 Signal Jammer 전파 교란기 설치하기 (한 레이드)",
+        "삼림에서 세관으로 이동하기 (한 레이드)",
+        "세관의 골조 2층에 Signal Jammer 전파 교란기 설치하기 (한 레이드)(버스 터미널 건너편)",
+        "세관에서 해안선으로 이동하기 (한 레이드)",
+        "해안선의 헬스리조트 북관 2층에 Signal Jammer 전파 교란기 설치하기 (한 레이드)"
+      ]
+    },
+    "46481": {
+      "objectivesKo": [
+        "키라사-N 또는 NFM THOR CRV 방탄복을 착용하고 등대에서 열차를 이용해 탈출하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+15,000 EXP\n1,800 유로\n2× CENS ProFlex DX5 tactical earplug",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46482": {
+      "objectivesKo": [
+        "등대 밀수자열차 플랫폼 북쪽 상자더미에 와이파이 카메라를 설치하기",
+        "등대 밀수자열차 플랫폼 남쪽 상자더미에 와이파이 카메라를 설치하기",
+        "등대 우즈 트랜지트에 와이파이 카메라를 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+15,000 EXP\n1,800 유로\n1× Custom Guns NL545 (가스 피스톤) 5.45x39 돌격소총\n3× 30발, AK-74 5.45x39 Magpul PMAG 30 GEN M3 탄창 (FDE)\n1× 5.45x39mm 7N40 ammo pack (120 pcs)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46487": {
+      "objectivesKo": [
+        "Golden neck chain 금목걸이 인레이드 건네기",
+        "황금 수탉 피규어 (Golden Rooster figurine) 인레이드 건네기",
+        "Golden 1GPhone 스마트폰 인레이드 건네기",
+        "Simple wallet 단순한 지갑 인레이드 건네기",
+        "WZ 지갑 인레이드 건네기"
+      ]
+    },
+    "46498": {
+      "objectivesKo": [
+        "P22 자극제 주사기 인레이드 건네기",
+        "(선택) 레이드에서 P22 자극제 주사기 찾기",
+        "xTG-12 해독제 주사기 인레이드 건네기",
+        "(선택) 레이드에서 xTG-12 해독제 주사기 찾기",
+        "상부 로그 캠프에 있는 의사 방에 \"Obdolbos\" 칵테일 주사기 설치하기 (Obdolbos1,2 무관)",
+        "상부 로그 캠프에 있는 게스트 홀 약품 상자에 \"Obdolbos\" 칵테일 주사기 설치하기 (Obdolbos1,2 무관)",
+        "하부 로그 캠프에 있는 탄약 상자에 \"Obdolbos\" 칵테일 주사기 설치하기 (Obdolbos1,2 무관)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n테라피스트 평판 +0.75\n275,000 루블\n1× Ophthalmoscope 검안경",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46512": {
+      "titleKo": "빛을 향하여 - 떨어진 새",
+      "objectivesKo": [
+        "은신처로 돌아가기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n500,000 루블\n1× FN SCAR-H 7.62x51 돌격소총 (FDE)\n3× 20발, FN SCAR-H 7.62x51 탄창 (FDE)\n4× 7.62x51mm M62 Tracer ammo pack (20 pcs)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46516": {
+      "titleKo": "빛을 향하여  이르러 - 위험 한 야망",
+      "objectivesKo": [
+        "피스키퍼에게 등대지기의 아뮬렛 건네기"
+      ]
+    },
+    "46517": {
+      "titleKo": "빛을 향하여 - 먼지를 물어",
+      "objectivesKo": [
+        "장애를 일으킨 사람에 연관된 증거 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "용병! 지금 맡고 있는 다른 일들은 전부 미뤄 두고 즉시 조사에 착수해 주게! 정말 중대한 일이 아니었다면 자네를 찾아오지도 않았을 걸세. 누군가 타르코프 내 UN 작전과 관련된 내부 문서에 접근했어. 그 결과, 몇몇 중요한 지원 물자의 운송에 차질이 생겼네. 이건 단순히 내 사업에 타격을 주는 정도가 아니라, 내 사업을 완전히 무너뜨리려는 시도야! 결코 그냥 넘어갈 수 없네. 지금 내가 믿을 수 있는 건 신뢰할 만한 전문가들뿐이야. 자네가 이 정보를 훔친 범인을 찾아내고 응징해 줘야겠어. 범인은 기밀 정보에 접근하는 데 성공했네. 그렇다는 건 내부자의 소행이거나, 해킹과 암호 해독에 뛰어난 능력을 가진 자의 소행이라는 뜻이지. 추가 단서는 나중에 제공하겠지만, 지금 당장 수색을 시작해도 좋네. 시간을 낭비하지 말게!",
+          "translationSource": "사용자 편집"
+        },
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n1,000 달러\n1× 테라그룹 '블루 폴더' 자료 (TerraGroup \"Blue Folders\" materials)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46518": {
+      "titleKo": "빛을 향하여  - 돌을 던질 때",
+      "objectivesKo": [
+        "연구소에서 한 레이드에 2명의 PMC 사살하기"
+      ]
+    },
+    "46520": {
+      "titleKo": "빛을 향하여 - 돌을 모으는 시간",
+      "objectivesKo": [
+        "PMC 독택 Lv.30 이상 인레이드 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+25,000 EXP\n3× 현물 비트코인 (Physical Bitcoin)\n1× Weapon repair kit 무기 수리 키트\n1× Body armor repair kit 방탄복 수리 키트",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46522": {
+      "objectivesKo": [
+        "인터체인지 20:00-08:00 사이에 아무 적 사살하기 (한 레이드)",
+        "인터체인지의 버거 스팟 욕실의 숨겨진 키카드 패널 찾기 (한 레이드)",
+        "테라그룹에 숨겨진 인터체인지 안전실 찾기 (한 레이드)",
+        "인터체인지에서 컨테이너 14에 접근할 수 있습니다 찾기 (한 레이드)",
+        "인터체인지에서 컨테이너 14에서 탄소섬유 케이스 (하나의 발사) 찾아 확보하기 (한 레이드)",
+        "인터체인지에서 타르코프 시내로 이동하는 통로를 사용하십시오 (한 레이드)",
+        "타르코프 시내 20:00-08:00 사이에 아무적 사살하기 (한 레이드)",
+        "탄소섬유 케이스를 타르코프 시내에 있는 파인우드 호텔 3층 발코니에 설치하기 (한 레이드)",
+        "타르코프 시내에서 하수도로 붕괴된 트램에 노란색 신호 발사 (한 레이드)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "전체 그림을 보고 싶지만, 여전히 도구라는 것을 잊습니다. 더 많은 것을 배우기 위해서는 상황을 뛰어넘고 익숙한 갈등 측면을 잊어야 합니다. 그 준비가 되는지 확실하십니까? 다음 임무에 대해 주의 깊게 들어보십시오. 다음 지침을 정확하게 따라야합니다. 먼저, 울트라 주차장 컨테이너 14에서 물체를 검색하십시오. 그렇게하려면, 전력 발전소에서 전력을 회복하고, 버거 스팟으로 올라가 화장실에서 숨겨진 패널을 찾아보세요. 패널에 있는 #11SR 표시 카드를 사용하여, 주차장에있는 테라그룹 방에 내려가십시오. 그것은 OLI에서 에스컬레이터와 주차장 벽에 있는 침전 옆에 있습니다. 콘테이너 14 아래에는 콘테이너 자체가 열립니다.\n테라그룹라는 표시된 녹색 컨테이너를 찾아보세요. 가방이 들어온 후에는 시내로 이동하세요. 파인우드 호텔 3층의 레스토랑으로 이동하세요. 가방은 발코니에 남겨두세요. 그 후 지하에 붕괴된 트램 근처에 노란색 신호등을 보내세요. 그리고 기억하세요: 목격자가 없어야 합니다. 밤에는 작전을 수행하고, 당신을 볼 수 있는 사람이 살아 남지 마십시오. 모든 것이 끝나면, 내게 돌아가십시오.",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46548": {
+      "titleKo": "빛을 향하여  - 다른 면 으로",
+      "objectivesKo": [
+        "리저브 마크방에 테라그룹 '블루 폴더' 자료 (TerraGroup \"Blue Folders\" materials) 설치하기",
+        "타르코프 시내 마크방에 테라그룹 '블루 폴더' 자료 (TerraGroup \"Blue Folders\" materials) 설치하기",
+        "세관 마크방에 테라그룹 '블루 폴더' 자료 (TerraGroup \"Blue Folders\" materials) 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+65,000 EXP\n메카닉 평판 +0.01\n300,000 루블\n1× SWORD International Mk-18 .338 LM 지정사수 소총\n3× 10발, Mk-18 .338 LM 탄창\n2× .338 Lapua Magnum FMJ ammo pack (20 pcs)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46555": {
+      "titleKo": "빛을 향하여  - 누가 부르신 것 인가?",
+      "objectivesKo": [
+        "은신처로 돌아가기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+10,000 EXP\n300,000 루블\n1× TDI KRISS Vector Gen.2 9x19 기관단총\n3× 17발, Glock 9x19 탄창\n2× 9x19mm AP 6.3 ammo pack (50 pcs)\n3× RSP-30 반응형 신호탄 (적색)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46564": {
+      "objectivesKo": [
+        "7.62x54R 탄을 사용하는 무기를 이용하여 로그 또는 군즈 사살하기",
+        "상부 로그캠프 책상아레의 패키지 획득하기",
+        "패키지 건네기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "어이, 자네한테 맡길 일이 하나 있어. 최근 나이트(Knight)의 부하 중 한 명이 나한테 연락해 왔거든. 그래서 새로운 보급망을 구축할 준비를 하고 있었지. 로그(Rogues) 녀석들에게 장비를 꾸준히 공급하는 건 나한테도 이득이야. 특히 요즘 밀수업자 새끼들이 분수를 모르고 설치기 시작했으니 말이야! 그런데 기본 보급품과 탄약을 처음 주문한 이후로 아무런 연락이 없어. 아무래도 로그 녀석들은 필요한 물자를 충분히 확보했고, 샬레(Chalets)에 제대로 자리를 잡았다고 생각하는 모양이야. 그래서 말인데, 녀석들이 다시 물건을 구매하도록 살짝 자극해 보는 건 어떨까? 단, 내가 배후에 있다는 사실을 절대 눈치채지 못하게 해야 해. 알겠지? 최근 녀석들에게 중요한 화물이 하나 도착했다는 소식을 들었어. 그게 우리의 목표야. 프라퍼(Prapor)의 부하들이 습격한 것처럼 꾸며야 해. 제대로 한바탕 연출해 보자고. 그러니 누가 봐도 러시아제라는 걸 알 수 있는 무기를 챙겨서 샬레를 교과서적인 방식으로 습격한 다음, 녀석들의 상자를 빼앗아 와! 그리고 그 상자는 반드시 나한테 가져와. 그런 물건이 언제 쓸모가 있을지 모르잖아.",
+          "translationSource": "사용자 편집"
+        },
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n스키어 평판 +0.75\n1,650 유로\n2× Golden neck chain 금목걸이\n2× 30발, Glock .45 ACP KRISS G30 MagEx 탄창\n2× .45 ACP RIP ammo pack (50 pcs)\n구매 해금: TDI KRISS Vector Gen.2 .45 ACP 기관단총 (스키어 LL3)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46573": {
+      "objectivesKo": [
+        "등대 마을의 교차로  방문하기",
+        "등대 주요 도로의 유엔 체크포인트  방문하기",
+        "등대 하수 처리 시설의 2창과 3창 사이 주차장 방문하기",
+        "BTR 운전기사와 대화하기"
+      ]
+    },
+    "46580": {
+      "titleKo": "Sisyphus",
+      "objectivesKo": [
+        "삼림의 ZB-014 벙커에서 첫 번째 밀수범의 케이스 획득하기",
+        "리저브의 삼림으로 이동하기 장소에 첫 번째 밀수범의 케이스 설치하기",
+        "삼림의 ZB-014 벙커에서 두 번째 밀수범의 케이스 획득하기",
+        "등대의 기차역 Ural 트럭 주변의 기차에 두번째 밀수범의 케이스 설치하기",
+        "장갑 열차를 통해 라이트하우스 또는 리저브에서 탈출",
+        "참고: \"탈출\" 목표는 \"설치\" 목표가 완료된 후에 나타난다."
+      ],
+      "sectionsKo": [
+        {
+          "title": "Dialogue",
+          "titleKo": "대화",
+          "text": "어떻게 몸 상태가 되는지 아퍼? 내가 한 거래가 있는데 아직 내 머리 위에 매달리고 있어, 정말 도움이 필요해. 하지만 지금 당장 말해주겠습니다. 당신은 이것을 한 시간 안에 배로 던져낼 수 있습니다! 그래서, 나는 밀수자들과 접촉을 했습니다. 정확히는 파트너십이라고 부를 수는 없지만, 그들은 나에게 괜찮은 일을 가지고 있습니다. 우리는 그들의 소년들에게 몇 개의 갑옷을 배달해야합니다. 모든 것이 이미 포장되어 있고, 출하점에서 기다리고 있습니다. 그래서 남은 것은 수신자에게 전달하는 것입니다. 당신은 지금입니다. 갑옷을 가진 두 경우 모두 프리오저스크에 있습니다. 지금 Bunker에 있습니다. 하나는 버려진 트레인터터M067XZZ 체크포인트에서 다른 하나는",
+          "translationSource": "사용자 편집"
+        },
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n레그맨 평판 +0.75\n275,000 루블\n1× Ballistic plate case\n2× Power cord 파워코드",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46581": {
+      "objectivesKo": [
+        "등대에 7.62x39 탄 무기를 사용하여 흉부 또는 복부를 통행 아무 적 사살하기 (한 레이드)",
+        "등대에 7.62x51 탄 무기를 사용하여 흉부 또는 복부를 통행 아무 적 사살하기 (한 레이드)"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+28,000 EXP\n레그맨 평판 +0.75\n275,000 루블\n1× Gruppa 99 T30 backpack (MultiCam)\n1× HighCom Trooper TFO 방탄복 (MultiCam)\n2× Power cord 파워코드",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46627": {
+      "objectivesKo": [
+        "버려진 섬 마을에서 로그의 첫 번째 물자에 MS2000 마커 설치하기 (버려진 섬 마을 주변)",
+        "버려진 섬 마을에서 로그의 두 번째 물자에 MS2000 마커 설치하기 (버려진 마을 동쪽 산위)",
+        "해안가 동굴에서 로그의 물자에  MS2000 마커 설치하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+20,000 EXP\n2,000 달러\n1× SIG MCX-SPEAR 6.8x51 돌격소총\n3× 20발, AR-10 7.62x51 Lancer L7AWM 탄창\n3× 6.8x51mm SIG FMJ ammo pack (20 pcs)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46628": {
+      "titleKo": "뿌리까지 깎아",
+      "objectivesKo": [
+        "등대에서 로그 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+30,000 EXP\n450,000 루블\n1× S I C C 다용도 파우치\n2× 현물 비트코인 (Physical Bitcoin)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    },
+    "46664": {
+      "objectivesKo": [
+        "등대에서 PMC 사살하기"
+      ],
+      "sectionsKo": [
+        {
+          "title": "Rewards",
+          "titleKo": "보상",
+          "text": "+40,000 EXP\n1× 문양이 새겨진 변전소 열쇠 (Substation marked key)",
+          "translationSource": "사용자 편집"
+        }
+      ]
+    }
+  }
+}

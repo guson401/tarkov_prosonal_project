@@ -1,0 +1,485 @@
+{
+  "description": "타르코프를 빠져나갈 단서를 쫓고, 핵심 인물들과의 선택을 통해 이야기의 결말로 이어지는 길을 결정합니다.",
+  "mark": "/images/story-chapters/the-ticket/chapter-mark-user.webp",
+  "markers": [],
+  "steps": [
+    {
+      "objective": "정보 센터 1단계 건설 후 Mr. Kerman과 대화",
+      "guide": "은신처 Intelligence Center 1을 준비하고 노트북 화면에서 Mr. Kerman과 대화합니다. 연락 대기 후 Prapor 및 Mr. Kerman과 다시 대화해 경로를 시작합니다.",
+      "images": []
+    },
+    {
+      "objective": "장갑 케이스 선택에 맞는 분기 진행",
+      "guide": "Falling Skies에서 케이스를 Prapor에게 넘겼는지 보유했는지에 따라 Lightkeeper 지원 경로와 Prapor 경로가 갈립니다. 이 앱의 엔딩 경로 선택에서 목표 엔딩을 먼저 확인하세요.",
+      "images": []
+    },
+    {
+      "objective": "선택한 결말의 증거·상인·은신처 조건 수행",
+      "guide": "Savior 경로는 Mr. Kerman에게 주요 증거 9개 중 8개를 전달해야 합니다. 확인 대화를 마치면 추가 증거 전달이 막힐 수 있습니다. Lightkeeper, Fence, BTR Driver, 상인 평판 및 은신처 조건은 선택한 결말별로 다릅니다.",
+      "images": []
+    },
+    {
+      "objective": "RFID 장비와 Terminal 진입 준비",
+      "guide": "분기에 따라 Mechanic의 도움, RFID 암호화 장비와 제작, Prapor의 현금 또는 시간 제한 임무, Terminal 통행 물품이 필요합니다. 주요 선택 대화 전에는 경로 안내의 되돌릴 수 없는 선택 경고를 확인하세요.",
+      "images": []
+    },
+    {
+      "objective": "Terminal을 통과해 선택한 결말 완료",
+      "guide": "Shoreline Terminal 인터콤에서 허가를 확인하고 제한 구역의 규칙을 지킵니다. Pier 진입 후 Zubr 보트까지 제한 시간 안에 도달하면 결말이 진행됩니다.",
+      "images": []
+    }
+  ],
+  "ticketArmoredCaseBranch": "keep",
+  "ticketEndingBranch": "Savior",
+  "ticketCaseGoals": {
+    "keep": [
+      {
+        "objective": "Mr. Kerman과 대화하세요.",
+        "guide": "정보시설 Lv.1 필요",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "메카닉과 대화하기",
+        "guide": "메카닉과 대화하기",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "[실험용 시그널 재머]를 얻으세요.",
+        "guide": "랩 거주구역의 내부 실험실\n캣 타워 원형 테이블\n주방 지역 밑 1층 중 1곳에 스폰됨",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "메카닉과 대화하기 [실험용 시그널 재머]를 사용해 케이스를 열어보세요",
+        "guide": "작업대 Lv.1에서 Armored case 열기",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "아머드 케이스의 [설명서(지침서)]를 읽고 Mr. Kerman과 대화하기",
+        "guide": "아머드 케이스의 [설명서(지침서)]를 읽고 Mr. Kerman과 대화하기\n[설명서(지침서)]는 시스템 메시지로 받을 수 있음",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "Mr. Kerman과 일 할지 선택하기",
+        "guide": "Mr. Kerman와 함께 하는 것을 선택하면 타락(Fallen)/채무자(Debtor)/구원자(Savior)로 이어집니다\n함께 하지 않을 경우 생존자(Survivor)로 이어집니다.",
+        "count": 1,
+        "images": []
+      }
+    ],
+    "prapor": [
+      {
+        "objective": "Mr. Kerman과 대화하기",
+        "guide": "Mr. Kerman과 대화 후 다음 대화 기다리기\n프라퍼와 대화하기\nMr. Kerman과 대화하기\n",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "등대(Lighthouse)에서 [프라퍼 측 인원들의 캠프]를 찾기",
+        "guide": "등대 프라퍼 캠프의 스토리 아이템 획득하기(등대지기 섬 입구 건너편 바위산 위)",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "Mr. Kerman과 대화하기",
+        "guide": "Mr. Kerman과 대화하기",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "등대지기와 접촉하기",
+        "guide": "등대지기와 대화하기\n등대지기에게 블루폴더(TerraGroup \"Blue Folders\" materials) 건네기",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "인터체인지에 있는 [ULTRA 정문 앞에서 노란색 신호탄]을 발사하기",
+        "guide": "인터체인지에 있는 [ULTRA 정문 앞에서 노란색 신호탄]을 발사하기 (한레이드)\n인터체인지에서 적 15명 사살하기 (한레이드)",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "등대지기와 대화하기",
+        "guide": "등대지기와 대화하기(특수 슬롯 1칸 여유필요)",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "[실험용 시그널 재머]를 얻으세요",
+        "guide": "랩 거주구역의 내부 실험실\n캣 타워 원형 테이블\n주방 지역 밑 1층 중 1곳에 스폰됨",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "[실험용 시그널 재머]를 이용해 아머드 케이스 열기",
+        "guide": "작업대 Lv.1에서 개방 가능\nKruglov's RFID keycard를 얻을 수 있음\n아머드 케이스의 [설명서(지침서)]는 시스템 메세지에서 받을 수 있음",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "Mr. Kerman과 일 할지 선택하기",
+        "guide": "Mr. Kerman와 함께 하는 것을 선택하면 타락(Fallen)/채무자(Debtor)/구원자(Savior)로 이어집니다\n함께 하지 않을 경우 생존자(Survivor)로 이어집니다.",
+        "count": 1,
+        "images": []
+      }
+    ]
+  },
+  "ticketEndingGoals": {
+    "Savior": [
+      {
+        "objective": " [RFID 카드 암호화 장치]를 획득하기",
+        "guide": "연구소의 블블방 금고에서 연구소 마스터 패스(Laboratory master pass) 얻기\nMr. Kerman과 대화하기\n메카닉과 대화하기\n메카닉에게 비트코인 40개 건네기( [일렉트로닉의 열쇠(Elektronik's key)] 줌)",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "[RFID 카드 암호화 장치]를 수집하기",
+        "guide": "타르코프 시내 연구소로 이동하는 장소 옆 건물 2호 방에서 RFID 카드 암호화 장치 얻기\n정보시설에서 크루글로프의 키카드를 활성화기",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-02-01.webp"
+        ]
+      },
+      {
+        "objective": "[항구 터미널 입구]에 도달하기",
+        "guide": "완성된 키카드를 들고 해안선 터미널 검문소에 방문하여 사용하기",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-03-01.webp"
+        ]
+      },
+      {
+        "objective": "Mr. Kerman과 대화하기",
+        "guide": "정보시설 Lv.3 필요\nMr. Kerman에게 테라그룹 관련 주요 증거 최소 8개 전달하기(각 스토리 퀘스트를 완료 시 얻을 수 있는 스토리 아이템)\n(선택)Mr. Kerman을 위해 테라그룹에 관한 부가 증거 36개  전달하기(각 스토리 퀘스트 중간중간있는  스토리 아이템, 전부 제출 시 업적)",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "타르코프 시내(Streets of Tarkov)의 카디널 아파트 숨겨진 블랙키 금고에서 주요 증거 획득하기",
+        "guide": "Cardinal apartment key 와 블랙키카드 필요\n지도의 위치한 건물 2층 ",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-05-01.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-05-02.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-05-03.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-05-04.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-05-05.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-05-06.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-05-07.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-05-08.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-05-09.webp"
+        ]
+      },
+      {
+        "objective": "주요 증거 2개를 건네준 후 주요 증거를 제출할지 선택하기",
+        "guide": "주요 증거 2개를 건네주면 선택지가 나오는데 여기서 채무자 엔딩 분기가 생깁니다.\n'네'로 계속 제출",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-06-01.webp"
+        ]
+      },
+      {
+        "objective": "Mr. Kreman의 신뢰를 받는 이의 연락을 기다리기",
+        "guide": "주요 증거 모두 제출 후 알파-1(Secure container Alpha-1 with TerraGroup evidence) 케이스를 우편에서 받기\n펜스와 대화하기 (펜스가 먼저 연락함(24~48시간 후) 펜스 우호도 4.0 이상 유지)",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "펜스의 임무를 완료하기",
+        "guide": "PVE\n해안선에서 한 레이드에 PMC 5명을 사살하기\n인터체인지에서 한 레이드에 PMC 5명을 사살하기\n이 작업이 끝나기 전까지 스캐브 사살하지 않기\nPVP\n삼림에서 협동 탈출구로 탈출하기 (스캐브 벙커 다리)\n리저브에서 협동 탈출구로 탈출하기 (머리동(블랙 비숍) 북쪽방향 길 끝)\n이 작업이 끝나기 전까지 스캐브 사살하지 않기\n",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "BTR 운전수 평판를 0.4까지 도달하기",
+        "guide": "BTR 운전수와 평판 0.4 도달하기\n펜스가 우편으로 USB를 줍니다\n정보 시설에서 마지막 키카드 제작하기",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "키카드(Reprogrammed RFID keycard with Mr. Kerman's hash codes)와 Alpha-1을 가지고 터미널 맵 입장하기",
+        "guide": "키카드(Reprogrammed RFID keycard with Mr. Kerman's hash codes)와 Alpha-1을 가지고 터미널 맵 입장하기",
+        "count": 1,
+        "images": []
+      }
+    ],
+    "Debtor": [
+      {
+        "objective": "[RFID 카드 암호화 장치]를 획득하기",
+        "guide": "연구소 블블방 금고에서 연구소 마스터 패스(Laboratory master pass)얻기\nMr. Kerman와 대화하기\n메카닉과 대화 후 비트코인 40개 건네기(일렉트로닉의 열쇠(Elektronik's key) 획득)",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "[RFID 카드 암호화 장치] 수집하기",
+        "guide": "타르코프 시내 연구소로 이동하는 장소 옆 건물에서 [RFID 카드 암호화 장치] 획득하기\n정보 시설에서 크루글로프의 키카드를 활성화 하기",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-02-01.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-02-02.webp"
+        ]
+      },
+      {
+        "objective": "[항구 터미널 입구]에 도달하기",
+        "guide": "해안선 [항구 터미널 입구]에 도달하기 후 키카드 사용하기\nMr. Kerman과 대화하기",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-03-01.webp"
+        ]
+      },
+      {
+        "objective": "Mr. Kerman을 위해 테라그룹에 관한 증거를 찾는데 [동의]하기",
+        "guide": "Mr. Kerman을 위해 테라그룹에 관한 증거를 찾는데 [동의]한 후 증거 2개 제출하기\n [계속 주요 증거를 찾는 것을 거부] 하기에서 거부하기",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-04-01.webp"
+        ]
+      },
+      {
+        "objective": "상인들에게 타르코프에서 나가는 방법을 물어보기",
+        "guide": "모든 상인과 대화 후 등대지기와 대화하기\n[편집된 데이터가 담긴 군용 플래시 드라이브]를 등대지기에게 건네주기",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "지도 측량 정보(topographic intel maps)를 찾아 군용 플래시 드라이브에 담아 오기",
+        "guide": "등대, 공장, 그라운드 제로, 세관, 삼림 우드에서 획득가능",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "등대에서 지도 측량 정보(topographic intel maps) 획득하기",
+        "guide": "상부 로그캠프 2곳 (도로쪽 입구 기준 B1층과 1층)\n하부 로그캠프 2곳 중 1곳에서 획득 가능 (2층,3층)",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-07-01.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-07-02.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-07-03.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-07-04.webp"
+        ]
+      },
+      {
+        "objective": "공장에서 지도 측량 정보(topographic intel maps) 획득하기",
+        "guide": "TerraGroup storage room keycard 필요 \n내부의 3곳의 스폰 장소 중 1곳",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-08-01.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-08-02.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-08-03.webp"
+        ]
+      },
+      {
+        "objective": "그라운드 제로에서 지도 측량 정보(topographic intel maps) 획득하기",
+        "guide": "TerraGroup science office key 필요\n테라그룹 건물 4번방에 스폰 장소 3곳 중 1곳",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-09-01.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-09-02.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-09-03.webp"
+        ]
+      },
+      {
+        "objective": "세관에서 지도 측량 정보(topographic intel maps) 획득하기",
+        "guide": "Company director's room key 필요\nCompany director's room key  방의 스폰 장소 3곳 중 1곳",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-10-01.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-10-02.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-10-03.webp"
+        ]
+      },
+      {
+        "objective": "삼림에서 지도 측량 정보(topographic intel maps) 획득하기",
+        "guide": "USEC 캠프, 제재소, 검문소 각각 1곳의 스폰 장소 중 1곳",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-11-01.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-11-02.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-11-03.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-11-04.webp"
+        ]
+      },
+      {
+        "objective": "[편집된 데이터가 담긴 군용 플래시 드라이브]를 제작하기",
+        "guide": "지도 측량 정보(topographic intel maps)를 모두 획득 후 정보 시설에서 제작\n등대지기에게 건네기\n사망 시 잃어버림",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "",
+        "guide": "",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "",
+        "guide": "",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "삼림에서 PMC 사살하기",
+        "guide": "삼림에서 PMC 30명 사살하기",
+        "count": 30,
+        "images": []
+      },
+      {
+        "objective": "등대지기에게 PMC 독택 건네기",
+        "guide": "등대지기에게 PMC 독택 건네기",
+        "count": 100,
+        "images": []
+      },
+      {
+        "objective": "첫 번째~여섯 번째 [부적 목걸이]를 등대(Lighthouse)에 있는 Lighthouse island stash key 방(구 마크방)에 숨기기",
+        "guide": "각 부적은 세관, 타르코프 시내, 리저브의 6개의 마크방에서 1개씩 획득가능\n이후 등대지기 섬의 Lighthouse island stash key 방(구 마크방)에 숨기기\n사망 시 잃어버림\n이후 등대지기와 대화하기(키카드 얻기, 블루 폴더(TerraGroup \"Blue Folders\" materials)로 추가 구매 가능)",
+        "count": 1,
+        "images": []
+      }
+    ],
+    "Survivor": [
+      {
+        "objective": "[항구 터미널 입구]에 도달하기",
+        "guide": "아머드케이스에서 나온  Kruglov's RFID keycard를 들고 해안선 터미널 검문소에 방문하기\n키카드 사용하기",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-03-01.webp"
+        ]
+      },
+      {
+        "objective": "Prapor와 대화하기",
+        "guide": "프라퍼에게 아머드 케이스를 준 경우 3억 루블\n프라퍼에게 아머드 케이스를 주기 않은 경우 5억 루블 건네기\n루블을 지불하면 메세지로 Prapor's letter for the port checkpoint를 받을 수 있음 \n터미널 실패기 500만 루블로 프라퍼에게 재구매가능",
+        "count": 1,
+        "images": []
+      }
+    ],
+    "Fallen": [
+      {
+        "objective": " [RFID 카드 암호화 장치]를 획득하기",
+        "guide": "연구소 블블방 금고에서 연구소 마스터 패스(Laboratory master pass) 얻기",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "Mr. Kerman과 대화하기",
+        "guide": "Mr. Kerman과 대화하기\n메카닉과 대화하기\n메카닉에게 비트코인 40개 건네기(일렉트로닉의 열쇠(Elektronik's key) 받을 수 있음)",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": " [RFID 카드 암호화 장치]를 수집하기",
+        "guide": "타르코프 시내의 랩으로 이동하기 장소 옆 문을 이용해 2호에 들어가 스토리 아이템 획득하기",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-02-01.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-debtor-02-02.webp"
+        ]
+      },
+      {
+        "objective": "[항구 터미널 입구]에 도달하기",
+        "guide": "해안선 터미널 검문소에서 RFID카드 사용하기",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-savior-03-01.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-fallen-04-02.webp"
+        ]
+      },
+      {
+        "objective": "Mr. Kerman과 대화하기",
+        "guide": "Mr. Kerman과 대화하기\n첫 번쨰 선택지 불리한 증거 찾기를 도와줄 것인지에서 아니요\n두 번째 선택지 케르만과 같이 일 하는 것을 거부할지 예",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-fallen-05-01.webp",
+          "/images/story-chapters/the-ticket/ticketendinggoals-fallen-05-02.webp"
+        ]
+      },
+      {
+        "objective": "프라퍼의 작업을 완수하기",
+        "guide": "프라퍼에게 아무 군용 전자기기 50개 건네주기(이미지의 아이템 중)\n프라퍼에게 보안 컨테이너 세타, 엡실론, 혹은 카파 중 하나를 건네기\n프라퍼에게 무기 수리 키트와 방어구 수리 키트 40개 건네기",
+        "count": 1,
+        "images": [
+          "/images/story-chapters/the-ticket/ticketendinggoals-fallen-06-01.webp"
+        ]
+      },
+      {
+        "objective": "위험한 화물이 담긴 케이스 획득하기",
+        "guide": "RB-PKPTS 열쇠 필요\n리저브 RB-PKPTS 방에서 위험한 화물이 담긴 케이스 획득하기",
+        "count": 1,
+        "images": []
+      },
+      {
+        "objective": "프라퍼에게 1,000,000 달러 지불하기",
+        "guide": "프라퍼에게 1,000,000 달러 지불하기\n프라퍼에게서 정보가 올 때까지 기다리기\n프라퍼에게서 최신화된 해시 코드 획득하기\n18~24시간 뒤 프라퍼와 대화하면 \"프라퍼의 해시코드가 들어있는 메모리 Flash drive with Prapor's hash codes\"를 얻을 수 있음\n정보 시설 Lv.1 에서 '프라퍼의 해시코드로 재프로그래밍된 키카드 Reprogrammed RFID keycard with Prapor's hash codes' 제작하기",
+        "count": 1,
+        "images": []
+      }
+    ]
+  },
+  "ticketCommonGoals": [
+    {
+      "objective": " [항구 터미널 입구]에 도달하기",
+      "guide": "공구세트(Toolset) 필요\n특수 슬롯에 키카드를 보유한 상태로 해안선 22:00~04:00 사이에 검문소 방문하기\n [항구 터미널]로 이동하기",
+      "count": 1,
+      "images": [
+        "/images/story-chapters/the-ticket/ticketcommongoals-01-01.webp",
+        "/images/story-chapters/the-ticket/ticketcommongoals-01-02.webp"
+      ]
+    },
+    {
+      "objective": "필요한 아이템  획득하기",
+      "guide": "Armory key\nBlack Division keycard (MS 건물 안 약국 앞 웨폰 케이스 내부)\nBlack Division keycard으로 관리동으로 들어가는 문 열기(가는 길 블랙 디비전 조심)\nC4 (SZ-1 explosive charge)",
+      "count": 1,
+      "images": [
+        "/images/story-chapters/the-ticket/ticketcommongoals-02-01.webp",
+        "/images/story-chapters/the-ticket/ticketcommongoals-02-02.webp",
+        "/images/story-chapters/the-ticket/ticketcommongoals-02-03.webp",
+        "/images/story-chapters/the-ticket/ticketcommongoals-02-04.webp"
+      ]
+    },
+    {
+      "objective": "C4 (SZ-1 explosive charge)로 문 폭파하기",
+      "guide": "C4 (SZ-1 explosive charge)로 문 폭파하기",
+      "count": 1,
+      "images": [
+        "/images/story-chapters/the-ticket/ticketcommongoals-03-01.webp"
+      ]
+    },
+    {
+      "objective": "배전반 수리",
+      "guide": "배전반 수리 공구세트(Toolset) 사용하기\n인원수에 따라 수리해야할 갯수가 달라집니다\n1인: 1개 수리, 9번 또는 10번\n2인: 1개 수리, 6번~10번 중 하나\n3인: 2개 수리r, 6번~10번 중 둘\n4인: 2개 수리, 1번~10번 중 둘\n5인: 3개 수리, 1번~10번 중 셋\n마지막 지도는 공구세트(Toolset) 스폰 장소입니다",
+      "count": 1,
+      "images": [
+        "/images/story-chapters/the-ticket/ticketcommongoals-04-01.webp",
+        "/images/story-chapters/the-ticket/ticketcommongoals-04-02.webp",
+        "/images/story-chapters/the-ticket/ticketcommongoals-04-03.webp",
+        "/images/story-chapters/the-ticket/ticketcommongoals-04-04.webp",
+        "/images/story-chapters/the-ticket/ticketcommongoals-04-05.webp",
+        "/images/story-chapters/the-ticket/ticketcommongoals-04-06.webp",
+        "/images/story-chapters/the-ticket/ticketcommongoals-04-07.webp",
+        "/images/story-chapters/the-ticket/ticketcommongoals-04-08.webp",
+        "/images/story-chapters/the-ticket/ticketcommongoals-04-09.webp",
+        "/images/story-chapters/the-ticket/ticketcommongoals-04-10.webp",
+        "/images/story-chapters/the-ticket/ticketcommongoals-04-11.webp",
+        "/images/story-chapters/the-ticket/ticketcommongoals-04-12.webp"
+      ]
+    },
+    {
+      "objective": "펌핑 스테이션",
+      "guide": "펌핑 스테이션 (Pier door key) \n펌핑 스테이션에 들어오면 좌측에 노트 2개 획득하기\n버튼을 눌러 물을 빼 안쪽방의 금고에서 Pier door key 획득하기",
+      "count": 1,
+      "images": [
+        "/images/story-chapters/the-ticket/ticketcommongoals-05-01.webp"
+      ]
+    },
+    {
+      "objective": "타임어택",
+      "guide": "EVAC이라고 적힌 문에 Pier door key를 사용 후 3분의 타임어택이 시작됩니다.\n블랙 디비전과 교전에서 이기며 탈출선으로  이동하여 탈출하기",
+      "count": 1,
+      "images": [
+        "/images/story-chapters/the-ticket/ticketcommongoals-06-01.webp"
+      ]
+    }
+  ]
+}

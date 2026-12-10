@@ -17,6 +17,7 @@ export type MarkerCategoryId =
   | "stationaryWeapons"
   | "btrStops"
   | "userQuest"
+  | "unconfirmed"
   | `lootContainer:${string}`;
 
 export type MapMarker = {
@@ -24,8 +25,10 @@ export type MapMarker = {
   groupId?: string;
   category: MarkerCategoryId;
   label: string;
-  position: MapPosition;
+  position?: MapPosition;
   searchText?: string;
+  questId?: number;
+  questTitle?: string;
 };
 
 type PositionedMarker = {
@@ -40,6 +43,16 @@ type PositionedMarker = {
   lootContainer?: string | { id: string; name?: string; normalizedName?: string };
   stationaryWeapon?: string;
   description?: string;
+};
+
+export type QuestObjectiveMapMarker = {
+  id: string;
+  map: string;
+  questId: number | null;
+  questTitle: string;
+  objectiveIndex: number;
+  objectiveEn: string;
+  position: MapPosition;
 };
 
 export type TarkovMap = {
@@ -64,6 +77,7 @@ export type TarkovMap = {
   transits?: PositionedMarker[];
   stationaryWeapons?: PositionedMarker[];
   btrStops?: (PositionedMarker & MapPosition)[];
+  questMarkers?: QuestObjectiveMapMarker[];
 };
 
 export type MapCatalogEntry = {
@@ -122,6 +136,7 @@ export const markerCategories: {
   { id: "stationaryWeapons", label: "고정 무기", symbol: "W" },
   { id: "btrStops", label: "BTR 정차 지점", symbol: "BTR" },
   { id: "userQuest", label: "퀘스트 마커", symbol: "Q" },
+  { id: "unconfirmed", label: "미확인 마커", symbol: "?" },
 ];
 
 const lootContainerNames: Record<string, string> = {
@@ -687,14 +702,13 @@ export function toMapOptions(maps: TarkovMap[], catalog: MapCatalogEntry[]): Map
 export function getMapMarkers(map: TarkovMap): MapMarker[] {
   const markers: MapMarker[] = [];
   const usedIds = new Set<string>();
-  const add = (category: MarkerCategoryId, id: string, label: string, position?: MapPosition, groupId?: string, searchText?: string) => {
-    if (position && Number.isFinite(position.x) && Number.isFinite(position.z)) {
-      let uniqueId = id;
-      let suffix = 2;
-      while (usedIds.has(uniqueId)) uniqueId = `${id}#${suffix++}`;
-      usedIds.add(uniqueId);
-      markers.push({ id: uniqueId, groupId, category, label, position, searchText });
-    }
+  const add = (category: MarkerCategoryId, id: string, label: string, position?: MapPosition, groupId?: string, searchText?: string, questId?: number, questTitle?: string) => {
+    let uniqueId = id;
+    let suffix = 2;
+    while (usedIds.has(uniqueId)) uniqueId = `${id}#${suffix++}`;
+    usedIds.add(uniqueId);
+    const validPosition = position && Number.isFinite(position.x) && Number.isFinite(position.z) ? position : undefined;
+    markers.push({ id: uniqueId, groupId, category, label, position: validPosition, searchText, questId, questTitle });
   };
 
   map.extracts?.forEach((point, index) => {
@@ -748,6 +762,13 @@ export function getMapMarkers(map: TarkovMap): MapMarker[] {
   map.transits?.forEach((point, index) => add("transits", `transit:${point.id ?? index}`, translateTransitName(point.description ?? point.id, koreanMapNameOverrides[map.normalizedName] ?? "지도", index), point.position));
   map.stationaryWeapons?.forEach((point, index) => add("stationaryWeapons", "weapon:" + (point.stationaryWeapon ?? index), stationaryWeaponLabel(point.stationaryWeapon, index), point.position));
   map.btrStops?.forEach((point, index) => add("btrStops", `btr:${point.id ?? index}`, humanize(point.name), point));
+  map.questMarkers?.forEach((point) => {
+    if (point.questId == null) {
+      add("userQuest", `quest:unlinked:${point.id}`, `${point.questTitle} · ${point.objectiveEn}`, point.position, undefined, `${point.questTitle} ${point.objectiveEn}`, undefined, point.questTitle);
+      return;
+    }
+    add("userQuest", `quest:${point.questId}:${point.id}`, `${point.questTitle} · ${point.objectiveEn}`, point.position, `quest:${point.questId}:${point.id}`, `${point.questTitle} ${point.objectiveEn}`, point.questId, point.questTitle);
+  });
 
   return markers;
 }

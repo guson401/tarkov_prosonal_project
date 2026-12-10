@@ -7,6 +7,7 @@ const source = path.join(root, "resources/maps");
 const output = path.join(root, "apps/desktop/public/maps");
 const questsSource = path.join(root, "resources/quests/quests.en.json");
 const questConditionsSource = path.join(root, "resources/quests/quest-conditions.source.json");
+const questMarkersSource = path.join(root, "resources/maps/quest-markers.json");
 const questsOutput = path.join(root, "apps/desktop/public/quests");
 const traderImagesSource = path.join(root, "resources/images/traders");
 const traderImagesOutput = path.join(root, "apps/desktop/public/images/traders");
@@ -252,6 +253,7 @@ await Promise.all([
   writeFile(path.join(output, "regular.json"), `${JSON.stringify({ data: { maps: compactMaps } })}\n`, "utf8"),
   writeFile(path.join(output, "catalog.json"), `${JSON.stringify(catalogWithViewBoxes)}\n`, "utf8"),
   cp(path.join(source, "svg"), path.join(output, "svg"), { recursive: true, force: true }),
+  cp(questMarkersSource, path.join(output, "quest-markers.json")),
   cp(questsSource, path.join(questsOutput, "quests.en.json")),
   cp(questConditionsSource, path.join(questsOutput, "quest-conditions.source.json")),
   cp(path.join(root, "resources/quests/tarkovdev-localizations.json"), path.join(questsOutput, "tarkovdev-localizations.json")).catch(() => {}),

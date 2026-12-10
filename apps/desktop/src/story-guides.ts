@@ -1,5 +1,8 @@
-export type StoryGuideStep = { objective: string; guide: string };
+import { storyChapterDescriptions, storyChapterMarks, storyChapterUserGuides } from "./story-chapter-user-base";
+
+export type StoryGuideStep = { objective: string; guide: string; count?: number; images?: string[] };
 export type StoryGuideSource = { title: string; url: string };
+export { storyChapterDescriptions, storyChapterMarks };
 
 // Korean milestone checklists and paraphrased walkthroughs, organized using the project
 // owner's "스토리 퀘스트.md" reference articles and verified against the English Wiki.
@@ -77,6 +80,8 @@ export const storyChapterGuides: Record<string, StoryGuideStep[]> = {
     { objective: "Mechanic에게 자료 전달 후 사양서 읽기", guide: "Interchange에서 생존 탈출한 뒤 플래시 드라이브를 Mechanic에게 전달합니다. 마지막으로 핸드북의 ARRS system specifications를 읽습니다." },
   ],
 };
+
+Object.assign(storyChapterGuides, storyChapterUserGuides);
 
 export const storyChapterSources: Record<string, StoryGuideSource[]> = {
   Tour: [{ title: "Tour 완료 공략", url: "https://ytyler.tistory.com/518" }],

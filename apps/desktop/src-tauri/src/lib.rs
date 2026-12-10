@@ -13,6 +13,27 @@ fn default_screenshot_directory() -> String {
 }
 
 #[tauri::command]
+fn save_export_json(
+    app: tauri::AppHandle,
+    contents: String,
+    suggested_name: String,
+) -> Result<Option<String>, String> {
+    use tauri_plugin_dialog::DialogExt;
+    let Some(file) = app
+        .dialog()
+        .file()
+        .add_filter("JSON", &["json"])
+        .set_file_name(suggested_name)
+        .blocking_save_file()
+    else {
+        return Ok(None);
+    };
+    let path = file.into_path().map_err(|error| error.to_string())?;
+    std::fs::write(&path, contents).map_err(|error| error.to_string())?;
+    Ok(Some(path.to_string_lossy().into_owned()))
+}
+
+#[tauri::command]
 fn scan_tarkov_screenshots(
     folder: String,
     since_millis: u64,
@@ -457,6 +478,7 @@ pub fn run() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             default_screenshot_directory,
+            save_export_json,
             scan_tarkov_screenshots,
             read_screenshot_bytes,
             capture_cursor_region,
@@ -466,6 +488,7 @@ pub fn run() {
             configure_screenshot_shortcut
         ])
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
         .plugin(
             tauri_plugin_sql::Builder::default()
                 .add_migrations("sqlite:tarkov_companion.db", migrations)
